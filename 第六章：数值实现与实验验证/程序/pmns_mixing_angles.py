@@ -7,7 +7,10 @@
 # =============================================================================
 
 import numpy as np
-from scipy.special import jn
+# 第五章 Readme 明确指出：贝塞尔函数 J_n(x) 必须用球贝塞尔 j_n(x) 计算才正确。
+# 两者的差别不是常数因子：球贝塞尔含 1/x 的幂次结构，在 x≈2.6 处
+# j_2 = 0.2700 而 J_2 = 0.4590，直接导致夸克混合角系统性偏大。
+from scipy.special import spherical_jn
 
 # ===================== 全书统一几何常数 =====================
 PHI = (1 + np.sqrt(5)) / 2               # 黄金分割
@@ -32,9 +35,15 @@ def calculate_lepton():
 
 # ===================== 2. 夸克混合（CKM 矩阵）=====================
 def calculate_quark():
-    tanθ12_q = np.abs(jn(2, X_DIHEDRAL))
-    tanθ23_q = np.abs(jn(3, X_DIHEDRAL))
-    sinθ13_q = np.abs(jn(5, X_DIHEDRAL))
+    # 球贝塞尔 j_n(x)，阶数 n 按第五章 Readme 的对称性对应关系取：
+    #   n=1 矢量（一阶张量：平移、极化）
+    #   n=2 张量（二阶张量：扭曲、形变、混合）—— 味混合属于这一类
+    #   n=3 / n=5 对应更高阶张量结构
+    # 注意：不能退回普通贝塞尔 J_n，那会改变理论的对称性解释，
+    #       且 J_n(x) 在 x≈2.6 处比 j_n(x) 大 1.7–2.6 倍，角度会系统性偏大。
+    tanθ12_q = np.abs(spherical_jn(2, X_DIHEDRAL))
+    tanθ23_q = np.abs(spherical_jn(3, X_DIHEDRAL))
+    sinθ13_q = np.abs(spherical_jn(5, X_DIHEDRAL))
 
     θ12_q = np.degrees(np.arctan(tanθ12_q))
     θ23_q = np.degrees(np.arctan(tanθ23_q))
