@@ -1,0 +1,16 @@
+# 把令牌放在这里！请把令牌保存成 push.ps 背后的同目录下，这样我才能推送。
+
+我把令牌放到这个文件夹中，文件名叫： token.txt
+
+（这个文件是给你看的说明，不需要动它）
+
+步骤：
+1. 在 GitHub 上新建一个 Personal Access Token（classic 或 fine-grained 都可以）
+   - classic：勾选 repo 权限
+   - fine-grained：选择 liuxudong8/liuxudong 仓库，Contents 设为 Read and write
+2. 把令牌复制下来（ghp_ 开头的长串）
+3. 在同目录新建 token.txt，里面只放这一行令牌，不要有空格、引号、换行
+4. 保存
+5. 告诉我一声，我运行 push.ps
+
+安全：token.txt 已被 .gitignore 排除，不会被提交到仓库；脚本输出里令牌一律显示为 ***

@@ -20,3 +20,8 @@ dist/
 .DS_Store
 Thumbs.db
 desktop.ini
+# ---- 推送工具（令牌绝不入库）----
+_push/token.txt
+_push/*.token
+*.pat
+token.txt
