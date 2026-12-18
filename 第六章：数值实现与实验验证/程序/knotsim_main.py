@@ -14,14 +14,25 @@ plt.rcParams['font.sans-serif'] = ['SimHei']  # 黑体
 plt.rcParams['axes.unicode_minus'] = False    # 负号正常显示
 
 # ====================== 1. 离散网络生成器 ======================
-def generate_discrete_network(num_nodes, connection_prob=0.3):
+def generate_discrete_network(num_nodes, connection_prob=0.3, seed=42):
+    """生成离散关联网络。
+
+    seed:
+        随机种子，默认 42。固定后同一组参数必得同一网络，这是结果可复现的前提。
+        正文若给出具体数值（例如陈数），必须同时标明所用种子，否则读者照代码
+        跑不出同样的结果。
+
+        这里用 random.Random(seed) 建独立实例，而不是调用 random.seed()，
+        目的是不改动全局随机状态，避免影响调用方的其它随机逻辑。
+    """
+    rng = random.Random(seed)
     nodes = list(range(num_nodes))
     adjacency_matrix = np.zeros((num_nodes, num_nodes), dtype=complex)
     edges = []
     for i in range(num_nodes):
         for j in range(i + 1, num_nodes):
-            if random.random() < connection_prob:
-                psi = np.exp(1j * random.uniform(0, 2 * np.pi))
+            if rng.random() < connection_prob:
+                psi = np.exp(1j * rng.uniform(0, 2 * np.pi))
                 adjacency_matrix[i, j] = psi
                 adjacency_matrix[j, i] = np.conj(psi)
                 edges.append((i, j))
@@ -165,8 +176,9 @@ if __name__ == "__main__":
     print("=" * 60)
 
     # 1. 生成网络
-    nodes, edges, adj = generate_discrete_network(12, 0.4)
-    print(f"✅ 生成网络：{len(nodes)} 节点，{len(edges)} 条关联")
+    SEED = 42          # 固定种子，保证结果可复现；换种子会得到不同网络与不同陈数
+    nodes, edges, adj = generate_discrete_network(12, 0.4, seed=SEED)
+    print(f"✅ 生成网络：{len(nodes)} 节点，{len(edges)} 条关联（seed={SEED}）")
 
     # 2. 动力学演化
     adj_evolved = psi_dynamics_step(adj)
