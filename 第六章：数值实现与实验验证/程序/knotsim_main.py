@@ -84,6 +84,34 @@ def compute_chern_number(adjacency_matrix):
     return np.sum(grad_phase) / (2 * np.pi)
 
 def compute_mixing_angles():
+    """轻子（PMNS）混合角 —— 正版几何导出。
+
+    与 pmns_mixing_angles.calculate_lepton() 同源，三个式子都无自由参数：
+        sin θ₁₃ = ϕ⁻⁴
+        sin² θ₁₂ = (3/10) / cos² θ₁₃
+        tan θ₂₃ = (ϕ − tan θ₁₃) / (1 + ϕ · tan θ₁₃)
+
+    结果 33.62° / 49.89° / 8.39°，与 PDG 的偏差分别为 0.21° / 0.79° / 0.18°。
+
+    旧版（V31 参数法，输出 40.43°/58.28°/11.01°，三个角系统性偏高 7~9°）
+    已下沉为 compute_mixing_angles_legacy()，仅供对照与历史复现。
+    """
+    phi = (1 + np.sqrt(5)) / 2
+
+    sin_t13 = 1.0 / (phi ** 4)
+    theta13 = np.degrees(np.arcsin(sin_t13))
+
+    t13 = np.tan(np.arcsin(sin_t13))
+    sin2_t12 = (3.0 / 10.0) / (np.cos(np.arcsin(sin_t13)) ** 2)
+    theta12 = np.degrees(np.arcsin(np.sqrt(sin2_t12)))
+
+    theta23 = np.degrees(np.arctan((phi - t13) / (1.0 + phi * t13)))
+
+    return {"θ₁₂": theta12, "θ₂₃": theta23, "θ₁₃": theta13}
+
+
+def compute_mixing_angles_legacy():
+    """旧版 V31 参数法，保留以便复现历史输出（40.43° / 58.28° / 11.01°）。"""
     phi = (1 + np.sqrt(5)) / 2
     V31 = 1.542
     theta12 = np.arcsin(np.sqrt(1 / V31**2)) * 180 / np.pi

@@ -1,0 +1,22 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# ---- 运行生成物 ----
+fig_*.png
+*.part
+*.log
+
+# ---- 打包 ----
+build/
+dist/
+*.exe
+
+# ---- 系统 ----
+.DS_Store
+Thumbs.db
+desktop.ini
