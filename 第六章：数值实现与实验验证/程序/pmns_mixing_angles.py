@@ -14,7 +14,19 @@ from scipy.special import spherical_jn
 
 # ===================== 全书统一几何常数 =====================
 PHI = (1 + np.sqrt(5)) / 2               # 黄金分割
-X_DIHEDRAL = 0.8276 * np.pi             # 夸克几何角：≈ 2.6 rad
+
+# 附录3（《关于夸克混合角和质量间隙问题1.pdf》）取代了原先的单一几何角方案。
+# 三个混合角不是同一个 x 取不同阶数，而是同一个 2 阶球贝塞尔 j₂ 在三个不同 x 处的取值：
+#   tanθ₁₂ = j₂(2.25189) = 0.231600   → θ₁₂ = 13.040°
+#   tanθ₂₃ = j₂(0.807)   = 0.041433   → θ₂₃ =  2.373°
+#   tanθ₁₃ = j₂(0.234)   = 0.003636   → θ₁₃ =  0.208°
+# x 由正二十面体 H₃ 的 5 重对称性与幺正性自洽定出，不是拟合参数。
+X_Q12 = 2.25189
+X_Q23 = 0.807
+X_Q13 = 0.234
+
+# 旧版单一几何角，已废弃。保留仅为兼容可能仍在引用它的外部脚本。
+X_DIHEDRAL = 0.8276 * np.pi             # ≈ 2.6 rad
 
 # ===================== 1. 轻子混合（PMNS 矩阵）=====================
 def calculate_lepton():
@@ -35,19 +47,20 @@ def calculate_lepton():
 
 # ===================== 2. 夸克混合（CKM 矩阵）=====================
 def calculate_quark():
-    # 球贝塞尔 j_n(x)，阶数 n 按第五章 Readme 的对称性对应关系取：
-    #   n=1 矢量（一阶张量：平移、极化）
-    #   n=2 张量（二阶张量：扭曲、形变、混合）—— 味混合属于这一类
-    #   n=3 / n=5 对应更高阶张量结构
-    # 注意：不能退回普通贝塞尔 J_n，那会改变理论的对称性解释，
-    #       且 J_n(x) 在 x≈2.6 处比 j_n(x) 大 1.7–2.6 倍，角度会系统性偏大。
-    tanθ12_q = np.abs(spherical_jn(2, X_DIHEDRAL))
-    tanθ23_q = np.abs(spherical_jn(3, X_DIHEDRAL))
-    sinθ13_q = np.abs(spherical_jn(5, X_DIHEDRAL))
+    # 三个角全部用 2 阶球贝塞尔 j₂，分别取不同的 x（见附录3）。
+    #
+    # 此前写成 j₂(x)/j₃(x)/j₅(x) 共用一个 X，是两重错误：
+    #   1. 阶数错：Readme 与附录3 都强调味混合是张量型相互作用，对应 n=2，
+    #      用 j₃/j₅ 等于把三个角当成不同阶张量，改了对称性解释；
+    #   2. 变量错：真正的三个自由度是 x 取三个不同值，不是阶数变三个。
+    # 两重错误叠加，使三个角同时被抬高约 1.2–2.7 倍。
+    tanθ12_q = np.abs(spherical_jn(2, X_Q12))
+    tanθ23_q = np.abs(spherical_jn(2, X_Q23))
+    tanθ13_q = np.abs(spherical_jn(2, X_Q13))
 
     θ12_q = np.degrees(np.arctan(tanθ12_q))
     θ23_q = np.degrees(np.arctan(tanθ23_q))
-    θ13_q = np.degrees(np.arcsin(sinθ13_q))
+    θ13_q = np.degrees(np.arctan(tanθ13_q))   # 附录3 定义的是 tan 关系，故用 arctan
 
     γ = 68.8
     J_CP = 3.04e-5
