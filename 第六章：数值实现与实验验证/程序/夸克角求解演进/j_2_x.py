@@ -23,8 +23,8 @@ x1, info, _, _ = fsolve(equation, 2.0, full_output=True)
 x2, info, _, _ = fsolve(equation, 2.5, full_output=True)
 x3, info, _, _ = fsolve(equation, 3.5, full_output=True)
 
-x_sol1 = round(float(x1), 5)
-x_sol2 = round(float(x2), 5)
+x_sol1 = round(float(x1[0]), 5)
+x_sol2 = round(float(x2[0]), 5)
 val1 = round(j2(x_sol1), 5)
 val2 = round(j2(x_sol2), 5)
 
