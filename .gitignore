@@ -8,8 +8,15 @@ env/
 
 # ---- 运行生成物 ----
 fig_*.png
+fig*.png
+*_schematic.png
+*_wave.png
+velocity_profile*.pdf
 *.part
 *.log
+# 电荷实验运行图
+ψ场对称破缺产生电荷实验模拟结果.png
+实验1_ψ场vsGR_含噪声散点修正版.png
 
 # ---- 打包 ----
 build/
