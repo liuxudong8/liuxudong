@@ -236,6 +236,51 @@ recoupling 系数，对应 4 价 intertwinner，正是 4D 自旋泡沫 4-simplex
 
 ---
 
+## 7c. M6c：15j 符号与单 4-simplex 振幅（已完成）
+
+4-simplex 边界由 5 个四面体（4 价 intertwinner）组成，10 个三角形面各带
+一个自旋；5 个 intertwinner 沿 10 个共享面收缩，得到标量振幅。10 个面
+自旋 + 5 个 intertwinner 标签，共 15 个角动量，故称 15j。
+
+**两条真正独立的路线**（共用的只有 sympy 的 3j/CG 原子表）：
+
+- **路线 A**：CG 显式构造归一化 intertwinner，`numpy.einsum` 沿边收缩；
+- **路线 B**：每节点写成 4jm（式 22，纯 3j），对**全部磁指标**直接
+  einsum，再乘 \(\sqrt{\prod_a(2k_a+1)}\) 回到归一化口径。
+
+两路线在 8 个配置（面 \(j=\tfrac12,1\)，标签 \(k=0\ldots 2j\)）上最大
+偏差 \(4.2\times10^{-17}\)。
+
+**归一化（0810 式 A19）**：顶点振幅（5 个归一化 intertwinner 收缩）即
+
+\[
+15j_N=\sqrt{\prod_{a=1}^{5}(2k_a+1)}\,\,15j_{\rm std},
+\]
+
+其中 \(15j_{\rm std}\) 是表示论教科书的标准（未归一化）15j。
+
+**自洽与背景无关检验（无调参，`fifteen_j_4simplex.py`）**
+
+1. intertwinner **Gram 矩阵 = 单位阵**：合法标签严格正交归一；半整数标签
+   在整数面下为零张量（不合法，自动消失），非 bug；
+2. **跨配对基变换矩阵 \(U\) 满足 \(UU^T=I\)**（偏差 \(2.2\times10^{-16}\)），
+   即 recoupling 是幺正基变换；4jm 跨配对内积精确等于标准 Wigner 6j；
+3. **Biedenharn-Elliott 五边形恒等式**（Pachner 2-3 move，三角剖分无关）
+   三组数据最大偏差 \(3.5\times10^{-18}\)，背景无关性在 4D 构件上闭合；
+4. 所有非零分量总磁量子数为 0（SU(2) 不变），违反数为 0；
+5. 全 0 配置振幅 = 1；S5 顶点置换下 \(|\text{振幅}|\) 不变（奇置换带
+   符号，由 intertwinner 取向决定，属正确行为）。
+
+### 诚实边界
+
+M6c 给出的是 **SU(2) 自旋泡沫（BF 型）单 4-simplex 的精确振幅**，证明
+我们能用第一性原理的 3j/CG 严格构造并独立对拍 4D 背景无关的顶点。但它
+**尚未施加 EPRL 简单性约束**（Immirzi 参数、自对偶 Plebanski 限制），
+也未做大 \(j\) 半经典分析以恢复 4D Regge 作用量与非线性 GR——这是 M6d。
+本关不声称已恢复 4D 引力动力学，只声称 4D 背景无关顶点的组合构造已严格闭合。
+
+---
+
 ## 8. 文件与运行
 
 ```
@@ -249,11 +294,12 @@ bh_entropy_benchmark/
 ├── tensor_gw.py           spin-2 张量引力波对拍 (M5c)
 ├── background_dynamics.py 背景无关 6j 局部动力学 (M6a)
 ├── nine_j_coupling.py     9j 多节点耦合原型 (M6b)
+├── fifteen_j_4simplex.py  15j 符号与单 4-simplex 振幅 (M6c)
 └── output/                全部图表
 ```
 
 ```powershell
-& "C:\Program Files\Python312\python.exe" nine_j_coupling.py
+& "C:\Program Files\Python312\python.exe" fifteen_j_4simplex.py
 ```
 
 依赖 numpy、scipy、matplotlib、sympy；路径用 `__file__` 相对定位。
@@ -264,10 +310,12 @@ bh_entropy_benchmark/
 
 1. \(-1/2\) 与 \(106/45\) 均为精确、可独立复现的结果，非拟合凑数；
 2. 两者差异源于本体论（有无基本引力子），是竞争性、可证伪的分歧，非对错；
-3. M5a、M5b、M5c、M6a、M6b 均无调参闭合；M5c 完成张量线性对标，
-   M6a 在 3D 证明背景无关机制，M6b 验证 4 价节点（9j）耦合；
-4. M6a 限于 3D 拓扑引力，M6b 的 9j 仍对应 3-simplex，真正的 4-simplex
-   振幅（15j）与 4D 背景无关构造未完成；本工作不声称已完成量子引力统一。
+3. M5a、M5b、M5c、M6a、M6b、M6c 均无调参闭合；M5c 完成张量线性对标，
+   M6a 在 3D 证明背景无关机制，M6b 验证 4 价节点（9j）耦合，M6c 用两条
+   独立路线严格构造并对拍单 4-simplex 的 15j 振幅；
+4. M6a 限于 3D 拓扑引力，M6b 的 9j 仍对应 3-simplex；M6c 虽完成 4D 背景
+   无关顶点的 BF 型 15j 构造，但尚未施加 EPRL 简单性约束、未做大 j 半经典
+   恢复（M6d）；本工作不声称已完成量子引力统一。
 
 ## 参考文献
 
