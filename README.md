@@ -34,6 +34,12 @@ Translated with DeepL.com (free version)
 
 ---
 
+### 📈 阶段进展总结 (Progress Summary)
+工程基建、学术内容回填与通用流体润滑数值模型的可公开进展，见 **[PROGRESS.md](PROGRESS.md)**。
+Engineering infrastructure, academic content backfill, and the open-source fluid-lubrication model are summarized in **[PROGRESS.md](PROGRESS.md)**.
+
+---
+
 ### 🔧 勘误与代码修正 (Errata & Code Fixes)
 
 正文 PDF 保持出版时的原貌，已确认的计算偏差统一登记在 **[ERRATA.md](ERRATA.md)**，不直接改动正文，使仓库中的文本始终对应确定的印次。重印时按该表并入。
