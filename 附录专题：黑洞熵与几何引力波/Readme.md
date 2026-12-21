@@ -281,6 +281,74 @@ M6c 给出的是 **SU(2) 自旋泡沫（BF 型）单 4-simplex 的精确振幅**
 
 ---
 
+## 7d. M6d：EPRL 简单性约束与半经典恢复（M6d-1/M6d-2 已闭合，M6d-3 专项进行中）
+
+M6c 的 BF 型 15j 还不是引力：BF 理论含多余的 Plebanski 扇区。要回到广义
+相对论，须施加**简单性约束**（把二向量限制为可由度规楔积给出），再用大
+自旋驻相证明顶点回到 4D Regge 作用量。本关分三个子关卡。
+
+### M6d-1 精确 Riemannian EPRL 顶点（已完成，`eprl_riemannian_vertex.py`）
+
+Riemannian 规范群 \(\mathrm{Spin}(4)=SU(2)_+\times SU(2)_-\)。EPRL 的
+Y-map 把边界自旋 \(k\) 映射到两个手性扇区：
+
+\[
+j^\pm=\tfrac12|1\pm\gamma|\,k.
+\]
+
+Spin(4) 顶点因子化为两个 SU(2) 15j 的乘积：
+
+\[
+A_{\rm EPRL}(k;\gamma)=15j(j^+)\cdot 15j(j^-).
+\]
+
+取 \(\gamma=\tfrac12\)、边界 \(k\) 为 4 的倍数，则 \(j^+=\tfrac34 k\)、
+\(j^-=\tfrac14 k\) 均为整数，节点标签取合法整数。15j 用**高效 6j 环**
+（`wigner_15j_fast.py`，只对内部自旋求和、不构造大张量），\(k=20\)
+仅需约 0.3 s，可推进到大自旋。
+
+### M6d-2 4-simplex 边界几何（已完成，`simplex_geometry.py`）
+
+5 个顶点张成 4-simplex：10 个三角形的面积经面积算符反解为面自旋；每个
+三角形被两个四面体共享，其 **4D 外二面角** \(\Theta_f\) 由投影到三角形
+正交补的法向求得。规则 4-simplex 解析基准：
+
+\[
+\Theta=\arccos(-\tfrac14)=104.4775^\circ,
+\]
+
+数值外二面角与该解析值误差为 **0**；面积自动尺度可把基准面自旋精确调到
+目标值；扰动顶点的不规则 4-simplex 给出非均匀面积/角度，无退化。
+另用 Racah 公式 + Gamma 函数实现可连续延拓的 6j（`racah_continuous.py`），
+半整数点对拍 sympy 偏差 \(1.98\times10^{-15}\)，作为 WKB 渐近分析工具。
+
+### M6d-3 大 j 驻相对拍（框架已立，大 j 数值对拍为专项，`semiclassical_driver.py`）
+
+半经典定理（Barrett 等；见 arXiv:1708.01727）：固定几何、整体放大
+\(j\to\lambda j\)，相干顶点
+
+\[
+A_v(\lambda)\sim \lambda^{-6}N\cos\!\left(\lambda S_R+\Phi\right),\qquad
+S_R=\sum_{a<b}j_{ab}\Theta_{ab},
+\]
+
+其中 \(\lambda^{-6}\) 来自 4D 顶点（去一个冗余后的 12 维）驻相高斯行列式。
+我们已用 LS 相干 intertwinner（`coherent_intertwiner.py`，解析展开系数）
+与完整相干顶点组装（`coherent_vertex.py`）建立可复现框架：小自旋下顶点
+以实部为主，\(\lambda=4\) 出现符号翻转，给出 Regge 振荡的**定性证据**。
+
+**诚实边界（不夸大）**：当前纯 Python 实现对 5 个节点 intertwinner 标签
+做全组合，复杂度 \((2j+1)^5\)，自旋一大即爆炸，且在约 \(3\times10^{-10}\)
+撞数值地板，无法在小自旋区干净复现 \(\lambda^{-6}\cos(\lambda S_R)\)。
+简单的对称降维裁剪已被数值证伪。文献（arXiv:1708.01727）靠 **recoupling
+把整个顶点直接约化成 6j 网络**（而非"先展开 intertwinner 再收缩"）才在
+个人笔记本跑到自旋数十。**大 j 完整对拍列为独立专项**：路径是 recoupling
+重写，或对固定一个规范后的 4 个 SU(2) 群做蒙特卡洛。本关不声称已完成
+4D 半经典的数值对拍，只声称精确 EPRL 顶点与边界几何已严格闭合、相干
+框架已可复现。
+
+---
+
 ## 8. 文件与运行
 
 ```
@@ -295,11 +363,19 @@ bh_entropy_benchmark/
 ├── background_dynamics.py 背景无关 6j 局部动力学 (M6a)
 ├── nine_j_coupling.py     9j 多节点耦合原型 (M6b)
 ├── fifteen_j_4simplex.py  15j 符号与单 4-simplex 振幅 (M6c)
+├── wigner_15j_fast.py     高效 6j 环 15j (M6d 基础)
+├── eprl_riemannian_vertex.py  精确 Riemannian EPRL 顶点 (M6d-1)
+├── simplex_geometry.py    4-simplex 面积/外二面角几何 (M6d-2)
+├── racah_continuous.py    连续延拓 6j（WKB 工具）
+├── coherent_intertwiner.py    LS 相干 intertwinner 解析系数
+├── coherent_vertex.py     相干顶点完整组装
+├── semiclassical_driver.py   大 j 驻相驱动 (M6d-3 专项)
 └── output/                全部图表
 ```
 
 ```powershell
-& "C:\Program Files\Python312\python.exe" fifteen_j_4simplex.py
+& "C:\Program Files\Python312\python.exe" eprl_riemannian_vertex.py
+& "C:\Program Files\Python312\python.exe" simplex_geometry.py
 ```
 
 依赖 numpy、scipy、matplotlib、sympy；路径用 `__file__` 相对定位。
@@ -312,10 +388,12 @@ bh_entropy_benchmark/
 2. 两者差异源于本体论（有无基本引力子），是竞争性、可证伪的分歧，非对错；
 3. M5a、M5b、M5c、M6a、M6b、M6c 均无调参闭合；M5c 完成张量线性对标，
    M6a 在 3D 证明背景无关机制，M6b 验证 4 价节点（9j）耦合，M6c 用两条
-   独立路线严格构造并对拍单 4-simplex 的 15j 振幅；
-4. M6a 限于 3D 拓扑引力，M6b 的 9j 仍对应 3-simplex；M6c 虽完成 4D 背景
-   无关顶点的 BF 型 15j 构造，但尚未施加 EPRL 简单性约束、未做大 j 半经典
-   恢复（M6d）；本工作不声称已完成量子引力统一。
+   独立路线严格构造并对拍单 4-simplex 的 15j 振幅；M6d-1/M6d-2 严格闭合
+   精确 EPRL 顶点与边界几何；
+4. M6a 限于 3D 拓扑引力，M6b 的 9j 仍对应 3-simplex，M6c 是 BF 型 15j；
+   M6d 已施加 EPRL 简单性约束并建立相干顶点框架，但**大 j 完整数值对拍
+   （recoupling/蒙特卡洛）仍是独立专项，当前仅小自旋定性振荡**；本工作不
+   声称已完成量子引力统一或 4D 半经典的数值确认。
 
 ## 参考文献
 
@@ -324,3 +402,8 @@ bh_entropy_benchmark/
 - V. Chandrasekaran, *An algebraic quantization of gravity from the null
   cone*, arXiv:2611.34924
 - 批评意见，arXiv:2611.40520
+- J. W. Barrett, R. Dowdall, W. J. Fairbairn, F. Hellmann, R. Pereira,
+  *Lorentzian spin foam amplitudes: graphical calculus and asymptotics*,
+  arXiv:0907.2440；*EPRL 顶点渐近分析*，arXiv:0902.1170
+- P. Donà, M. Fanizza, G. Sarno, S. Speziale, *SU(2) graph invariants,
+  Regge actions and polytopes*（首个 15j 渐近数值确认），arXiv:1708.01727
