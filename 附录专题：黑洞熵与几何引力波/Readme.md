@@ -218,6 +218,22 @@ M6a 是 **3D 拓扑引力**（3D 无局域引力自由度），证明的是背�
 的背景无关构造，以及完整配分函数的非微扰定义，是后续 M6b/M6c，不把
 3D 的成功外推成 4D 结论。
 
+### M6b 已完成：9j 多节点耦合原型（`nine_j_coupling.py`）
+
+迈向 4D 的第一步是处理比 6j 更复杂的多节点耦合。9j 是四个角动量两种
+耦合方案（\((j_1j_2),(j_3j_4)\) 与 \((j_1j_3),(j_2j_4)\)）之间的
+recoupling 系数，对应 4 价 intertwinner，正是 4D 自旋泡沫 4-simplex
+振幅（15j）的局部构件。
+
+- **9j→6j 展开**：\(\sum_x(-1)^{2x}(2x+1)\{6j\}\{6j\}\{6j\}\)，五组
+  （含非对称）数据与 sympy 精确 9j 偏差全为机器零；
+- **j9=0 退化**：9j 正确退化为单个 6j，intertwinner 退化关系成立。
+
+### 诚实边界
+
+9j 严格对应 3-simplex 的 recoupling，验证的是"4 价节点耦合"能力；真正
+4-simplex 的振幅是 15j（需用 6j/3j 递归构造，M6c），不在此关声称完成。
+
 ---
 
 ## 8. 文件与运行
@@ -232,11 +248,12 @@ bh_entropy_benchmark/
 ├── geometric_phonons.py   几何波动声子化 (M5b)
 ├── tensor_gw.py           spin-2 张量引力波对拍 (M5c)
 ├── background_dynamics.py 背景无关 6j 局部动力学 (M6a)
+├── nine_j_coupling.py     9j 多节点耦合原型 (M6b)
 └── output/                全部图表
 ```
 
 ```powershell
-& "C:\Program Files\Python312\python.exe" background_dynamics.py
+& "C:\Program Files\Python312\python.exe" nine_j_coupling.py
 ```
 
 依赖 numpy、scipy、matplotlib、sympy；路径用 `__file__` 相对定位。
@@ -247,10 +264,10 @@ bh_entropy_benchmark/
 
 1. \(-1/2\) 与 \(106/45\) 均为精确、可独立复现的结果，非拟合凑数；
 2. 两者差异源于本体论（有无基本引力子），是竞争性、可证伪的分歧，非对错；
-3. M5a、M5b、M5c、M6a 均无调参闭合；M5c 完成张量层面的线性对标，
-   M6a 进一步在 3D 证明背景无关的组合机制与半经典恢复；
-4. M6a 限于 3D 拓扑引力，4D 背景无关构造未完成；本工作不声称已完成
-   量子引力统一，只交付严谨、可检验的局域结果。
+3. M5a、M5b、M5c、M6a、M6b 均无调参闭合；M5c 完成张量线性对标，
+   M6a 在 3D 证明背景无关机制，M6b 验证 4 价节点（9j）耦合；
+4. M6a 限于 3D 拓扑引力，M6b 的 9j 仍对应 3-simplex，真正的 4-simplex
+   振幅（15j）与 4D 背景无关构造未完成；本工作不声称已完成量子引力统一。
 
 ## 参考文献
 
