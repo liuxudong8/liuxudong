@@ -188,7 +188,39 @@ e_\times:\ (e_\times)_{xy}=(e_\times)_{yx}=1
 
 ---
 
-## 7. 文件与运行
+## 7. M6a：背景无关的 6j 局部动力学（已完成）
+
+前面 M5b/M5c 仍在固定背景网格上。要背景无关，几何（三角剖分）本身必须是
+动力学的。我们采用与 CS/结内核同源的 **Ponzano–Regge** 离散 3D 量子引力：
+局部 2-3 Pachner 重连的振幅就是 6j，且不预设任何优先网格。
+
+**一致性（无调参，`background_dynamics.py`）**
+
+- 6j **正交关系**：recoupling 变换幺正、概率守恒，精确成立；
+- **Biedenharn–Elliott 三项递推**（与五边形 sum rule 等价）：多组非对称
+  数据残差为机器零，证明局部重连**路径无关**——这是背景无关的代数核心。
+
+**半经典恢复**：固定形状、整体放大的四面体，边长 \(l_e=j_e+\tfrac12\)，
+
+\[
+\{6j\}\sim\frac{1}{\sqrt{12\pi V}}
+\cos\!\left(\sum_e l_e\,\phi_e+\frac{\pi}{4}\right),
+\qquad \phi_e=\pi-\theta_e\ \text{为外二面角}.
+\]
+
+相位即 Regge 作用量。精确 6j 与该渐近的振荡相关系数 \(0.99955\)、包络
+超界量为 0，确认大 \(j\) 极限回到经典离散几何动力学。
+
+### 诚实边界
+
+M6a 是 **3D 拓扑引力**（3D 无局域引力自由度），证明的是背景无关的
+组合机制与半经典恢复；4D（含局域 spin-2 动力学、面积涨落反作用于拓扑）
+的背景无关构造，以及完整配分函数的非微扰定义，是后续 M6b/M6c，不把
+3D 的成功外推成 4D 结论。
+
+---
+
+## 8. 文件与运行
 
 ```
 bh_entropy_benchmark/
@@ -199,24 +231,26 @@ bh_entropy_benchmark/
 ├── btz_pipeline.py        BTZ 无调参管线 (M5a)
 ├── geometric_phonons.py   几何波动声子化 (M5b)
 ├── tensor_gw.py           spin-2 张量引力波对拍 (M5c)
+├── background_dynamics.py 背景无关 6j 局部动力学 (M6a)
 └── output/                全部图表
 ```
 
 ```powershell
-& "C:\Program Files\Python312\python.exe" tensor_gw.py
+& "C:\Program Files\Python312\python.exe" background_dynamics.py
 ```
 
 依赖 numpy、scipy、matplotlib、sympy；路径用 `__file__` 相对定位。
 
 ---
 
-## 8. 科学诚实性声明
+## 9. 科学诚实性声明
 
 1. \(-1/2\) 与 \(106/45\) 均为精确、可独立复现的结果，非拟合凑数；
 2. 两者差异源于本体论（有无基本引力子），是竞争性、可证伪的分歧，非对错；
-3. M5a、M5b、M5c 均无调参闭合；M5b 证明声子化机制，M5c 进一步在
-   张量层面显式构造两个 spin-2 极化、完整对标线性化 GR；
-4. 本工作不声称已完成量子引力统一，只交付严谨、可检验的局域结果。
+3. M5a、M5b、M5c、M6a 均无调参闭合；M5c 完成张量层面的线性对标，
+   M6a 进一步在 3D 证明背景无关的组合机制与半经典恢复；
+4. M6a 限于 3D 拓扑引力，4D 背景无关构造未完成；本工作不声称已完成
+   量子引力统一，只交付严谨、可检验的局域结果。
 
 ## 参考文献
 
