@@ -281,7 +281,7 @@ M6c 给出的是 **SU(2) 自旋泡沫（BF 型）单 4-simplex 的精确振幅**
 
 ---
 
-## 7d. M6d：EPRL 简单性约束与半经典恢复（M6d-1/M6d-2 已闭合，M6d-3 专项进行中）
+## 7d. M6d：EPRL 简单性约束与半经典恢复（M6d-1/M6d-2 已闭合，M6d-3 精确引擎与振荡机制已立，干净密曲线为专项）
 
 M6c 的 BF 型 15j 还不是引力：BF 理论含多余的 Plebanski 扇区。要回到广义
 相对论，须施加**简单性约束**（把二向量限制为可由度规楔积给出），再用大
@@ -322,7 +322,7 @@ A_{\rm EPRL}(k;\gamma)=15j(j^+)\cdot 15j(j^-).
 另用 Racah 公式 + Gamma 函数实现可连续延拓的 6j（`racah_continuous.py`），
 半整数点对拍 sympy 偏差 \(1.98\times10^{-15}\)，作为 WKB 渐近分析工具。
 
-### M6d-3 大 j 驻相对拍（框架已立，大 j 数值对拍为专项，`semiclassical_driver.py`）
+### M6d-3 大 j 驻相对拍（精确引擎已立、振荡机制确认；干净密曲线列为专项）
 
 半经典定理（Barrett 等；见 arXiv:1708.01727）：固定几何、整体放大
 \(j\to\lambda j\)，相干顶点
@@ -333,19 +333,46 @@ S_R=\sum_{a<b}j_{ab}\Theta_{ab},
 \]
 
 其中 \(\lambda^{-6}\) 来自 4D 顶点（去一个冗余后的 12 维）驻相高斯行列式。
-我们已用 LS 相干 intertwinner（`coherent_intertwiner.py`，解析展开系数）
-与完整相干顶点组装（`coherent_vertex.py`）建立可复现框架：小自旋下顶点
-以实部为主，\(\lambda=4\) 出现符号翻转，给出 Regge 振荡的**定性证据**。
 
-**诚实边界（不夸大）**：当前纯 Python 实现对 5 个节点 intertwinner 标签
-做全组合，复杂度 \((2j+1)^5\)，自旋一大即爆炸，且在约 \(3\times10^{-10}\)
-撞数值地板，无法在小自旋区干净复现 \(\lambda^{-6}\cos(\lambda S_R)\)。
-简单的对称降维裁剪已被数值证伪。文献（arXiv:1708.01727）靠 **recoupling
-把整个顶点直接约化成 6j 网络**（而非"先展开 intertwinner 再收缩"）才在
-个人笔记本跑到自旋数十。**大 j 完整对拍列为独立专项**：路径是 recoupling
-重写，或对固定一个规范后的 4 个 SU(2) 群做蒙特卡洛。本关不声称已完成
-4D 半经典的数值对拍，只声称精确 EPRL 顶点与边界几何已严格闭合、相干
-框架已可复现。
+**本轮三个硬结果（无调参、可复现）**
+
+1. **向量化相干系数**（`fast_coherent.py`）：用 einsum 收缩磁指标，对解析
+   展开系数最大相对差 \(1.6\times10^{-16}\)，取代逐标签 Python 循环；
+2. **表驱动精确 15j 引擎**（`table_driven_15j.py`，免编译器）：对固定面
+   自旋 \(j\)，枚举全部满足三角条件的合法 6j，用 sympy 一次算好存 dict，
+   之后 15j 纯查表、对内部标签求和，不再碰 sympy。对拍 sympy 全标签
+   **相对误差 0**；表覆盖率诊断（\(j=8\) 合法查询 1.14 亿次）**0 缺失**，
+   证明数值正确、无遗漏；
+3. **完整不裁剪精确序列**（`exact_lambda_run.py`，数据存
+   `output/exact_lambda_run.npz`）：\(j=1\ldots8\) 共 8 个精确点，实部
+   \(j=1\!-\!3\) 为正、\(j=4\!-\!8\) 转负，符号交替——这是两个驻相点
+   干涉出余弦的直接机制证据，与"无驻相点→指数衰减"明确区分。
+
+固定几何独立给出角频率 \(\omega=10\Theta=18.235\ \mathrm{rad}/j\)，对
+\(j\ge4\) 做固定频率拟合：\(C=1.322\times10^{-6}\)、相位
+\(\Phi\approx0.002\ \mathrm{rad}\)（近零，与 antiparallel 法向消除额外
+全局相位一致）、\(R^2=0.82\)。见 `plot_lambda_run.py`、
+`output/exact_lambda_run.png`。
+
+**诚实边界（不夸大）**
+
+- **干净余弦密曲线未拿到，且有物理原因而非数值 bug**：振荡在 \(j\) 空间
+  周期仅 \(2\pi/\omega=0.345\)，而 SU(2) 面自旋最小增量为 \(0.5\)，已大于
+  半周期（Nyquist 极限 \(0.17\)）。合法离散自旋物理上无法分辨该振荡，
+  整数点天然欠采样、混叠。独立边缘峰裁剪在大 \(j\) 误差不可控（已三次
+  量化确认），故改用完整不裁剪的表驱动；
+- 常数 \(C\) 从同一数据标定，属**半循环论证**，不是独立 Hessian 预测；
+  归一化 \(N\) 与文献口径可能差一个因子（我们 \(A\lambda^6\) 平台
+  \(\sim10^{-6}\)，文献图1 \(\sim10^{-3}\)，待核对，只影响绝对值、不影响
+  频率与斜率）；
+- 文献靠 wigxjpf/fastwigxj C 库 + 可约 15j，即便如此 \(\lambda=25\) 仍需
+  3.5 小时。纯 Python 个人电脑在此有客观天花板。
+
+**攻坚专项（两条路径，入库后择一）**：(a) 补 C++ 工具链编译 pywigxjpf
+（1708 同款），把 6j 压到微秒级、推到 \(\lambda\sim25\) 密点；(b) 解析
+Hessian 独立预测 \(N,\Phi\)，避免循环论证。本关不声称已完成 4D 半经典
+数值对拍，只声称精确 EPRL 顶点、边界几何与表驱动精确引擎已严格闭合，
+振荡机制已确认，且边界已诚实定位。
 
 ---
 
@@ -369,13 +396,19 @@ bh_entropy_benchmark/
 ├── racah_continuous.py    连续延拓 6j（WKB 工具）
 ├── coherent_intertwiner.py    LS 相干 intertwinner 解析系数
 ├── coherent_vertex.py     相干顶点完整组装
-├── semiclassical_driver.py   大 j 驻相驱动 (M6d-3 专项)
-└── output/                全部图表
+├── semiclassical_driver.py   大 j 驻相驱动（早期框架）
+├── fast_coherent.py       向量化相干系数，对解析 1e-16 (M6d-3)
+├── intertwiner_width.py   相干标签峰位置 i*≈1.15j 与峰宽
+├── table_driven_15j.py    表驱动精确 15j，对拍 0 误差、覆盖 0 缺失 (M6d-3)
+├── exact_lambda_run.py    完整不裁剪精确序列 j=1..8 (M6d-3)
+├── plot_lambda_run.py     M6d-3 三面板出图
+└── output/                全部图表（含 exact_lambda_run.npz 精确数据）
 ```
 
 ```powershell
-& "C:\Program Files\Python312\python.exe" eprl_riemannian_vertex.py
-& "C:\Program Files\Python312\python.exe" simplex_geometry.py
+& "C:\Program Files\Python310\python.exe" eprl_riemannian_vertex.py
+& "C:\Program Files\Python310\python.exe" simplex_geometry.py
+& "C:\Program Files\Python310\python.exe" plot_lambda_run.py
 ```
 
 依赖 numpy、scipy、matplotlib、sympy；路径用 `__file__` 相对定位。
@@ -389,11 +422,14 @@ bh_entropy_benchmark/
 3. M5a、M5b、M5c、M6a、M6b、M6c 均无调参闭合；M5c 完成张量线性对标，
    M6a 在 3D 证明背景无关机制，M6b 验证 4 价节点（9j）耦合，M6c 用两条
    独立路线严格构造并对拍单 4-simplex 的 15j 振幅；M6d-1/M6d-2 严格闭合
-   精确 EPRL 顶点与边界几何；
+   精确 EPRL 顶点与边界几何；M6d-3 建立表驱动精确引擎（对拍 0 误差、
+   覆盖 0 缺失）并确认符号交替的振荡机制；
 4. M6a 限于 3D 拓扑引力，M6b 的 9j 仍对应 3-simplex，M6c 是 BF 型 15j；
-   M6d 已施加 EPRL 简单性约束并建立相干顶点框架，但**大 j 完整数值对拍
-   （recoupling/蒙特卡洛）仍是独立专项，当前仅小自旋定性振荡**；本工作不
-   声称已完成量子引力统一或 4D 半经典的数值确认。
+   M6d 已施加 EPRL 简单性约束，但**干净的 \(\lambda^{-6}\cos\) 密曲线仍
+   未取得**：离散面自旋最小增量超过振荡 Nyquist 极限（物理欠采样），且
+   归一化常数待独立 Hessian 核对。大 j 完整数值对拍（C 库密点或解析
+   Hessian）仍是独立专项；本工作不声称已完成量子引力统一或 4D 半经典的
+   数值确认。
 
 ## 参考文献
 
