@@ -1,0 +1,12 @@
+# 编译产物
+*.pyd
+*.obj
+*.lib
+*.exp
+*.dll
+Release/
+j15core_ext.c
+
+# 第三方源码（按 Readme 自行下载）
+_vendor/
+__pycache__/
