@@ -14,6 +14,7 @@ LS 相干 intertwinner：构造、群平均、在标准 intertwinner 基下的�
 """
 import numpy as np
 from sympy.physics.wigner import wigner_d_small
+from sympy import Rational
 import importlib.util
 import os
 
@@ -49,9 +50,11 @@ def small_d(j, beta):
     """标准 Wigner d^{(j)}(β)，磁序升序（m=-j..+j）。
 
     sympy wigner_d_small 给的是 d(β)^T（=d(-β)）且磁序降序，故转置后
-    反转两轴。仅支持整数 j。
+    反转两轴。支持整数与半整数 j（2026-12-24 改：原为 int(j)，半整数会被
+    截断成相邻整数、矩阵少一行，导致 analytic_coefficients 取列时越界）。
     """
-    m = np.array(wigner_d_small(int(j), beta).evalf().tolist(), dtype=float)
+    jr = Rational(int(round(2 * j)), 2)
+    m = np.array(wigner_d_small(jr, beta).evalf().tolist(), dtype=float)
     m = m.T                       # d(β)，磁序仍降序
     return m[::-1, ::-1]          # 反转成升序
 
@@ -104,17 +107,46 @@ def group_average(j_list, n_list, n_alpha=12, n_beta=10, n_gamma=12):
     return result
 
 
+# ---------------------------------------------------------------------------
+# 缓存层（2026-12-25 提速，不改变任何数值）
+#   原实现把 coherent_component 放在四重循环最内层，每次都重算整张 sympy
+#   Wigner-d 矩阵；build(j=5) 单次 > 2 min。改为每节点算一次 d(β) 与 4 个分量。
+# ---------------------------------------------------------------------------
+_D_CACHE = {}
+
+
+def _d(j, beta):
+    key = (float(j), float(beta))
+    d = _D_CACHE.get(key)
+    if d is None:
+        d = small_d(j, beta)
+        _D_CACHE[key] = d
+    return d
+
+
+def _coherent_vec(j, n):
+    """节点 (j, n) 的全部 <m|j,n>，只调用一次 small_d。"""
+    alpha, beta = n
+    d = _d(j, beta)
+    col = int(2 * j)
+    return {m: np.exp(-1j * m * alpha) * d[int(m + j), col] for m in fj.mvals(j)}
+
+
 def coherent_component(j, n, m):
     """<m|j,n⟩ = D^{(j)}_{m j}(α,β,0) = e^{-imα} d_{m j}(β)。"""
     alpha, beta = n
-    d = small_d(j, beta)
+    d = _d(j, beta)
     row = int(m + j)
     col = int(2 * j)          # m'=j，升序最后一列
     return np.exp(-1j * m * alpha) * d[row, col]
 
 
 def analytic_coefficients(j_list, n_list):
-    """解析展开系数 c(k)：CG 与相干态分量收缩，无需数值群平均。"""
+    """解析展开系数 c(k)：CG 与相干态分量收缩，无需数值群平均。
+
+    2026-12-25：相干分量按节点预计算（原实现在最内层循环里重复求值）。
+    """
+    comp = [_coherent_vec(j, n) for j, n in zip(j_list, n_list)]
     coeffs = {}
     for k in fj.spin_values(2 * j_list[0]):
         s = 0.0
@@ -125,9 +157,34 @@ def analytic_coefficients(j_list, n_list):
                 for m2 in fj.mvals(j_list[1]):
                     c12 = fj.cg(j_list[0], m1, j_list[1], m2, k, q)
                     if c12:
+                        left += c12 * comp[0][m1] * comp[1][m2]
+            # 右对 (3,4)->k,-q
+            right = 0.0
+            for m3 in fj.mvals(j_list[2]):
+                for m4 in fj.mvals(j_list[3]):
+                    c34 = fj.cg(j_list[2], m3, j_list[3], m4, k, -q)
+                    if c34:
+                        right += c34 * comp[2][m3] * comp[3][m4]
+            # (-1)^(k-q)。半整数 k-q 时 CG 已为 0，这里也给实数以免复数污染
+            sg = 1.0 if int(round(2 * (k - q))) % 4 == 0 else -1.0
+            s += sg * left * right
+        coeffs[k] = s / np.sqrt(2 * k + 1)
+    return coeffs
+
+
+def analytic_coefficients_ref(j_list, n_list):
+    """原实现，原样保留：只用于回归比对（2026-12-25）。"""
+    coeffs = {}
+    for k in fj.spin_values(2 * j_list[0]):
+        s = 0.0
+        for q in fj.mvals(k):
+            left = 0.0
+            for m1 in fj.mvals(j_list[0]):
+                for m2 in fj.mvals(j_list[1]):
+                    c12 = fj.cg(j_list[0], m1, j_list[1], m2, k, q)
+                    if c12:
                         left += c12 * coherent_component(j_list[0], n_list[0], m1) \
                                 * coherent_component(j_list[1], n_list[1], m2)
-            # 右对 (3,4)->k,-q
             right = 0.0
             for m3 in fj.mvals(j_list[2]):
                 for m4 in fj.mvals(j_list[3]):
@@ -135,7 +192,8 @@ def analytic_coefficients(j_list, n_list):
                     if c34:
                         right += c34 * coherent_component(j_list[2], n_list[2], m3) \
                                  * coherent_component(j_list[3], n_list[3], m4)
-            s += (-1) ** (k - q) * left * right
+            sg = 1.0 if int(round(2 * (k - q))) % 4 == 0 else -1.0
+            s += sg * left * right
         coeffs[k] = s / np.sqrt(2 * k + 1)
     return coeffs
 
@@ -156,3 +214,4 @@ if __name__ == "__main__":
     # 系数向量范数（相干 intertwinner 范数）
     cn = np.array([c for c in coeffs.values()])
     print(f"系数向量范数：{np.linalg.norm(cn):.6f}")
+
