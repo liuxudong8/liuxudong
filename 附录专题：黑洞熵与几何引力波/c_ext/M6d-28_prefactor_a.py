@@ -15,7 +15,7 @@ print(f"        c10={c10:+.6f}  c1g={c1g:+.6f}")
 
 print("\n[自检] 原点处用 cx.hess_at 重算 det(-2 hess)")
 m0=np.zeros(12, dtype=complex)
-H=cx.hess_at(m0, h=1e-6)
+H=cx.hess_at(m0)   # M6d-36: h 取默认 1e-4；h=1e-6 即使中心差分仍有 1.4e-3 舍入误差
 val=np.linalg.det(-2.0*H)
 print(f"  det(-2*hess_at(0)) = {val:+.6f}   模 = {abs(val):.9f}   辐角 = {np.angle(val):+.9f}")
 print(f"  存档 det0 模 = {abs(det0):.9f}  (相对差 {abs(abs(val)-abs(det0))/abs(det0):.2e})")
