@@ -58,7 +58,7 @@ print(f"    几何: |det|={abs(detg):.9f}  Phi_g={Phig:+.9f}  ImS={wS:.12f}")
 print(f"    振幅比 |det0/detg|^(1/2) = {abs(det0/detg)**0.5:.6f}")
 dPhi=Phig-Phi0
 print(f"    Phi_g-Phi_0 = {dPhi:+.9f}   => delta_th = {dPhi/2:+.9f}   (旧值 -0.3227745)")
-print(f"    => z1_th = (pi/2+delta)/w = {(np.pi/2+dPhi/2)/wS:.6f}   (旧 3.080028)")
+print(f"    => z1_th = (pi/2+delta)/omega = {(np.pi/2+dPhi/2)/(wS/2.0):.6f}  [M6d-37: 原来除的是 ImS=2*omega，少一半]")
 
 # ---------- c1
 def c1_at(m,h,hq=1e-3,cross=False):

@@ -78,8 +78,10 @@ def main():
     print(f"\nQ2  次阶系数（order=1, phi*={phi:.4f}）:")
     print(f"  c0 = {c[0]:.6e}    c0_1/j = {c[2]:.6e}   比 |d0/c0| = {abs(c[2])/abs(c[0]):.3f}")
     print(f"  c1 = {c[1]:.6e}    c1_1/j = {c[3]:.6e}   比 |d1/c1| = {abs(c[3])/abs(c[1]):.3f}")
+    _f = np.load(os.path.join(OUT, "c1_nextorder.npz"))
+    _pred_ratio = float(np.sqrt(abs(complex(_f["det0"])) / abs(complex(_f["detg"]))))
     print(f"  |c1/c0| = {abs(c[1])/abs(c[0]):.4f}   (鞍点前因子预言 "
-          f"{np.sqrt(11.49/11.41):.4f})")
+          f"{_pred_ratio:.6f}  [M6d-37: 原来硬编码 sqrt(11.49/11.41)=1.0035])")
 
     # Q3 相对相位的鞍点预言
     m0 = np.zeros(cx.N, complex)
