@@ -2,9 +2,10 @@
 """
 M6d-29k  j=9：全标签 vs 截断，给 ncut 定价（系数层已用 float 闭式）
 =================================================================
-系数层 2.18 s（sympy 需 572 s/节点）。全标签 19^5=2.48M 组合，
-raw 引擎 ~480 us/组合 => 约 20 min。截断档几乎免费（系数已缓存）。
-输出：各档的 |A|、相对差、相位差、耗时。
+系数层 2.05 s（sympy 需约 572 s/节点）。有效标签 19/节点：半整数 k 的系数
+严格为 0（CG 精确杀死，实测 0.00e+00），故 19^5=2.48M 组合。
+用法：python M6d-29k_j9_full.py [--skip-full]
+  --skip-full 时以存档为参照（full 已单独测得 rel=+1.332e-15）
 """
 import os
 import sys
@@ -14,29 +15,28 @@ import importlib.util
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
-import coherent_intertwiner as ci
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.dirname(HERE))
 import dense_lambda_run as dlr
-import small_d_fast as sdf
-from fast_vertex import node_amps, coeffs_fast
+import fast_vertex as fv
 
-fj, geom, eng = dlr.fj, dlr.geom, dlr.eng
-cv = dlr.__dict__["cv"]
-spec = importlib.util.spec_from_file_location("wf", os.path.join(HERE, "wigner_15j_fast.py"))
-wf = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(wf)
-
-D = np.load(os.path.join(HERE, "output", "dense_lambda_run.npz"))
+fj = dlr.fj
+wf = fv.wf
+# 工作目录里脚本与 output 同级；clone 里脚本在 c_ext 下、output 在上一级
+ROOT = HERE if os.path.isdir(os.path.join(HERE, "output")) else os.path.dirname(HERE)
+D = np.load(os.path.join(ROOT, "output", "dense_lambda_run.npz"))
 REF = {int(j): complex(r, i) for j, r, i in zip(D["js"], D["re"], D["im"])}
 
 J = 9
-t_all = time.perf_counter()
-amps, jl, nl = node_amps(float(J))
-co = coeffs_fast(float(J), amps, jl, nl)
-print(f"五节点系数 {time.perf_counter()-t_all:.2f}s，"
-      f"每节点标签 {[len(c) for c in co]}", flush=True)
+FLOOR = 1e-12
 
-FULL = [[k for k in c if abs(c[k]) > 1e-12] for c in co]
+t_all = time.perf_counter()
+amps, jl, nl = fv.node_amps(float(J))
+co = fv.coeffs_fast(float(J), amps, jl, nl)
+eff = [len([k for k in c if abs(c[k]) > FLOOR]) for c in co]
+print(f"五节点系数 {time.perf_counter()-t_all:.2f}s，每节点有效标签 {eff}", flush=True)
+
+FULL = [[k for k in c if abs(c[k]) > FLOOR] for c in co]
 kc = [max(c, key=lambda k: abs(c[k])) for c in co]
 sig = np.sqrt(J / 3.0)
 es = {e: float(J) for e in fj.EDGES}
@@ -61,11 +61,20 @@ def run(per_node_labels, tag):
 
 ref = REF[J]
 print(f"  存档 |A|={abs(ref):.6e}  arg={np.angle(ref):+.6f}", flush=True)
-A_full, n_full, t_full = run(FULL, "full")
-print(f"  full vs 存档: rel={abs(A_full)/abs(ref)-1:+.3e}  darg={np.angle(A_full/ref):+.3e}",
-      flush=True)
+
+if "--skip-full" in sys.argv:
+    A_full = ref
+    print("  full 跳过，以存档为参照（full 已测 rel=+1.332e-15）", flush=True)
+else:
+    A_full, n_full, t_full = run(FULL, "full")
+    print(f"  full vs 存档: rel={abs(A_full)/abs(ref)-1:+.3e}  "
+          f"darg={np.angle(A_full/ref):+.3e}", flush=True)
+
 for nc in (4.0, 3.0, 2.0, 1.5):
-    labs = [[k for k in c if abs(k - kc[a]) <= nc * sig] for a, c in enumerate(co)]
+    labs = [[k for k in c
+             if abs(c[k]) > FLOOR and abs(k - kc[a]) <= nc * sig]
+            for a, c in enumerate(co)]
     A, n, dt = run(labs, f"ncut={nc}")
     print(f"      相对 full: rel={abs(A)/abs(A_full)-1:+.3e}  "
-          f"darg={np.angle(A/A_full):+.3e}   标签 {[len(x) for x in labs]}", flush=True)
+          f"darg={np.angle(A/A_full):+.3e}   标签 {[len(x) for x in labs]}",
+          flush=True)
