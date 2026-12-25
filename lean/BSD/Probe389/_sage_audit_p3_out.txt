@@ -1,0 +1,15 @@
+a=1: theta10=16 theta12=16 theta30=16 full=16 OK
+a=2: theta10=19 theta12=19 theta30=19 full=19 OK
+a=3: theta10=16 theta12=16 theta30=16 full=16 OK
+a=4: theta10=18 theta12=18 theta30=18 full=18 OK
+a=5: theta10=11 theta12=11 theta30=11 full=11 OK
+a=6: theta10=6 theta12=6 theta30=6 full=6 OK
+a=7: theta10=32 theta12=32 theta30=32 full=32 OK
+a=8: theta10=30 theta12=30 theta30=30 full=30 OK
+a=9: theta10=3 theta12=3 theta30=3 full=3 OK
+a=10: theta10=24 theta12=24 theta30=24 full=24 OK
+a=12: theta10=25 theta12=25 theta30=25 full=25 OK
+a=29: theta10=31 theta12=31 theta30=31 full=31 OK
+a=93: theta10=4 theta12=4 theta30=4 full=4 OK
+a=60: theta10=18 theta12=18 theta30=18 full=18 OK
+a=77: theta10=12 theta12=12 theta30=12 full=12 OK

@@ -1,0 +1,7 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+#an = 50000
+eta astar=1  checkfeq=-5
+  *** lfuncreate: Warning: increasing stack size to 16000000.
+eta astar=conj checkfeq=-5
+eta L1(1)=4.9098500369129333522552480141603036183
+eta L1(3/2)=0.25589111743728132709185796239760749808

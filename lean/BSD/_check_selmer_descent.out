@@ -1,0 +1,23 @@
+'BSD.SelmerDescent.sha_finite_EK_of_selmer_descent' depends on axioms: [propext,
+ BSD.Positivity.zeroOrderE,
+ BSD.Positivity.zeroOrderE5,
+ BSD.SelmerDescent.SelFiniteE,
+ BSD.SelmerDescent.SelFiniteE5,
+ BSD.SelmerDescent.SelFiniteEK,
+ BSD.SelmerDescent.sel_finite_E5_of_rank_le_one,
+ BSD.SelmerDescent.sel_finite_E_of_rank_le_one,
+ BSD.SelmerDescent.selmer_finite_EK_of_both,
+ BSD.SelmerDescent.sha_finite_of_selmer_finite,
+ BSD.SymmetryReduction.ShaFiniteEK]
+'BSD.SelmerDescent.sha_finite_EK_11_via_selmer' depends on axioms: [propext,
+ BSD.Positivity.zeroOrderE,
+ BSD.Positivity.zeroOrderE5,
+ BSD.SelmerDescent.SelFiniteE,
+ BSD.SelmerDescent.SelFiniteE5,
+ BSD.SelmerDescent.SelFiniteEK,
+ BSD.SelmerDescent.sel_finite_E5_of_rank_le_one,
+ BSD.SelmerDescent.sel_finite_E_of_rank_le_one,
+ BSD.SelmerDescent.selmer_finite_EK_of_both,
+ BSD.SelmerDescent.sha_finite_of_selmer_finite,
+ BSD.SymmetryReduction.ShaFiniteEK]
+

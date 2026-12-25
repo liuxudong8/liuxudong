@@ -1,0 +1,546 @@
+%!TEX root = Kato.tex
+
+
+\def\Bd{\boldsymbol d}
+\def\rmd{{\rm d}}
+\newcommand\unip[1]{u(#1)}
+\newcommand\aone[1]{\pDII{#1}{1}}
+\renewcommand\cond[1]{c(#1)}
+
+%\newcommand\stt[1]{\left\{#1\right\}}
+\newcommand{\wtd}{\widetilde}
+\newcommand{\Dmd}[1]{\langle #1\rangle}
+\newcommand{\beq}{\begin{equation}}
+\newcommand{\eeq}{\end{equation}}
+\def\isoto{\stackrel{\sim}{\to}}
+\newcommand{\wh}{\widehat}
+\def\hookto{\hookrightarrow}
+\def\longto{\longrightarrow}
+\def\parref#1{\ref{#1}}
+\def\thmref#1{Theorem~\parref{#1}}
+\def\expectthmref#1{Expected theorem~\parref{#1}}
+\def\propref#1{Proposition~\parref{#1}}
+\def\corref#1{Corollary~\parref{#1}}     \def\remref#1{Remark~\parref{#1}}
+\def\secref#1{\S\parref{#1}}
+\def\lmref#1{Lemma~\parref{#1}}
+
+\def\cH{{\mathcal H}}
+\def\uf{\varpi}
+\def\bfC{\mathbf C}
+\def\frakg{{\mathfrak g}}
+\def\frakL{{\mathfrak L}}
+\def\imply{\Rightarrow}
+\def\Spec{\mathrm{Spec}\,}
+\def\padic{$p$-adic}
+\def\bfz{{\mathbf z}}
+\def\bfw{{\mathbf w}}
+\def\bfu{{\mathbf u}}
+\def\bfG{{\mathbf G}}
+\def\ulQ{{\ul{Q}}}
+\def\ulT{\ul{T}}
+\def\ulk{\ul{k}}
+\def\Qtn{D^\x}
+\def\Om{\boldsymbol \omega}
+\def\Qx{{Q_1}}
+\def\Qy{{Q_2}}
+\def\Qz{{Q_3}}
+\def\unb{{\rm unb}}
+\def\bal{{\rm bal}}
+\def\qme{q}
+\def\Tau{\boldsymbol\tau}
+\def\Eta{\boldsymbol\eta}
+\def\addchar{\boldsymbol\psi}
+\def\newW{W}
+\def\bfL{\bft}
+\def\bfa{\mathbf a}
+\def\ot{\otimes}
+\def\bdsH{{\boldsymbol H}}
+\def\bdsf{{\boldsymbol f}}
+\def\bdsg{{\boldsymbol g}}
+\def\bdsh{{\boldsymbol h}}
+\def\cyc{\boldsymbol\varepsilon_{\rm cyc}}
+\def\Zp{\Z_p}
+\def\rmH{{\rm H}}
+\def\IwH{\wh\rmH}
+\def\opcpt{U}
+\def\Iw{{\rm Iw}}
+\def\dR{{\rm dR}}
+\def\Tw{{\rm Tw}}
+\def\wG{\widetilde{G}}
+\def\cl{{\rm cl}}
+\def\rig{{\rm rig}}
+\def\cris{{\rm cris}}
+\def\loc{{\rm loc}}
+\def\bfD{{\mathbf D}}
+\def\sD{{\mathscr D}}
+\def\bfx{{\mathbf x}}
+\def\sH{{\mathscr H}}
+\def\Exp{\Omega}
+\def\cyc{\varepsilon_\cF}
+\def\gen{{\boldsymbol \gamma}}
+\def\Gm{\wh\bfG_m}
+\def\Sel{{\rm Sel}}
+\def\frakm{\mathfrak m}
+\def\Mod{{\bf Mod}}
+\def\om{g}
+\def\bfe{\boldsymbol{e}}
+\def\COL{{\rm Col}}
+\def\ur{{\rm ur}}
+\def\base{K}
+\def\frakp{{\mathfrak p}}
+\def\frakP{{\mathfrak P}}
+\newcommand\ol[1]{\overline{#1}}
+\newcommand{\bpair}[2]{\left[ #1, #2\right]}
+\def\Proj{{\rm pr}}
+\def\Qpur{\cQ}
+\def\Cp{\bC_p}
+\def\et{\rm et}
+\def\cris{{\rm cris}}
+\def\Fr{\mathrm{Fr}}
+\section{Derived $p$-adic height pairings}
+
+In this section, we review the definition of the derived $p$-adic height pairings in \cite{howard-derived}. 
+
+\subsection{Notation and definitions}
+%\def\Lam{{\Lambda_\cO}}
+Let $p$ be a prime, let $\base$ be a number field, and let $\Sigma$ be a finite set of places of $\base$ containing the archimedean places and the places above $p$. Let $\base_\Sigma$ be the maximal algebraic extension of $\base$ unramified outside $\Sigma$ and set $G_{\base,\Sigma}=\Gal(\base_\Sigma/\base)$. Let $\base_\infty/\base$ be a $\Zp$-extension in $\base_\Sigma$, and assume that all primes above $p$ are totally ramified in $\base_\infty$. Denote by $\base_n$ be the subfield with of $K_\infty$ with $[\base_n\colon \base]=p^n$, and set $\Gamma_n=\Gal(K_n/K)$ and  $\Gamma_\infty=\Gal(K_\infty/K)$. Let $\Lam=\Zp\dBr{\Gamma_\infty}$ and let $\kappa_\Lam\colon G_{\base,\Sigma}\to \Gal(\base_\infty/\base)\to \Lam^\x$ be the tautological character 
+$\kappa_\Lam(\sigma)=\sigma|_{\base_\infty}$. Let $\iota\colon \Gamma_\infty\to \Gamma_\infty$ be the involution $\gamma\mapsto \gamma^{-1}$, and for any $\Lam$-module $M$ and $k\in\mathbf{Z}$, let $M\{k\}$ be the $G_{\base,\Sigma}$-module $M$ on which $G_{\base,\Sigma}$ acts via $\kappa_\Lam^k$. 
+
+Let $\cO$ be a local ring finitely generated over $\Zp$, let $\frakm$ be the maximal ideal of $\cO$, and put $\Lam_\cO=\Lam\ot_{\Zp}\cO$. Denote by $\Mod_\cO$ the category of $\cO[G_{\base,\Sigma}]$-modules finite free over $\cO$. For $T$ an object of $\Mod_\cO$ we let $T_{\Lam}=T\ot_\cO\Lam_\cO\{-1\}$ be the $G_{\base,\Sigma}$-module $T\ot_\cO\Lambda_\cO$ twisted by $\kappa_\Lam^{-1}$. Let $\cK$ be the localization of $\Lam_\cO$ at the prime $\frakm\Lam_\cO$, and set $P=\cK/\Lam_\cO$. Likewise we define $T_\cK=T\ot_\cO\cK\{-1\}$ and $T_P=T\ot_{\cO} P\{-1\}$. We shall denote the limits 
+\[
+\rmH^1(\base_\infty,T):=\dirlim_n\rmH^1(\base_n,T),\quad\quad\wh\rmH^1(\base_\infty,T):=\prolim_n \rmH^1(\base_n,T)
+\] 
+with respect to the restriction and corestriction maps, respectively. Let \[\Proj_{K_n}\colon \wh\rmH^1(K_\infty,T)\to \rmH^1(K_n,T)\] be the canonical projection map. Throughout we shall make use of the identification
+\[
+\rmH^1(\base,T_\Lam)=\wh\rmH^1(\base_\infty,T) 
+\]
+deduced from \cite[Lem.~1.4]{howard-derived} and Shapiro's lemma. 
+Let $T^*=\Hom(T,\cO(1))$ %be the dual of $T$, which is again an object of $\Mod_\cO$, 
+and denote by $e\colon T\times T^*\to \cO(1)$ the canonical $G_{\base,\Sigma}$-equivariant perfect paring, which uniquely extends to a perfect $G_{\base,\Sigma}$-equivariant pairing
+\[
+e_\Lam\colon T_\Lam\times T^*_\Lam\to\Lam_\cO(1)
+\]
+characterized by 
+\[
+e_\Lam(t\ot \lam_1,s\ot \lam_2)=\lam_1\lam_2^\iota e_\Lam(t,s)\quad
+%\text{ for all }\lam_1,\lam_2\in\Lam_\cO.
+\]
+for all $\lam_1,\lam_2\in\Lam_\cO$. 
+
+For any place $v$ of $K$ and any finite extension $L$ of $K_v$, let $\inv_L:\rmH^2(L,\cO(1))\iso \cO$ be the invariant map and let 
+$\pairing_{L}\colon \rmH^1(L,T)\times\rmH^1(L,T^*)\to\cO$ be the perfect pairing $\pair{z}{w}_L:=\inv_L(z\cup w)$, and define the bilinear pairing 
+\begin{align*}\pairing_{\base_\infty,v}\colon \rmH^1(\base_v,T_\Lam)\times \rmH^1(\base_v,T^*_\Lam)&\to \rmH^2(\base_v,\Lam_\cO(1))\iso\Lam_\cO
+%,\quad \pair{\bfz}{\bfw}_{\base_\infty,v}=\inv_v(e_\Lam(\bfz\cup\bfw)).
+\end{align*}
+by $\pair{\bfz}{\bfw}_{\base_\infty,v}=\inv_v(e_\Lam(\bfz\cup\bfw))$. 
+Fix a topological generator $\gen$ of $\Gamma_\infty$ and set
+\[
+\om_n:=\boldsymbol{\gamma}^{p^n}-1\in\Lam.
+\]
+Thus $\Lam_\cO/(g_n)\iso\cO[\Gamma_n]$, and if $\bfz=(\bfz_n)\in\rmH^1(K_v,T_\Lam)=\prolim_n\rmH^1(\base_{n,v},T)$ and $\bfw=(\bfw_n)\in\rmH^1(\base_v,T_\Lam^*)=\prolim_n\rmH^1(\base_{n,v},T^*)$, then  
+\beq\label{E:pairing1.H}\pair{\bfz}{\bfw}_{\base_{\infty,v}}\pmod{\om_n}=\sum_{\tau\in\Gamma_n}\pair{\bfz_n^{\tau^{-1}}}{\bfw_n}_{\base_{n,v}}\tau.\eeq
+
+Let $\cF=\stt{\rmH^1_\cF(\base_v,T_\cK)}_{v\in\Sigma}$ be a Selmer structure on $T_\cK$, namely a choice of $\cK$-submodule $\rmH^1_\cF(\base_v,T_\cK)\subset\rmH^1(\base_v,T_\cK)$ for every $v\in\Sigma$, and let $\rmH^1_\cF(\base_v,T_P)$ be the image of the natural  map $\rmH^1_\cF(\base_v,T_\cK)\to \rmH^1(\base_v,T_P)$ induced by the quotient $\cK\to P$.  Define the Selmer module $\rmH^1_\cF(\base,T_P)$ to be the kernel of the map
+\[
+\rmH^1(G_{\base,\Sigma},T_P)\to \prod_{v\in\Sigma}\rmH^1(\base_v,T_P)/H^1_\cF(\base_v,T_P).
+\]
+
+\subsection{Abstract Rubin formula}
+\label{subsec:height}
+
+In this subsection, we suppose that $\frakm^m=0$ for some $m>0$, namely that $\cO$ is Artinian. By \cite[Lem.~1.2]{howard-derived}, we then have
+\[
+K=\bigcup_{n=0}^\infty\Lam_\cO\frac{1}{\om_n}.
+\]   
+Moreover, by \cite[Lem.~1.5]{howard-derived}  and Shapiro's lemma, there is a natural isomorphism
+%\beq\label{E:iso1.H}\eta_{\gen}\colon \rmH^1(F,T\ot_{\cO}\Lam \om_n^{-1}/\Lam)\iso\rmH^1(F,T\ot_\cO\Lam/\om_n)\iso\rmH^1(F_n,T).\eeq We obtain an isomorphism
+\beq\label{E:iso1.H}\eta_{\gen}\colon \rmH^1(\base,T_P)=\dirlim_{n}\rmH^1(\base,T_\Lam\ot\Lam_\cO\om_n^{-1}/\Lam_\cO)\iso\dirlim_n\rmH^1(\base_n,T_\Lam/\om_n T_\Lam)=\rmH^1(\base_\infty,T).\eeq
+By definition, for  $\bfz=\stt{\bfz_n}\in\wh\rmH^1(\base_\infty,T)$ we have 
+\beq\label{E:iso2.H}\eta_\gen(\frac{\bfz}{\gen-1})=\Proj_\base(\bfz)\in\rmH^1(\base,T).\eeq
+%\[e_n(\lam t,s)=\lam e_n(t,s)=e_n(t,\lam^\iota s)\text{ for }\lam\in\Lam_n.\]
+%\begin{align*}e_n(t,s)=&\sum_{\gamma,x\in\Gamma_n}e(\mu_t(x),\mu_s(x\gamma^{-1}))\gamma\\
+%=&\sum_{\gamma,x\in\Gamma_n}e(x^{-1}t(x),\gamma x^{-1}s(x\gamma^{-1}))\gamma.
+%\end{align*}
+%\begin{lm}There is a natural isomorphism $\rmH^1(F,T_{\Lam}/\om_n)\iso \rmH^1(F_n,T)$. 
+%\end{lm}
+%\begin{proof}
+%For $T$ an object in $\Mod_\cO$, put
+%\[T_n:=\Ind_{G_{F_n}}^{G_F}T=\stt{f\colon G_F\to T\mid f(hg)=hf(g),\,h\in G_{F_n}}.\] 
+%Then $\sigma\in G_F$ and $\gamma\in\Gamma_n$ acts on $f\in T_n$  by
+%\begin{align*} \sigma f(g)&=f(g\sigma);\\
+%(\gamma* f)(g)&=\wtd\gamma f(\wtd\gamma^{-1} g),\quad
+%\wtd \gamma\in G_F\text{ such that }\wtd\gamma|_{F_n}=\gamma,\end{align*}
+%and define a function $\mu_f\colon \Gamma_n\to T$ by $\mu_f(\gamma):=(\gamma^{-1} *f)(1)$.
+%There is a natural isomorphism as $\Lam_n[G_F]$-module
+%\[\theta\colon T_n\iso T\ot_\cO\Lam_n,\quad f\mapsto \sum_{\gamma\in \Gamma_n}\mu_f(\gamma)\ot\gamma=\sum_{\gamma\in\Gamma_n}\wtd\gamma^{-1} f(\wtd\gamma)\ot\gamma.\] \end{proof}
+For each $n$, let $\rmH^1_\cF(\base_n,T)$ be the Selmer module consisting of classes $s\in \rmH^1(\base_n,T)$ such that the image of $s$ in $\rmH^1(\base_\infty,T)$ belongs to $\eta_\gen(\rmH^1_\cF(\base,T_P))$. Thus \[\rmH^1_\cF(\base_\infty,T)=\dirlim_n\rmH^1_\cF(\base_n,T)=\eta_\gen(\rmH^1_\cF(\base,T_P)).\] Let $J$ be the augmentation ideal of $\Lam_\cO$, i.e.,   
+the principal ideal of $\Lam_\cO$ generated by $\gen-1$, and  
+for $r>0$ put
+\beq\label{E:1.H}Y_T^{(r)}:=\rmH^1_\cF(\base_\infty,T)[J]\cap J^{r-1}\rmH^1_\cF(\base_\infty,T).\eeq
+This defines a decreasing filtration $Y_T^{(1)}\supset Y_T^{(2)}\supset Y_T^{(2)}\supset\cdots$.
+
+Let $\cF^\perp=\stt{\rmH^1_{\cF^\perp}(\base_v,T^*_K)}_{v\in\Sigma}$ be the Selmer structure on $T^*_K$ such that $\rmH^1_{\cF^\perp}(\base_v,T^*_K)$ and $\rmH^1_\cF(\base_v,T_K)$ are orthogonal complements under local Tate duality for every $v\in\Sigma$, and let
+\[
+[-,-]_{\rm CT}\colon \rmH^1_\cF(\base,T_P)\times \rmH^1_{\cF^\perp}(\base,T^*_P)\to P
+\]
+be the $\Lam_\cO$-adic Cassels--Tate pairing of \cite[Thm.~1.8]{howard-derived}. The \emph{$r$-th derived height pairing} 
+\[
+h_\cO^{(r)}(-,-)\colon Y_T^{(r)}\times Y_{T^*}^{(r)}\to J^r/J^{r+1}
+\]
+in \cite[Def.~2.2]{howard-derived} is defined by 
+\begin{align*}
+h_\cO^{(r)}(z,w):=&(\gen-1)^2\cdot [\eta_{\gen}^{-1}(z),\eta_{\gen}^{-1}(w)]_{\rm CT}\\
+=&(\gen-1)^{r+1}\cdot[\eta_{\gen}^{-1}(u),\eta_{\gen}^{-1}(w)]_{\rm CT},
+%\quad\textrm{where $(\gen-1)^{r-1}u=z$,\,$u\in\rmH^1_\cF(F,T_P)$.}
+\end{align*}
+writing $z=(\gen-1)^{r-1}u$ with $u\in\rmH^1_\cF(\base,T_P)$. 
+Note that $[\eta_{\gen}^{-1}(u),\eta_{\gen}^{-1}(w)]_{\rm CT}\in (\gen-1)^{-1}\Lam/\Lam$, so that $h_\cO^{(r)}(z,w)$ belongs to $J^{r}/J^{r+1}$. 
+
+The following is a restatement of \cite[Thm.~2.5]{howard-derived}, which can be viewed as an abstract generalization of Rubin's formula \cite[Thm. 3.2(ii)]{rubin-ht} (\emph{cf.} \cite[Prop.~11.5.11]{nekovar310}). 
+\begin{prop}\label{P:12.H}
+Let $z\in Y_T^{(r)}$ and $w\in Y_{T^*}^{(r)}$. Suppose that there exist $\bfz\in \rmH^1(\base,T_\Lam)$ and $\bfw_\Sigma=(\bfw_v)\in\bigoplus_{v\in\Sigma}\rmH^1_{\cF^\perp}(\base_v,T^*_\Lam)$ such that $\Proj_\base(\bfz)=z$ and $\Proj_{\base_v}(\bfw_v)=\loc_v(w)$. Then \[
+h_\cO^{(r)}(z,w)=-\sum_{v\in\Sigma}\pair{\bfz}{\bfw_v}_{\base_{\infty,v}}\pmod{J^{r+1}}.
+\]
+\end{prop}
+
+\begin{proof}Let $y=\eta_\gen^{-1}(z)\in \rmH^1_\cF(\base,T_P)$ and $t=\eta_\gen^{-1}(w)\in\rmH^1_{\cF^\perp}(\base,T^*_P)$. Choose cochains $\wtd y\in C^1(G_{\base,\Sigma},T_\cK)$ and $\wtd t\in C^1(G_{\base,\Sigma},T^*_\cK)$ lifting $s$ and $t$, respectively, let $\ep_0\in C^2(G_{\base,\Sigma},P(1))$ be such that $d\ep_0=d\wtd y\cup \wtd t$, and choose $\wtd t_\Sigma\in \bigoplus_{v\in\Sigma}Z^1(G_{\base_v},T^*_\cK)$ lifting $\loc_\Sigma(\wtd t)\in\bigoplus_{v\in\Sigma}Z^1(\base_v,T^*_P)$. According to the definition of the Cassels--Tate pairing \cite[(2), p.~1321]{howard-derived}, we find that
+\beq\label{E:CT.H}\begin{aligned}
+h_\cO^{(r)}(z,w)&=(\gen-1)^2\cdot [y,t]_{\rm CT}
+=(\gen-1)^2\cdot \inv_\Sigma(\loc_{\Sigma}(\wtd y)\cup \wtd t_\Sigma-\loc_\Sigma(\ep_0)).\end{aligned}
+\eeq
+
+Let $\wtd\bfz\in Z^1(G_{\base,\Sigma},T_{\Lam})$ and $\wtd\bfw_\Sigma\in \bigoplus_{v\in\Sigma}Z^1(G_{\base_v},T^*_\Lam)$  be cocycles representing $\bfz$ and $\bfw_\Sigma$. %Choose an $N$ large enough such that $\om_{N}$ is divisible by $(\gen-1)^r$ in $\Lam_\cO$. Write $\om_{N}=(\gen-1)^rH$ for some $H\in \Lam_\cO$. Let \[\wtd y:=\frac{H\cdot \wtd \bfz}{\om_{N}}\in Z^1(G_{\base,\Sigma},T\ot \Lam_\cO\om_N^{-1}/\Lam_\cO)\] and let $y\in \rmH^1(G_{\base,\Sigma},T_P)$ be the class represented by $\wtd y$. 
+Then $\wtd y=\wtd\bfz/(\gen-1)$ and $\wtd t_\Sigma=\wtd\bfw_{\Sigma}/(\gen-1)$ are liftings of $z$ and $t_\Sigma$, and 
+using \eqref{E:CT.H} with $\ep_0=0$ (note that $d\wtd \bfz=0$), we obtain
+\begin{align*}h_\cO^{(r)}(z,w)%&=(\gen-1)^{r+1}\cdot [s,\eta_{\gen}^{-1}(w)]_{\rm CT}\\
+%&=(\gen-1)^{2}\frac{H}{\om_N\cdot (\gamma_\star^{-1}-1)}\inv_{\Sigma}(\loc_\Sigma(\bfz)\cup \bfw_\Sigma)\\
+&=(\gen-1)^2\cdot\inv_{\Sigma}(e_\Lam(\frac{\loc_\Sigma(\wtd\bfz)}{\gen-1}\cup \frac{\wtd\bfw_\Sigma}{\gen-1}))\\%\in J^r/J^{r+1}\\
+&=-\inv_{\Sigma}(e_\Lam(\loc_\Sigma(\bfz)\cup \bfw_\Sigma))=-\sum_{v\in\Sigma}\pair{\bfz}{\bfw_v}_{\base_{\infty,v}}\pmod{J^{r+1}}.\end{align*}
+This completes the proof.
+\end{proof}
+
+\subsection{Derived $p$-adic heights for elliptic curves}\label{SS:derived}
+
+Let $E$ be an elliptic curve over $\base$ with good ordinary reduction at every place above $p$. Let $T=\varprojlim_kE[p^k]$ be the $p$-adic Tate module of $E$, and take $\Sigma$ to consist of the archimedean places, the places above $p$, and the places of bad reduction of $E$. Let $T_k=E[p^k]$, and consider the modules $Y_{T_k}^{(r)}$ 
+defined in \eqref{E:1.H} taking for $\cF$ the Selmer structure in \cite[Def.~3.2]{howard-derived}. Since $T_k^*=T_k$ and $\cF^\perp=\cF$ by the Weil pairing, the discussion of $\S\ref{subsec:height}$ yields a derived height pairing $h_{\Z/p^k\Z}^{(r)}$ on $Y_{T_k}^{(r)}\times Y_{T_k}^{(r)}$. 
+The constructions of $Y_{T_k}^{(r)}$ and $h_{\Z/p^k\Z}$ are clearly compatible  
+under the quotient map $\Z/p^{k+1}\Z\to \Z/p^k\Z$, and in the limit they define
+\[
+Y_T^{(r)}:=\prolim_k Y_{T_k}^{(r)},\quad h^{(r)}:=\prolim_k h_{\Z/p^k\Z}^{(r)}.
+\]
+
+According to \cite[Lem.~4.1]{howard-derived} there is canonical isomorphism
+\begin{equation}\label{eq:how-iso}
+Y_T^{(1)}\ot_{\Zp}\Qp\simeq{\rm Sel}(\base,V_pE).
+\end{equation}
+Letting $S_p^{(r)}(E/\base)$ be the subspace of ${\rm Sel}(\base,V_pE)$ spanned by the image of $Y_T^{(r)}\subset Y_T^{(1)}$ under the  isomorphism $(\ref{eq:how-iso})$, we have $S_p^{(1)}(E/\base)={\rm Sel}(\base,V_pE)$ and for every $r>0$ we obtain the $r$-th derived $p$-adic height pairing 
+\[h^{(r)}: S_p^{(r)}(E/\base)\times S_p^{(r)}(E/\base)\to J^r/J^{r+1}\ot_{\Zp}\Qp,\] 
+where $J$ is the augmentation ideal of $\Lam=\Zp\dBr{\Gamma_\infty}$. 
+
+
+\begin{cor}\label{C:13.H}
+Let $z,w\in S_p^{(r)}(E/\base)$. Suppose that there exist a global class $\bfz\in \wh\rmH^1(\base_\infty,T)$ and local classes $\bfw_v\in\prolim_n\rmH^1_{\rm fin}(\base_{n,v},T)$ for every $v\mid p$ such that $\Proj_\base(\bfz)=z$ and $\Proj_{\base_v}(\bfw_{v})=\loc_v(w)$. Then 
+\[
+h^{(r)}(z,w)=-\sum_{v\mid p}\pair{\loc_v(\bfz)}{\bfw_v}_{\base_{\infty,v}}\pmod{J^{r+1}}.
+\]
+\end{cor}
+\begin{proof} This follows from \propref{P:12.H} and the fact that $\rmH^1(\base_{n,v},T)\ot\Qp=0$ for $v\ndivides p$.
+\end{proof}
+
+\section{Perrin-Riou's theory for Lubin--Tate formal groups}
+
+In this section we explicitly compute the derived $p$-adic height pairings for elliptic curves via Perrin-Riou's big exponential maps.
+
+\subsection{Preliminaries}
+
+We begin by reviewing the generalization of Perrin-Riou's theory \cite{PR115} to Lubin--Tate formal groups developed in \cite{kobayashi-pr}. Throughout we fix a completed algebraic closure $\Cp$ of $\Qp$. Let $\Qp^\ur\subset \Cp$ be the maximal unramified extension of $\Qp$ and let $\Fr\in\Gal(\Qp^\ur/\Qp)$ be the absolute Frobenius. Let $F/\Qp$ be a finite unramified extension and let $\cO=\cO_F$ be the valuation ring of $F$. Put
+\[R:=\cO\dBr{X}.\] 
+ 
+Let $\cF=\Spf R$ be a relative Lubin--Tate formal group of height one defined over $\cO$, and for each $n\in\Z$ set $\cF^{(n)}:=\cF\times_{\Spec\cO,\Fr^{-n}}\Spec\cO$. The Frobenius morphism $\varphi_\cF\in\Hom(\cF,\cF^{(-1)})$ induces a homomorphism $\varphi_\cF\colon R\to R$ defined by \[\varphi_\cF(f):=f^{\Fr}\circ\varphi_\cF,\] 
+where $f^{\Fr}$ is the conjugate of $f$ by $\Fr$. Let $\psi_\cF$ be the left inverse of $\varphi_\cF$ %, so that $\psi_\cF\varphi_\cF (f)=f$ and
+satisfying 
+\[
+\varphi_\cF\psi_\cF (f)=p^{-1}\sum_{x\in \cF[p]}f(X\oplus_\cF x).
+\] 
+Let $F_\infty=\bigcup_{n=1}^\infty F(\cF[p^n])$ be the Lubin--Tate $\Zp^\x$-extension associated with the formal group $\cF$, and for every $n\geqslant -1$, let $F_n$ be the subfield of $F_\infty$ with $\Gal(F_n/F)\iso(\Z/p^{n+1}\Z)^\times$ (so $F_{-1}=F$). Letting $G_\infty=\Gal(F_\infty/F)$, there is a unique decomposition $G_\infty=\Delta\times \Gamma^\cF_\infty$, where $\Delta\iso\Gal(F_0/F)$ is the torsion subgroup of $G_\infty$ and $\Gamma^\cF_\infty\iso \Zp$. 
+
+For every $a\in\Zp^\x$, there is a unique formal power series $[a](X)\in R$ such that 
+\[
+[a]^{\Fr}\circ\varphi_\cF =\varphi_\cF\circ [a]\quad\textrm{and}\quad
+[a](X)\con aX\pmod{X^2}. 
+\]
+Letting $\varepsilon_\cF\colon G_\infty\isoto\Zp^\x$ be the Lubin--Tate character, we let $\sigma\in G_\infty$ act on $R$ by 
+\[
+\sigma\cdot f(X):=f([\varepsilon_\cF(\sigma)](X)),
+\] 
+thus making $R$ into an $\cO\dBr{G_\infty}$-module.
+
+\begin{lm}%[{\cite[Prop.~5.4]{kobayashi-pr}}]
+	\label{lem:rk1}
+	$R^{\psi_\cF=0}$ is free of rank one over $\cO\dBr{G_\infty}$.
+\end{lm}
+\begin{proof}This is a standard fact. See \cite[Prop.~5.4]{kobayashi-pr}.\end{proof} 
+
+Let $L\subset \Cp$ be a finite extension over $\Qp$, and let $V$ be a finite-dimensional $L$-vector space on which $G_{\Qp}$ acts as a continuous $L$-linear crystalline representation. Let $\bfD(V)=\bfD_{{\rm cris},\Qp}(V)$ be the filtered $\varphi$-module associated with $V$ over $\Qp$ and set
+\[\sD_\infty(V):=\bfD(V)\ot_{\Zp}R^{\psi_\cF=0}\iso \bfD(V)\ot_{\Zp}\cO\dBr{G_\infty}.\] 
+Let $d:R\to\Omega_R$ be the standard derivation. Fix an invariant differential $\omega_\cF\in\Omega_R$, and let $\log_\cF\in R\wh \ot\Qp$ the logarithm map satisfying $\log_\cF(0)=0$ and $d\log_\cF=\omega_\cF$. Let also $\partial\colon R\to R$ be defined by $df=\partial f\cdot \omega_\cF$. 
+
+Let $\epsilon=(\epsilon_n)\in T_p\cF=\prolim_n\cF^{(n+1)}[p^{n+1}]$  
+be a basis of the $p$-adic Tate module of $\cF$, where the inverse limit is with respect to the maps $\varphi^{\Fr^{-(n+1)}}\colon \cF^{(n+1)}[p^{n+1}]\to \cF^{(n)}[p^{n}]$. %To $\epsilon$ and the logarithm $\log_\cF$, one can associate the $p$-adic period $t_\epsilon\in B_{\cris}^+$ in \cite[p.~42]{kobayashi-pr} that satisfies
+%\beq\label{E:unif.H}\bfD_{{\rm cris},F}(\varepsilon_\cF)=Ft_\ep^{-1};\quad\varphi t_\ep=\varpi t_\ep\eeq for some uniformizer $\varpi$ in $F$. 
+Following \cite[p.~42]{kobayashi-pr}, we associate to $\ep$ and $\omega_\cF$ a $p$-adic period $t_\epsilon\in B_{\cris}^+$ for $\cF$ as follows. For each $n$, there exists a unique isomorphism $\varphi^\flat_n:\cF^{(n)}\to\cF$ such that 
+\[
+\varphi^{\Fr^{-1}}\circ\cdots\circ\varphi^{\Fr^{-(n-1)}}\circ\varphi^{\Fr^{-n}}=[p^n]\circ\varphi^\flat_n.
+\] 
+Put $w_n:=\varphi^\flat_n(\ep_{n-1})\in\cF[p^n]$, so that $[p](w_n)=w_{n-1}$ by definition. Let $A_{\rm inf}=A_{\rm inf}(\cO_{\Cp}/\cO_F)$ and $\theta:A_{\rm inf}\to\cO_{\Cp}$ be 
+%the $p$-adic period ring and the canonical map 
+as defined in \cite[\S 1.2.2]{fontaine223}. It is not difficult to show that there is a unique sequence $(\wtd w_n)$ of elements in $\cF(A_{\rm inf})$ such that $[p](\wtd w_n)=\wtd w_{n-1}$ and $\theta(\wtd w_n)=w_n$, and we set $t_\ep:=\log_\cF(\wtd w_0)\in B_{\cris}^+.$ This $p$-adic period $t_\ep$ satisfies
+\beq\label{E:unif.H}\bfD_{{\rm cris},F}(\varepsilon_\cF)=Ft_\ep^{-1}, \quad\varphi t_\ep=\varpi t_\ep,\eeq where $\varpi$ is the uniformizer in $F$ such that $\varphi_\cF^*(\omega_\cF^{\Fr})=\varpi\cdot\omega_\cF$. 
+
+Fix an extension $\breve\varepsilon_\cF\colon \Gal(F_\infty/\Qp)\to L^\x$ of the Lubin--Tate character $\varepsilon_\cF$, and for each $j\in\Z$  let $V\Dmd{j}:=V\ot_{L}\breve\varepsilon_\cF^j$ denote the $j$-th Lubin--Tate twist of $V$. By definition, $\bfD_{{\rm cris},F}(V\Dmd{j})=\bfD(V)\ot_{\Qp} Ft_\ep^{-j}$. Define the derivation ${\rm d}_\ep:\sD(V\Dmd{j})\to \sD(V\Dmd{j-1})$ by 
+\[ 
+{\rm d}_\ep f:=\eta t_\ep\ot \partial g,\quad\textrm{where $f=\eta\ot g\in \bfD_{\cris,F}(V\Dmd{j})\ot_{\cO}R^{\psi_{\cF}=0}$},
+\] 
+and the map 
+\[
+\widetilde{\Delta}\colon\sD_\infty(V)\to \bigoplus_{j\in\Z}\frac{\bfD_{{\rm cris},F}(V\Dmd{-j})}{1-\varphi}
+%,\quad f\mapsto (\partial^jf(0)t_\ep^j\pmod{(1-\varphi})).
+\]
+by $f\mapsto (\partial^jf(0)t_\ep^j\pmod{(1-\varphi}))$.
+
+\begin{rem}
+When $\cF=\Gm$, we have $F_\infty=F(\zeta_{p^\infty})$, the corresponding Lubin--Tate character is the $p$-adic cyclotomic character $\varepsilon_{\rm cyc}:G_{\Qp}\to\Zp^\x$, $\varphi_{\Gm}(f)=f^{\Fr}((1+X)^p-1)$, and $\psi_{\Gm}(f)$ is given by the unique power series such that 
+\[\varphi_{\Gm}\psi_{\Gm}(f)=p^{-1}\sum_{\zeta^p=1}f(\zeta(1+X)-1).\]
+If we take $\omega_{\Gm}$ to be the invariant differential $(1+X)^{-1}dX$, then $\partial=(1+X)\frac{d}{dX}$ and $\log_{\Gm}$ is the usual logarithm $\log(1+X)$. In the following, we fix a sequence $\stt{\zeta_{p^n}}_{n=1,2,3,\ldots}$ of primitive $p^n$-th roots of unity  with $\zeta_{p^{n+1}}^p=\zeta_{p^n}$, and let $t\in \bfD(V)$ be the $p$-adic period corresponding to $(\zeta_{p^{n+1}}-1)\in T_p\Gm$.
+\end{rem}
+
+
+\subsection{Perrin-Riou's big exponential map and the Coleman map}
+\label{subsec:Col}
+
+For a finite extension $K$ over $\Qp$, let \[\exp_{K,V}\colon \bfD(V)\ot_{\Qp} K\to \rmH^1(K,V)\] be Bloch--Kato's exponential map \cite[\S 3]{BK}.  In this subsection, we recall the main properties of Perrin-Riou's map $\Omega_{V,h}$ interpolating $\exp_{F,V\Dmd{j}}$ as $j$ runs over non-negative integers $j$. %We begin with some notation. 
+
+Let $V^*:=\Hom_L(V,L(1))$ be the Kummer dual of $V$ and denote by
+\[[-,-]_V:\bfD(V^*)\ot K\times \bfD(V)\ot K\to K\ot_{\Qp} L\]
+the $K$-linear extension of the de Rham pairing
+\[
+\pairing_{\dR}\colon\bfD(V^*)\times \bfD(V)\to L.
+\] 
+Let $\exp^*_{K,V}:\rmH^1(K,V)\to \bfD(V)\ot K$ be the dual exponential map characterized uniquely by 
+\[\Tr_{K/\Qp}([x,\exp^*_{K,V}(y)]_V)=\pair{\exp_{K,V^*}(x)}{y}_V,
+%\quad x\in\rmH^1(K,V^*),\,y\in \bfD(V^*)\ot K.
+\]
+for all $x\in\bfD(V^*)\ot K$, $y\in\rmH^1(K,V)$.
+
+Choose a $G_{\Qp}$-stable $\cO_L$-lattice $T\subset V$, and let \[\wh\rmH^1(F_\infty,T)=\prolim_{n} \rmH^1(F_n,T),\quad \wh\rmH^1(F_\infty,V)=\wh\rmH^1(F_\infty,T)\ot_{\Zp}\Qp\] be the Iwasawa cohomology $\Zp\dBr{G_\infty}$-modules associated with $V$. We denote by \[\Tw_j:\wh\rmH^1(F_\infty,V)\iso \wh\rmH^1(F_\infty,V\Dmd{j})\] the twisting map by $\breve \varepsilon_\cF^j$. % If $r$ is a non-negative real number, we say a convergent power series $f\in \sum_{n\geqslant 0,\tau\in\Delta}c_{n,\tau}\cdot\tau\cdot X^n\in \Cp[\Delta]\dBr{X}$ is $O(\log^r)$ (resp. $o(\log^r)$) if 
+%\[ \sup_n\abs{c_{n,\tau}}_pn^{-r}<\infty\quad (\text{resp. } \lim_{n\to\infty}\abs{c_{n,\tau}}_pn^{-r}=0) \text{ for all }\tau\in\Delta.\]
+%For any subfield $K$ in $\Cp$, let $\sH_{r,K}(X)$ (resp. $\sH_{r^-,K}(X))$ be the subset of elements in $K[\Delta]\dBr{X}$ which are $O(\log^r)$ (resp. $o(\log^r)$).
+%For any subfield $L$ in $\Cp$ and real number $r\geq 0$, we put
+%\[\sH_{r,L}(X)=\stt{\sum_{n\geqslant 0,\tau\in\Delta}c_{n,\tau}\cdot\tau\cdot X^n\in L[\Delta]\dBr{X}\mid \lim_{n\to\infty}\abs{c_{n,\tau}}_pn^{-r}=0\text{ for all }\tau\in\Delta}\]
+ %Let $\gen$ be a topological generator of $\Gamma_\infty$. Define $\sH_{r,K}(G_\infty)$ (resp. $\sH_{r^-,K}(G_\infty)$) to be the $K$-algebra of elements $f(\gen-1)$ for $f\in \sH_{r,K}(X)$ (resp. $\sH_{r^-,K}(X)$). By definition, $\sH_{0,K}(G_\infty)=\cO_K\dBr{G_\infty}\ot\Qp$. Put \[\sH_{\infty,K}(G_\infty)=\cup_{r\geq 0}\sH_{r^-,K}(G_\infty).\] 
+For a non-negative real number $r$ and any subfield $K$ in $\Cp$, we put
+\[\sH_{r,K}(X)=\stt{\sum_{n\geqslant 0,\tau\in\Delta}c_{n,\tau}\cdot\tau\cdot X^n\in K[\Delta]\dBr{X}\mid \sup_n\abs{c_{n,\tau}}_pn^{-r}<\infty\text{ for all }\tau\in\Delta},\]
+where $\abs{\cdot}_p$ is the normalized valuation of $K$ with $\abs{p}_p=p^{-1}$. Let $\gen$ be a topological generator of $\Gamma^\cF_\infty$, and denote by $\sH_{r,K}(G_\infty)$ the ring of elements $\{f(\gen-1)\colon f\in \sH_{r,K}(X)\}$, %\subset K\dBr{G_\infty}$. Thus 
+so in particular $\sH_{0,K}(G_\infty)=\cO_K\dBr{G_\infty}\ot\Qp$. Put \[\sH_{\infty,K}(G_\infty)=\bigcup_{r\geqslant 0}\sH_{r,K}(G_\infty).\] 
+
+For $n\geqslant -1$, we define a map \[\Xi_{n,V}\colon \bfD(V)\ot_{\Qp}\sH_{\infty,F}(X)\to  \bfD(V)\ot_{\Qp}  F_n\] by 
+\[\Xi_{n,V}(G):=\begin{cases}p^{-(n+1)}\varphi^{-(n+1)}(G^{\Fr^{-(n+1)}}(\epsilon_n))&\text{ if }n\geqslant 0,\\
+(1-p^{-1}\varphi^{-1})(G(0))&\text{ if }n=-1.\end{cases}
+\]
+
+Let $h$ be a positive integer such that $\bfD(V)=\Fil^{-h}\bfD(V)$ and assume that $\rmH^0(F_\infty,V)=0$. The next result on the construction of the big exponential map and its explicit interpolation formulas is originally due to Perrin-Riou and Colmez for $\cF=\Gm$, and extended by Kobayashi and Shaowei Zhang to general relative Lubin--Tate formal groups of height one. 
+
+\begin{thm}[Perrin-Riou, Colmez, Kobayashi, Shaowei Zhang]\label{T:BigExp} Let $\wtd\Lam:=\Zp\dBr{G_\infty}$. There exists a big exponential map 
+	\[\Exp^\epsilon_{V,h}: \sD_\infty(V)^{\widetilde{\Delta}=0}\to \wh\rmH^1(F_\infty,T)\ot_{\wtd\Lam} \sH_{\infty, \Qp}(G_\infty)\]
+which is $\wtd\Lam$-linear and characterized by the following interpolation property. Let $g\in \sD_\infty(V)^{\widetilde{\Delta}=0}$.  
+If $j\geqslant 1-h$, then 
+\[	\Proj_{F_n}(\Tw_j\circ\Exp^\epsilon_{V,h}(g))=(-1)^{h+j-1}(h+j-1)!\cdot  \exp_{F_n,V\Dmd{j}}(\Xi_{n,V\Dmd{j}}(\rmd_\ep^{-j}G))\in \rmH^1(F_n,V\Dmd{j}),
+\]
+and if $j\leqslant -h$, then 
+	\[\exp^*_{F_n,V\Dmd{j}}(\Proj_{F_n}(\Tw_j\circ\Exp^\epsilon_{V,h}(g)))=\frac{1}{(-h-j)!}\cdot \Xi_{n,V\Dmd{j}}(\rmd_\ep^{-j}G))\in \bfD(V\Dmd{j})\ot_{\Qp} F_n,\]
+where $G\in \bfD(V)\ot_{\Qp} \sH_{h,F}(X)$ is a solution of the equation
+	\[(1-\varphi\ot\varphi_\cF)G=g.\]
+%It also satisfies 
+%	\[{\rm Tw}^j\circ\Exp^\epsilon_{V,h}\circ {\rm d}_\ep^{j}=\Exp^\epsilon_{V\Dmd{j},h+j}.\]
+Moreover, if $D_{[s]}$ is a $\varphi$-invariant $\Qp$-subspace of $\bfD(V)$ such that all eigenvalues of $\varphi$ on $D_{[s]}$ have $p$-adic valuation $s$, then $\Omega_{V,h}^\ep$ maps $(D_{[s]}\ot R^{\psi=0})^{\wtd\Delta=0}$ into $\wh\rmH^1(F_\infty,T)\ot_{\wtd\Lam}\sH_{s+h,\Qp}(G_\infty)$.
+\end{thm}
+\begin{proof}
+In the case $\cF=\Gm$, the construction of %the big exponential map 
+$\Omega_{V,h}^\ep$ and its interpolation property at integers $j\geqslant 1-h$ is due to Perrin-Riou \cite[\S 3.2.3 Th\'eor\`eme, \S 3.2.4(i)]{PR115}, while the interpolation formula at integers $j\leqslant -h$ is a consequence of the ``explicit reciprocity formula'' proved by Colmez %\cite[TH{\'E}OR{\`E}ME IX.4.5]{colmez148}
+\cite[Thm.~IX.4.5]{colmez148}. 
+%(\emph{cf.} \cite[Thm.~II.10]{berger03}). 
+Their methods can be adapted to general relative Lubin--Tate formal groups of height one after some necessary modifications; the details can be found in \cite[App.]{kobayashi-pr} for the construction of $\Omega_{V,h}^\ep$ and the interpolation at $j\geqslant 1-h$, and in \cite[Thm.~6.2]{zhang04} for the explicit reciprocity formula. \end{proof}
+%For $g=\lam_1\cdot (1+X)\ot d\in \sD_\infty(V)$ and $g'=\lam_2\cdot (1+X)\ot d'\in\sD_\infty(V^*(1))$, put
+%\[\pair{g}{g'}_{\sD_\infty(V)}=\lam_1\lam_2\pair{d}{d'}_{\dR}\in F\ot_\cO\Lam.\]
+
+%\begin{thm}[Reciprocity law]\label{T:Rec.P}
+%\[\pair{\Exp^\epsilon_{V,h}(g_1)}{\Exp^\epsilon_{V^*,1-h}(g_2)}_{V,F_\infty}=(-1)^{h-1}\cdot \Tr_{F/\Qp}(\pair{g_1}{g_2}_{\sD_\infty(V)})\]
+%\end{thm}
+To introduce the Coleman map, we further assume the following hypothesis:
+\beq\label{E:Delta0.H}\sD_\infty(V)^{\wtd\Delta=0}=\sD_\infty(V).\eeq
+ For simplicity, we shall write $\sH_{K}$ for $\sH_{\infty,K}(G_\infty)$ in the sequel. We let \[\bpair{-}{-}_V\colon \bfD(V^*)\ot_{\Qp} \sH_{F}\times \bfD(V)\ot_{\Qp} \sH_{F}\to L\ot_{\Qp}\sH_{F}\] be the pairing defined by 
+\[ 
+\bpair{\eta_1\ot \lam_1}{\eta_2\ot \lam_2}_V=\pair{\eta_1}{\eta_2} _{\dR}\ot \lam_1\lam_2^\iota
+\] 
+for all $\lam_1,\lam_2\in\sH_{F}$. For any $e\in R^{\psi_\cF=0}$ and $\ep$ a generator of $T_p\cF$,  there is unique $\cO_L\dBr{G_\infty}$-linear \emph{Coleman map} $\COL_{e}^\ep\colon \wh\rmH^1(F_\infty,V^*)\to \bfD(V^*)\ot_{\Qp} \sH_{F}$ characterized by 
+\beq\label{E:Col2.H}\Tr_{F/\Qp}(\bpair{\COL_{e}^\ep(\bfz)}{\eta}_V)=\pair{\bfz}{\Exp^\ep_{V,h}(\eta\ot e)}_{F_\infty}\in L\ot_{\Qp}\sH_{\Qp}\eeq
+for all $\eta\in\bfD(V)$. 
+
+Let $\Qpur$ be the completion of $\Qp^\ur$ in $\Cp$, let $\cW$ be the ring of integers of $\Qpur$, and set  $F_n^\ur=F_n\Qp^\ur$. Let $\sg_0\in \Gal(F_\infty^\ur/\Qp)$ be such that $\sg_0|_{\Qp^\ur}=\Fr$ is the absolute Frobenius. Fix an isomorphism $\rho:\wh\bfG_m \iso \cF$ defined over $\cW$ and let $\rho:\cW\dBr{T}\iso R\ot_\cO \cW$ be the map defined by $\rho(f)=f\circ\rho^{-1}$. Then we have 
+\[\varphi_\cF\circ\rho=\rho^{\Fr}\circ\varphi_{\Gm}.\]
+
+Let $\bfe\in R^{\psi_\cF=0}$ be a generator over $\cO\dBr{G_\infty}$ and write $\rho(1+X)=h_{\bfe}\cdot \bfe$ for some $h_{\bfe}\in \cW\dBr{G_\infty}$. This implies that $\bfe(0)\in\cO^\x$. Now we fix $\ep=(\ep_n)_{n=0,1,2,\ldots}$ to be the generator of $T_p\cF$ given by \[\ep_n=\rho^{\Fr^{-(n+1)}}(\zeta_{p^{n+1}}-1)\in\cF^{(n+1)}[p^{n+1}].\] 
+Let $\eta\in\bfD(V)$ be such that $\varphi\eta=\alpha\eta$ and of slope $s$ (i.e. $\abs{\alpha}_p=p^{-s}$). For every $\bfz\in\wh\rmH^1(F_\infty,V^*)$, we define
+\[\COL^{\eta}(\bfz):=\sum_{j=1}^{[F:\Qp]}\bpair{\COL_{\bfe}^\ep(\bfz^{\sigma_0^{-j}})}{\eta}\cdot  h_{\bfe}\cdot \sigma_0^j\in \sH_{s+h,L\Qpur}(\wtd G_\infty),\]
+where $\wtd G_\infty:=\Gal(F_\infty/\Qp)$, and $\bpair{-}{-}\colon \bfD(V^*)\ot \sH_{\Qpur} \times \bfD(V)\to \sH_{L\Qpur}$ is the image of $\bpair{-}{-}_V$ under the natural map $L\ot_{\Qp} \sH_{\Qpur}\to \sH_{L\Qpur}$. 
+
+For any integer $j$, put \[\bfz_{-j,n}:=\Proj_{F_n}(\Tw_{-j}(\bfz))\in\rmH^1(F_n,V^*\Dmd{-j}).\] %Let $\hat K_\infty/\Qp$ be the maximal $\Zp$-extension in $F_\infty$. Suppose that $p$ is totally ramified in $\hat K_\infty$. %For $\bfz\in\wh\rmH^1(\base_\infty,V)=\prolim_n\rmH^1(\base_n,V)$, define
+%\[\COL_{\bfe}^{\ep,\eta}(\bfz):=\pair{\loc_\frakp(\bfz)}{\bfw^\eta}_{F_\infty,p}\in \sH_{1,\Qp}(G_\infty).\]
+%For each continuous character $\chi:G_\infty\to\Qbar_p$, let $\COL^\eta(\bfz)(\chi)$ denote the value $\chi(\COL^\eta(\bfz))$. 
+We say that a finite order character $\chi$ of $\wtd G_\infty$ has conductor $p^{n+1}$ if $n$ is the smallest integer $\geqslant -1$ such that  $\chi$ factors through $\Gal(F_n/\Qp)$.
+\begin{thm} \label{thm:kobayashi}Suppose that $\Fil^{-1}\bfD(V)=\bfD(V)$ and let $h=1$. Let $\psi$ be a $p$-adic character of $\wtd G_\infty$ such that $\psi=\chi\breve\varepsilon_\cF^j$ with $\chi$ a finite order character of conductor $p^{n+1}$. If $j<0$, then 
+	\begin{align*}
+	&\COL^{\eta}(\bfz)(\psi)=\frac{(-1)^{j-1}}{(-j-1)!}\\
+	&\times\begin{cases}
+	\bpair{\log_{F,V^*\Dmd{-j}}\bfz_{-j,n}\ot t^{-j}}{(1-p^{j-1}\varphi^{-1})(1-p^{-j}\varphi)^{-1}\eta}&\text{ if }n=-1,\\[1 em]
+	p^{(n+1){(j-1)}}\boldsymbol\tau(\psi)\sum\limits_{\tau\in\Gal(F_n/\Qp)}\chi^{-1}(\tau)\bpair{\log_{F_n,V^*\Dmd{-j}}\bfz^{\tau}_{-j,n}\ot t^{-j}}{\varphi^{-(n+1)}\eta}&\text{ if }n\geqslant 0.
+	\end{cases}
+	\end{align*}
+	If $j\geqslant 0$, then 
+	\begin{align*}
+	&\COL^{\eta}(\bfz)(\psi)=j!(-1)^j\\
+	&\times\begin{cases}
+	\bpair{\exp^*_{F,V^*\Dmd{-j}}\bfz_{-j,n}\ot t^{-j}}{(1-p^{j-1}\varphi^{-1})(1-p^{-j}\varphi)^{-1}\eta}&\text{ if }n=-1,\\[1 em]
+p^{(n+1){(j-1)}}\boldsymbol\tau(\psi)\sum\limits_{\tau\in\Gal(F_n/\Qp)}\chi^{-1}(\tau)\bpair{\exp^*_{F_n,V^*\Dmd{-j}}\bfz^{\tau}_{-j,n}\ot t^{-j}}{\varphi^{-(n+1)}\eta}&\text{ if }n\geqslant 0.
+	\end{cases}
+	\end{align*}
+	Here %$\varpi\in F^\x$ is the uniformizer in \eqref{E:unif.H}, $\varpi^{[n+1]}:=\prod_{i=1}^{n+1}\varpi^{\sigma^i}$ and 
+	$\boldsymbol\tau(\psi)$ is the Gauss sum defined by 
+	\[\boldsymbol\tau(\psi):=\sum_{\tau\in\Gal(F^{\ur}_n/F^{\ur})}\psi\varepsilon_{\rm cyc}^{-j}(\tau\sigma_0^{n+1})\zeta_{p^{n+1}}^{\tau\sigma_0^{n+1}}.\]
+\end{thm}
+\begin{proof}
+	This follows from the explicit reciprocity formula in \thmref{T:BigExp} and the computation and  in \cite[Thm.~5.10]{kobayashi-pr} (\emph{cf.} \cite[Thm.~4.15]{LZ2}).
+\end{proof}
+
+\subsection{The derived $p$-adic heights and the Coleman map}
+\label{subsec:applic}
+
+Let $E$ be an elliptic curve over $\Q$ with good ordinary reduction at $p$, and let $V=T_pE\ot_{\Zp} L$ with $L$ a finite extension of $\bQ_p$. We have $\Fil^{-1}\bfD(V)=\bfD(V)$ and $V^*=V$. Let $\omega_E$ be the N\'eron differential of $E$, regarded as an element in $\bfD(\rmH_{\et}^1(E_{/\Qbar},\Qp))$. %by the de Rham comparison. 
+We fix an embedding $\iota_p\colon \Qbar\hookto \Cp$, and for any subfield $H\subset\Qbar$, let $\hat H$ denote the completion of $\iota_p(H)$ in $\Cp$. 
+
+Let $K$ be an imaginary quadratic field in which $p=\frakp\ol{\frakp}$ splits, with $\frakp$ the prime of $K$ above $p$ induced by $\iota_p$.  
+Let $K_\infty$ be the anticyclotomic $\Zp$-extension of $K$, and set $\Gamma_\infty=\Gal(K_\infty/K)$ and $\hat\Gamma_\infty=\Gal(\hat K_\infty/\Qp)$. For any integer $c>0$ let $H_c$ be the ring class field of $K$ of conductor $c$, and choosing $c$ to be prime to $p$, put $F=\hat H_c$. Let $\xi\in K$ be a generator of  $\frakp^{[F:\Qp]}$ and let $F_\infty$ be the Lubin--Tate $\Zp$-extension over $F$ associated with $\xi/\ol{\xi}$. By \cite[Prop.~3.7]{kobayashi-pr} we have $F_\infty=\bigcup_{n=0}^\infty\hat H_{cp^n}$, and hence $F_\infty$ is a finite extension of $\hat K_{\infty}$. Moreover, hypothesis \eqref{E:Delta0.H} holds since $\bfD(V)^{\varphi^{[F:\Qp]}=(\xi/\ol{\xi})^j}=\stt{0}$ for any $j\in\mathbf{Z}$, given that the $\varphi$-eigenvalues of $\bfD(V)$ are $p$-Weil numbers while $\xi/\ol{\xi}$ is a $1$-Weil number. 
+%By \lmref{lem:rk1}, $R^{\psi_\cF=0}$ is a free $\cO_F\dBr{G_\infty}$-module of rank one. 
+
+Let $\alpha_p\in\Zp^\x$ be the $p$-adic unit eigenvalue of the Frobenius map $\varphi$ acting on $\bfD(V)$, and let $\eta\in \bfD(V)=\bfD(\rmH^1_{\et}(E_{/\Qbar},\Qp))\ot\bfD(L(1))$ be a $\varphi$-eigenvector of slope $-1$ such that 
+\[\varphi \eta=p^{-1}\alpha_p\cdot\eta\quad\textrm{and}\quad \pair{\eta}{\omega_E\ot t^{-1}}_{\rm dR}=1. 
+\]%Let $\alpha_p\in\Zp^\x$ be the $p$-adic unit eigenvalue of the Frobenius $\varphi$ on $\bfD(V)$ and let $\beta_p=p\alpha_p^{-1}$. We have $\varphi\eta=\alpha_p^{-1}\eta$. 
+Let $\bfe\in R^{\psi_\cF=0}$ be a generator over $\cO_F\dBr{G_\infty}$ such that $\bfe(0)=1$. Applying the big exponential map $\Omega_{V,1}^\ep$ in \thmref{T:BigExp}, we define
+\beq\label{E:x.H}\bfw^\eta=\Exp^\ep_{V,1}(\eta\ot \bfe)\in \wh\rmH^1(F_\infty,V).\eeq
+The following lemma is a standard fact.
+\begin{lm}\label{L:33.H}We have
+	\[\Proj_F(\bfw^\eta)=\exp_{F,V}\left(\frac{1-p^{-1}\varphi^{-1}}{1-\varphi}\eta\right)\in \rmH^1(F,V).\]
+\end{lm}
+\begin{proof}Let $g=\eta\ot\bfe$ and let $G(X)\in\bfD(V)\ot \sH_{1,\Qpur}(X)$ such that $(1-\varphi\ot\varphi_\cF)G=g$. Then we have
+\[G(\ep_0)=\eta\ot \bfe(\ep_0)-\eta+(1-\varphi)^{-1}\eta.\]
+The equation $\psi_\cF\bfe(X)=0$ implies
+\[\sum_{\zeta\in \cF^{\Fr^{-1}}[p]}\bfe^{\Fr^{-1}}(X\oplus_\cF \zeta)=0.\]
+It follows that
+%\[\sum_{\gamma\in \Gal(F_0/F)}\bfe^{\sg^{-1}}(\ep_0^\gamma)+\bfe^{\sigma^{-1}}(0)=0,\]
+%and hence
+\[\Tr_{F_0/F}(G^{\Fr^{-1}}(\ep_0))=\sum_{\tau\in\Gal(F_0/F)}\eta\ot \bfe(\ep_0^\tau)-\eta+(1-\varphi)^{-1}\eta=\frac{p\varphi-1}{1-\varphi}\eta,\]
+and hence
+	\begin{align*}
+	\Proj_F(\bfw^\eta)&={\rm cor}_{F_0/F}(\Xi_{0,V}(G))=\exp_{F,V}\Tr_{F_0/F}\left(p^{-1}\varphi^{-1}(G^{\Fr^{-1}}(\ep_0))\right)\\
+	&=\exp_{F,V}\left((1-p^{-1}\varphi^{-1})(1-\varphi)^{-1} \eta\right).
+	\end{align*}
+	This completes the proof.
+\end{proof}
+
+\begin{lm}\label{L:36.H}Let $\Qp^{\rm cyc}$ be the cyclotomic $\Zp^\x$-extension of $\Q_p$. Let $\sigma_{\rm cyc}\in\Gal(F^\ur_\infty/\Qp)$ be the Frobenius such that $\sigma_{\rm cyc}|_{\Qp^{\rm cyc}}=1$ and $\sigma_{\rm cyc}|_{\Qp^\ur}=\Fr$. For each $\bfz\in \wh\rmH^1(\hat K_\infty,V)$, we have  
+	\[\pair{\bfz}{{\rm cor}_{F_\infty/\hat K_\infty}(\bfw^\eta)}_{\hat K_\infty}=\Proj_{\hat K_\infty}(\COL^\eta(\bfz)) \sum_{i=1}^{[F:\Qp]} \frac{\sg_{\rm cyc}^i|_{\hat K_\infty}}{[F_\infty:\hat K_\infty]\cdot h_{\bfe}^{\Fr^i  }}\in \cW\dBr{\hat\Gamma_\infty)}\ot\Qp.\]
+\end{lm}
+\begin{proof} We first recall that for every $e\in (R\ot_{\cO}\cW)^{\psi_\cF=0}$, the big exponential map $\Exp^\ep_{V,1}(\eta\ot e)$ in \thmref{T:BigExp} is given by \[\Exp^\ep_{V,1}(\eta\ot e)=(\exp_{F_n,V}(\Xi_{n,V}(G_e)))_{n=0,1,2,\ldots},\] where 
+$G_e\in \bfD(V)\ot \sH_{1,\Qpur}(X)$ is a solution of $(1-\varphi\ot \varphi_\cF)G_e=\eta\ot e$. By the definition of $G_e$, we verify that
+	\beq\label{E:F1.H}\begin{aligned}\Xi_{n,V}(G_e)&=p^{-(n+1)}(\varphi^{-(n+1)}\ot 1)G_e^{\Fr^{-(n+1)}}(\ep_n)\\
+		&=\sum_{m=0}^{\infty} (p\varphi)^{-(n+1)}\varphi^m\eta\ot e^{\Fr^{m-(n+1)}}(\ep_{n-m})\\
+		&=\sum_{m=0}^{n+1} (p\varphi)^{-(n+1)}\varphi^m\eta\ot e^{\Fr^{m-(n+1)}}(\ep_{n-m})+p^{-(n+1)}(1-\varphi\ot\Fr)^{-1}(\eta\ot e(0)).
+		%&=\beta^{-(n+1)} \sum_{m=0}^{\infty}\eta\ot \zeta_{p^{n+1-m}}.
+	\end{aligned}\eeq
+Put $z_n=\Proj_{\hat K_n}(\bfz)$ and $\hat G_n=\Gal(F_n/F)$. Following the computation in \cite[Thm.~5.10]{kobayashi-pr}, we find that $\bpair{\Proj_{\hat K_n}(\COL^{\ep}_e(\bfz))}{\eta}$ is given by 
+	\beq\label{E:F2.H}\sum_{m=0}^{\infty} \bpair{\sum_{\gamma\in \hat G_n}\exp^*_{\hat K_n,V}(z_n^{\gamma^{-1}\sg_0^{n+1-m}})\gamma}{\sum_{\tau\in\hat G_n} (p\varphi)^{-(n+1)}\varphi^m\eta\ot e^{\Fr^{m-(n+1)}}(\ep_{n-m})^{\tau\sg_0^{n+1-m}}\tau|_{\hat K_n}}.\eeq
+	%The $\COL^\eta(\bfz)=\prolim_n \COL^\eta(\bfz)_n\in \prolim_n \cW[\Gamma_n]$, where 
+	%\[\COL^\eta(\bfz)_n=\sum_{i=0}^{d-1} \bpair{\sum_{\gamma\in \Gamma_n}\exp^*_{\hat K_n,V}(z_n^{\gamma^{-1}})\gamma}{\sum_{\rho\in \Gamma_n}\sum_{\delta\in\Delta_t}x_n^{\rho\delta\sg_0^{n+1+i}}\rho(\sg_0|_{\hat K_n}^{n+1})}.\]
+	On the other hand, \[\Proj_{\hat K_n}(\pair{\bfz}{{\rm cor}_{F_\infty/\hat K_\infty}(\bfw^\eta)}_{\hat K_\infty})=\frac{1}{[F_\infty:\hat K_\infty]}\sum_{j=1}^{[F:\Qp]}\Proj_{\hat K_n}(\pair{\bfz^{\sg_0^{-j}}}{\bfw^\eta}_{F_\infty})\sigma_0^j|_{\hat K_\infty},\] and  $\Proj_{\hat K_n}(\pair{\bfz^{\sg_0^{-j}}}{\bfw^\eta}_{F_\infty})$ equals
+	\begin{align*}
+&\sum_{\gamma\in\hat G_n}\pair{z_n^{\sg_0^{-j}\gamma^{-1}}}{\exp_{F_n,V}(\Xi_{n,V}(G_{\bfe})}_{F_n}\gamma|_{\hat K_\infty}
+	=\Tr_{F_n/\Qp}\left(\bpair{\sum_{\gamma\in\hat G_n}\exp^*_{\hat K_n,V}(z_n^{\sg_0^{-j}\gamma^{-1}})\gamma|_{\hat K_\infty}}{\Xi_{n,V}(G_{\bfe})}_V\right)\\
+	=&\sum_{m=0}^{\infty}\sum_{i=1}^{[F:\Qp]} \bpair{\sum_{\gamma\in \hat G_n}\exp^*_{\hat K_n,V}(z_n^{\gamma^{-1}\sigma_0^{i-j+n+1-m}})\gamma}{\sum_{\tau\in \hat G_n} (p\varphi)^{-(n+1)}\varphi^m\eta\ot \bfe^{\Fr^{m-(n+1)}}(\ep_{n-m})^{\tau\sg_0^{i+n+1-m}}\tau|_{\hat K_n}}\\
+	=&\sum_{i=1}^{[F:\Qp]}\bpair{\Proj_{\hat K_n}(\COL_{\bfe}^{\ep}(\bfz^{\sg_0^{-j}})^{\sg_0^i})}{\eta}.
+	%=&\sum_{i=0}^{d-1} \bpair{\sum_{\gamma\in \Gamma_n}\exp^*_{\hat K_n,V}(z_n^{\gamma^{-1}})\gamma}{\sum_{\rho\in G_n}x_n^{\rho}\rho |_{\hat K_n}}\sg^{-i}|_{\hat K_\infty}
+	\end{align*}
+From this, it follows immediately that
+\beq\label{E:37.H}\begin{aligned}
+\Proj_{\hat K_n}(\pair{\bfz}{{\rm cor}_{F_\infty/\hat K_\infty}(\bfw^\eta)}_{\hat K_\infty})&=\frac{1}{[F_\infty:\hat K_\infty]}\sum_{j=1}^{[F:\Qp]}\sum_{i=1}^{[F:\Qp]}\bpair{\Proj_{\hat K_n}(\COL_{\bfe}^{\ep}(\bfz^{\sg_0^{-j}})^{\sg_0^i})}{\eta}\sigma_0^j\\
+&=\frac{1}{[F_\infty:\hat K_\infty]}\sum_{i=1}^{[F:\Qp]}\left(\COL^\eta(\bfz)\right)^{\sg_0^i}\cdot \frac{1}{h_{\bfe}^{\sg_0^i}}.
+\end{aligned}\eeq	
+On the other hand, by definition, \[\COL^\eta(\bfz)=\sum_{j=1}^{[F:\Qp]}\bpair{\COL^\ep_{g_\rho}(\bfz^{\sg_0^{-j}})}{\eta}\sg_0^j\] with $g_\rho=\rho(1+X)$. From \eqref{E:F2.H} with $e=g_\rho$ and the fact that $g_\rho^{\sg_0^{m-n-1}}(\ep_{n-m})=\zeta_{p^{n+1-m}}\in \Qp^{\rm cyc}$, we deduce that 
+	\[\bpair{\COL^\ep_{g_\rho}(\bfz^{\sg_0^{-j}})^{\sg_0^i}}{\eta}= \bpair{\COL^\ep_{g_\rho}(\bfz^{\sg_0^{-j}\sg_{\rm cyc}^i})}{\eta},\]
+	so $\left(\COL^\eta(\bfz)\right)^{\sg_0^i}=\COL^\eta(\bfz)\cdot\sg_{\rm cyc}^i$. Now the lemma follows from \eqref{E:37.H}.
+\end{proof}
+
+%\begin{cor}\label{C:34.H}Let $\bfz=\stt{\bfz_n}\in\wh\rmH^1(\base_\infty,V)$. Let $z:=\bfz_0\in S_p(E/\base)^{(r)}\ot_{\Qp}L$ and $x\in S_p(E/\base)^{(r)}$. Then 
+%\[h^{(r)}(z,x)=(1-\beta^{-1})(1-\al^{-1})^{-1}\sum_{\frakp\mid p}[H_{\frakP}:K_\frakp]^{-1}\log_{\omega_E,\frakp}(x)\cdot \pair{\loc_\frakp(\bfz)}{{\rm cor}_{H_{\mathfrak P}/K_\frakp}(\bfw^\eta)}_{\base_{\infty,\frakp}}\pmod{J^{r+1}}.\] 
+%\end{cor}
+%\begin{proof}Since $K_\frakp=\Qp$ and $\dim_{\Qp}\rmH^1_f(\Qp,V)=1$, we can write
+%$\loc_\frakp(x)=c\cdot {\rm cor}_{F/\Qp}(\Proj_F(\bfw^\eta))$ for some $c\in\Qp$. By \corref{C:13.H}, we obtain
+%\[h^{(r)}(z,x)=\sum_{\frakp\mid p}\pair{\loc_\frakp(\bfz)}{c\cdot {\rm cor}_{H_{\frakP}/K_\frakp}(\bfw^\eta)}_{K_{\infty,\frakp}}\pmod{J^{r+1}}.\]
+%It suffices to determine $c$. By \lmref{L:33.H},
+%\[\pair{\log(\loc_\frakp(x))}{\omega_E}_{\dR}=c[F:\Qp]\cdot \pair{\frac{1-p^{-1}\varphi^{-1}}{1-\varphi}\eta}{\omega_E}_{\dR}.\]
+%This shows that
+%\[c=\frac{1-\beta^{-1}}{1-p^{-1}\beta}[F:\Qp]^{-1}\cdot\log_{\omega_E,\frakp}(x).\]
+%\end{proof}
+
+Now we give a formula for the derived $p$-adic heights over $K$ in terms of the Coleman map over $F_\infty$.  
+%Note that we have $\varphi\eta=\alpha_p^{-1}\eta$.  
+For every prime $v$ of $K$ above $p$, let $\rmH^1_{\rm fin}(K_v,V)\subset\rmH^1(K_v,V)$ be the Bloch--Kato finite subspace, and set
+\beq\label{log}
+\log_{\omega_E,v}=\pair{\log_{K_v,V}(-)}{\omega_E\ot t^{-1}}_{\rm dR}:
+\rmH^1_{\rm fin}(K_v,V)\to L.
+\eeq
+Since $p$ is a prime of good reduction for $E$, by \cite[Cor.~3.8.4]{BK} we have $\rmH^1_{\rm exp}(K_v,V)=\rmH^1_{\rm fin}(K_v,V)$, 
+%and \cite[Lem.~4.1]{howard-derived}, 
+where $\rmH^1_{\rm exp}(K_v,V)\subset\rmH^1(K_v,V)$ is the image of 
+%the Bloch--Kato exponential map 
+${\rm exp}_{K_v,V}$. For the ease of notation, we write $\COL^\eta(-)$ for $\Proj_{\hat K_\infty}(\COL^\eta(-))$ in what follows.
+
+\begin{prop}\label{P:37.H}Let $z,x\in S_p^{(r)}(E/\base)\ot_{\Qp} L$,  and suppose that there exists $\bfz\in\wh\rmH^1(\base_\infty,V)$ such that $\Proj_K(\bfz)=z$. If $\COL^\eta(\loc_{v}(\bfz))\in J^r\cW\dBr{\hat\Gamma_\infty}\ot\Qp$ for some $v\in\stt{\frakp,\ol{\frakp}}$, then 
+%we have the derived $p$-adic height formula
+	\begin{align*}h^{(r)}(z,x)
+	&=-\frac{1-p^{-1}\al_p}{1-\al_p^{-1}}\cdot \frac{1}{[F_\infty:\hat K_\infty]}\\
+	\times&\left(\log_{\omega_E,\frakp}(x)\COL^\eta(\loc_\frakp(\bfz))+\log_{\omega_E,\frakp}(\ol{x})\COL^\eta(\loc_{\frakp}(\ol{\bfz}))\right)\pmod{J^{r+1}\cW\dBr{\hat\Gamma_\infty}\ot\Qp},\end{align*}
+where $\ol{x}$ and $\ol{\bfz}$ are the complex conjugates of $x$ and $\bfz$.
+\end{prop}
+\begin{proof}Let $\bfw_p:={\rm cor}_{F_\infty/\hat K_\infty}(\bfw^\eta)\in \wh\rmH^1_{\rm fin}(\hat K_\infty,V)$. Since $\dim_{\Qp}\rmH^1_{\rm fin}(\Qp,V)=1$, we can write
+	\[\loc_\frakp(x)=c\cdot \Proj_{\Qp}(\bfw_p)=c\cdot {\rm cor}_{F/\Qp}(\Proj_F(\bfw^\eta))\] for some $c\in\Qp$. By \lmref{L:33.H},
+	\[\pair{\log_{\Q_p,V}(\loc_\frakp(x))}{\omega_E\ot t^{-1}}_{\dR}=c[F:\Qp]\cdot \left\langle\frac{1-p^{-1}\varphi^{-1}}{1-\varphi}\eta,\omega_E\ot t^{-1}\right\rangle_{\dR}.\]
+	Since $\varphi\eta=p^{-1}\alpha_p\cdot\eta$, this shows that
+	\[
+	c=\frac{1-p^{-1}\al_p}{1-\al_p^{-1}}\cdot [F:\Qp]^{-1}\cdot\log_{\omega_E,\frakp}(x).
+	\] 
+Applying \corref{C:13.H}, we find that that 
+\begin{align*}&h^{(r)}(z,x)=-(1-p^{-1}\al_p)(1-\al_p^{-1})^{-1}[F:\Qp]^{-1}\\
+	&\times\left(\log_{\omega_E,\frakp}(x)\cdot \pair{\loc_\frakp(\bfz)}{\bfw_p}_{\hat K_\infty}+
+	\log_{\omega_E,\frakp}(\ol{x})\cdot \pair{\loc_\frakp(\ol{\bfz})}{\bfw_p}_{\hat K_\infty}
+	\right)\pmod{J^{r+1}}.\end{align*}
+	Since $\rho(1+X)=h_{\bfe}\cdot \bfe $ and $\bfe(0)=1$, we find that 
+	$1=\bfe(0)\cdot (h_{\bfe}|_{\gen=1})$ and hence $h_{\bfe}\con 1\pmod{J}$. The assertion now follows from the above equation and \lmref{L:36.H}.\end{proof}
+
+%\bibliographystyle{amsalpha}
+%\bibliography{mybib}
+%\end{document}
+
+
+
+
+

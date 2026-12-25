@@ -1,0 +1,20 @@
+u = 60481 u^2+2 mod pk = 0
+W (i_p of basis):
+   [[80526, 30241], [6637, 80526]]
+   [[55383, 135909], [43484, 105668]]
+   [[0, 1], [160662, 0]]
+   [[0, 60481], [13663, 0]]
+A =
+[ 73949  54768    389 147388]
+[ 35513  73170    121  70906]
+[158873 107932 113982  42713]
+[ 80586  62799      0      0]
+Traceback (most recent call last):
+  File "/mnt/c/proj2/BSD/Probe389/_sage_p_single.sage.py", line 77, in <module>
+    Kmod = Am.left_kernel()
+  File "sage/matrix/matrix2.pyx", line 4949, in sage.matrix.matrix2.Matrix.left_kernel (build/cythonized/sage/matrix/matrix2.c:32510)
+  File "sage/matrix/matrix2.pyx", line 4787, in sage.matrix.matrix2.Matrix.right_kernel (build/cythonized/sage/matrix/matrix2.c:31979)
+  File "sage/matrix/matrix_modn_dense_template.pxi", line 1883, in sage.matrix.matrix_modn_dense_double.Matrix_modn_dense_template.right_kernel_matrix (build/cythonized/sage/matrix/matrix_modn_dense_double.cpp:14857)
+  File "sage/matrix/matrix2.pyx", line 7690, in sage.matrix.matrix2.Matrix.echelon_form (build/cythonized/sage/matrix/matrix2.c:52544)
+  File "sage/matrix/matrix_modn_dense_template.pxi", line 1711, in sage.matrix.matrix_modn_dense_double.Matrix_modn_dense_template.echelonize (build/cythonized/sage/matrix/matrix_modn_dense_double.cpp:13430)
+NotImplementedError: Echelon form not implemented over 'Ring of integers modulo 161051'.

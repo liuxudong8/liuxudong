@@ -1,0 +1,13 @@
+default(parisizemax, 16G);
+default(parisize, 8G);
+E = ellinit([0,1,1,-2,0]);
+MS = msfromell(E, 1);
+M = MS[1];
+v = MS[2];
+W = mspadicinit(M, 19, 7, 1);
+mu = mspadicmoments(W, v);
+print("p=19 r0=", mspadicL(mu, 0, 0));
+print("p=19 r1=", mspadicL(mu, 0, 1));
+print("p=19 r2=", mspadicL(mu, 0, 2));
+print("DONE");
+quit();

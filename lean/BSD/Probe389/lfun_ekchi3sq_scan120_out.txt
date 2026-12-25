@@ -1,0 +1,13 @@
+  ***   Warning: new maximum stack size = 4000002048 (3814.699 Mbytes).
+  *** concat: Warning: increasing stack size to 16000000.
+  *** concat: Warning: increasing stack size to 32000000.
+  *** concat: Warning: increasing stack size to 64000000.
+  *** concat: Warning: increasing stack size to 128000000.
+#an = 120000
+N=77800  eps=+1 checkfeq=-1
+N=233400 eps=+1 checkfeq=0
+N=311200 eps=+1 checkfeq=-1
+N=700200 eps=+1 checkfeq=-6
+N=1945000 eps=+1 checkfeq=-3
+N=38900  eps=+1 checkfeq=-2
+N=15560  eps=+1 checkfeq=-3

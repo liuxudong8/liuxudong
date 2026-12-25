@@ -1,0 +1,330 @@
+% ----------------------------------------------------------------
+% AMS-LaTeX Paper ************************************************
+% **** -----------------------------------------------------------
+
+%\documentclass[10pt]{amsart}
+
+\documentclass[a4paper,11pt]{amsart}
+\usepackage[left=2.7cm,right=2.7cm,top=3.5cm,bottom=3cm]{geometry}
+
+%\setlength{\topmargin}{-0.4in}
+%\setlength{\headheight}{8pt} \setlength{\textheight}{9in}
+%\setlength{\oddsidemargin}{-0.15in}
+%\setlength{\evensidemargin}{-0.15in} \setlength{\textwidth}{6.6in}
+
+
+\usepackage{amssymb,latexsym,amsmath,amsthm,amscd}
+\usepackage{stmaryrd}
+
+
+\usepackage{graphicx}
+\usepackage{dsfont}
+\usepackage{longtable,tabu}
+%\usepackage{setspace}
+\usepackage[all]{xy}
+\usepackage{mathrsfs}
+\usepackage{color}
+\definecolor{Blue}{rgb}{0.3,0.3,0.9}
+\usepackage{array}
+\usepackage{tabu}
+\usepackage{hyperref}
+
+\tabulinesep=1mm
+
+\usepackage[T2A,OT1]{fontenc}
+\DeclareSymbolFont{cyrillic}{T2A}{cmr}{m}{n}
+\DeclareMathSymbol{\Sha}{\mathalpha}{cyrillic}{216}
+
+\newcommand{\sha}{{\rm L\!\!L\!\!I}}
+
+%\input{amssymbol}
+
+%\voffset = -20pt \hoffset = -60pt \textwidth = 460pt \textheight
+%=651pt \headheight = 12pt \headsep = 20pt
+
+% ----------------------------------------------------------------
+\newcommand{\sk}{\vspace{0.1in}}
+\vfuzz2pt % Don't report over-full v-boxes if over-edge is small
+\hfuzz2pt % Don't report over-full h-boxes if over-edge is small
+% THEOREMS -------------------------------------------------------
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{pro-thm}[thm]{Main Theorem}%[section]
+\newtheorem{def-thm}[thm]{Definition-Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{lm}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{ass}[thm]{Assumptions}
+\newtheorem{conj}[thm]{Conjecture}
+\newtheorem{Theorem}{Theorem}
+\newtheorem*{mainthmA}{Theorem~A}
+\newtheorem*{mainthmB}{Corollary~B}
+\newtheorem*{mainthmC}{Corollary~C}
+\newtheorem*{prothm}{Theorem~1}%[section]
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem*{hyp}{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{intro-rem}{Remark}
+\numberwithin{equation}{section}
+\newtheorem{question}[thm]{Question}
+
+% MATH -----------------------------------------------------------
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\newcommand{\abs}[1]{\left\vert#1\right\vert}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\Real}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\To}{\longrightarrow}
+\newcommand{\BX}{\mathbf{B}(X)}
+\newcommand{\Ext}{{\rm Ext}}
+
+\newcommand{\pp}{\mathfrak{p}}
+\newcommand{\qq}{\mathfrak{q}}
+\newcommand{\fa}{\mathfrak{a}}
+\newcommand{\bQ}{\mathbf{Q}}
+\newcommand{\bZ}{\mathbf{Z}}
+\newcommand{\bC}{\mathbf{C}}
+
+\def\cA{{\mathcal A}}  %automorphic forms
+\def\cB{\mathcal B}
+\def\cD{\mathcal D}
+\def\cE{{\mathcal E}}
+\def\cF{{\mathcal F}}  %Hida family
+\def\cG{{\mathcal G}}
+\def\cL{{\mathcal L}}
+\def\cH{{\mathcal H}}
+\def\cI{\mathcal I}
+\def\cJ{\mathcal J}
+\def\cK{{\mathcal K}}  %imaginary quadratic field
+\def\cM{\mathcal M}
+%\def\cR{{\mathcal R}}
+\def\cO{\mathcal O}
+\def\cS{{\mathcal S}}
+\def\cf{{\mathcal f}}
+\def\cW{{\mathcal W}}
+\def\ca{{\mathcal a}}
+\def\cZ{\mathcal Z}
+\def\cX{\mathcal X}
+\def\cV{{\mathcal V}}
+\def\cP{{\mathcal P}}
+\def\cC{\mathcal C}
+\def\cJ{\mathcal J}
+\def\cN{\mathcal N}
+\def\cT{\mathcal T}
+\def\cY{\mathcal Y}
+\def\cQ{\mathcal Q}
+\def\cU{\mathcal U}
+
+
+\newcommand{\Q}{\mathbf{Q}}
+\newcommand{\Z}{\mathbf{Z}}
+\def\Fpbar{\bar{\mathbb F}_p}
+\def\Fp{{\mathbb F}_p}
+\def\Fq{{\mathbb F}_q}
+\def\Qlbar{\overline{{\Q}_{\ell}}}
+\def\Ql{{\Q}_{\ell}}
+\def\Qpbar{\ol{\Q_p}}
+\def\Qbarp{\C_p}
+\def\Qp{\Q_p}
+\def\Qbar{\ol{\Q}}
+\def\Zbar{\ol{\Z}}
+%\def\Zpbar{\ol{\Z_p}}
+\def\Zbarp{\Zbar_p}
+\def\Zbarlp{\Zbar_{(p)}}
+\def\Zp{\Z_p}
+\def\mZbar{\frakm_{\Zbar}}
+\def\mZbarp{\frakm_p}
+
+%Reserved Key words
+\def\makeop#1{\expandafter\def\csname#1\endcsname
+	{\mathop{\rm #1}\nolimits}\ignorespaces}
+\makeop{Hom}   \makeop{End}   \makeop{Aut}   %\makeop{Isom}
+\makeop{Pic} \makeop{Gal}       \makeop{Div} \makeop{Lie}
+\makeop{PGL}   \makeop{Corr} \makeop{PSL} \makeop{sgn} \makeop{Spf}
+\makeop{Tr} \makeop{Nr} \makeop{Fr} \makeop{disc}
+\makeop{Proj} \makeop{supp} \makeop{ker}   \makeop{Im} \makeop{dom}
+\makeop{coker} \makeop{Stab} \makeop{SO} \makeop{SL} \makeop{SL}
+\makeop{Cl}    \makeop{cond} \makeop{Br} \makeop{inv} \makeop{rank}
+\makeop{id}    \makeop{Fil} \makeop{Frac}  \makeop{GL} \makeop{SU}
+\makeop{Trd}   \makeop{Sp} \makeop{Tr}    \makeop{Trd} \makeop{Res}
+\makeop{ind} \makeop{depth} \makeop{Tr} \makeop{st} \makeop{Ad}
+\makeop{Int} \makeop{tr}    \makeop{Sym} \makeop{can} \makeop{SO}
+\makeop{torsion} \makeop{GSp} \makeop{Tor}\makeop{Ker} \makeop{rec}
+\makeop{Ind} \makeop{Coker}
+\makeop{vol} \makeop{Ext} \makeop{gr} \makeop{ad}
+\makeop{Gr}\makeop{corank} \makeop{Ann}
+\makeop{Hol} %Holomorphic
+\makeop{Fitt} \makeop{Mp} \makeop{CAP}
+\def\Jac{\mathrm{Jac}}
+%\makeop{Sel}
+\def\Sel{\mathrm{Sel}}
+\def\ord{{ord}}
+\def\Isom{\ul{\mathrm{Isom}}}
+\def\Inj{\ul{\mathrm{Inj}}}
+\def\Ord{{\mathrm{ord}}}
+%\def\Ord{{\operatorname{ord}}}
+\def\Cov{\mathrm{Cov}}
+\def\Imb{\mathrm{I}}
+\def\cusp{{\mathrm{cusp}}}
+
+% abbreviation
+\def\Sg{{\varSigma}}  %%CM type
+\def\Sgbar{\Sg^c}
+\def\ndivides{\nmid}
+\def\ndivide{\nmid}
+\def\x{{\times}}
+\def\xx{\,\times\,}
+\def\tame{\mathrm{tame}}
+\def\onehalf{{\frac{1}{2}}}
+\def\e{\varepsilon} % episilon factor
+\def\al{\alpha}
+\def\Beta{\boldsymbol \beta}
+\def\Lam{\Lambda}
+\def\kap{\kappa}
+\def\om{\omega}
+\def\dirlim{\varinjlim}
+\def\prolim{\varprojlim}
+\def\iso{\simeq}
+\def\con{\equiv}
+\def\bksl{\backslash}
+\newcommand\stt[1]{\left\{#1\right\}}
+\newcommand{\beqcd}[1]{\begin{equation*}\label{#1}\tag{#1}}
+\newcommand{\eeqcd}{\end{equation*}}
+\def\ep{\epsilon}
+\def\varep{\varepsilon}
+\def\l{{\ell}}
+\def\pd{\partial}
+\def\lam{\lambda}
+\def\AI{\textrm{AI}} % automotphic induction
+\def\pii{\pi i}
+\def\hot{\widehat{\ot}}
+\def\half{\frac{1}{2}}
+\def\Ups{\Upsilon}
+\def\cpd{2\pi i}
+\def\vep{\varepsilon}
+\def\ka{\kappa}
+\def\sg{\sigma}
+\def\vp{\varphi}
+\def\disjoint{\sqcup}
+\def\bigot{\bigotimes}
+\def\Pol{\mathrm{Pol}}
+\def\smid{\,|}
+\def\parref#1{\ref{#1}}
+\def\thmref#1{Theorem~\parref{#1}}
+\def\expectthmref#1{Expected theorem~\parref{#1}}
+\def\propref#1{Proposition~\parref{#1}}
+\def\corref#1{Corollary~\parref{#1}}     \def\remref#1{Remark~\parref{#1}}
+\def\secref#1{\S\parref{#1}}
+\def\lmref#1{Lemma~\parref{#1}}
+
+\newcommand{\dBr}[1]{\llbracket{#1}\rrbracket}
+\newcommand{\bN}{\mathbf{N}}
+\newcommand{\bT}{\mathbb{T}}
+\newcommand{\sumc}{\sum_{[\fa]\in{\rm Pic}(\cO_c)}}
+\newcommand{\hcris}{H_{\textrm{log-cris}}}
+\newcommand{\bchi}{{\chi}}
+\newcommand{\cR}{\mathbb{I}}
+\newcommand{\fil}{{\mathscr{F}}}
+\newcommand{\w}{\ell}
+\newcommand{\sF}{\mathbf{f}}
+%\newcommand{\bT}{\mathbb{T}}
+\newcommand{\ac}{{\rm ac}}
+
+
+%\newcommand{\pwseries}[1]{[\![#1]\!]}
+\newcommand{\pwseries}[1]{[[#1]]}
+\newcommand{\arrow}{\longrightarrow}
+\def\k{\kappa}
+
+\newcommand{\ueps}{\underline{\varepsilon}}
+\newcommand{\bV}{\mathbb{V}}
+\newcommand{\da}{\dagger}
+\newcommand{\bff}{{\boldsymbol{f}}}
+\newcommand{\bfg}{{\boldsymbol{g}}}
+\newcommand{\bfh}{{\boldsymbol{h}}}
+\newcommand{\bfphi}{{\boldsymbol{\phi}}}
+\def\bfkappa{{\boldsymbol \kappa}}
+
+
+\newcommand{\hooklongrightarrow}{\lhook\joinrel\longrightarrow}
+\newcommand{\twoheadlongrightarrow}{\relbar\joinrel\twoheadrightarrow}
+\newcommand{\todo}[1]{{\bf \textcolor{red}{\#\#\#}#1}}
+\newcommand{\Cmar}[1]{\marginpar{\raggedright\tiny \textcolor{blue}{#1}}}
+\newcommand{\pair}[2]{\langle #1, #2\rangle}
+\newcommand{\pairing}{\pair{\,}{\,}}
+
+% ----------------------------------------------------------------
+\begin{document}
+	
+\title
+%[The non-vanishing of generalized Kato classes for elliptic curves of rank $2$]
+{On the non-vanishing of generalized Kato classes for elliptic curves of rank $2$}
+\author[F.~Castella]{Francesc Castella}
+\author[M.-L.~Hsieh]{Ming-Lun Hsieh}
+	
+\thanks{The first author was partially supported by NSF grant DMS-1801385.}
+\thanks{The second author was partially supported by a MOST grant 108-2628-M-001-009-MY4 .}
+\subjclass[2010]{Primary 11G05; Secondary 11G40}
+\keywords{Elliptic curves, Birch and Swinnerton-Dyer conjecture, $p$-adic families of modular forms, $p$-adic $L$-functions, Euler systems}	
+\date{\today}
+		
+%\address[]{Department of Mathematics, Princeton University, Princeton, NJ 08544, USA}
+%\email{fcabello@math.princeton.edu}
+\address[]{Department of Mathematics, University of California Santa Barbara, CA 93106, USA}
+\email{castella@ucsb.edu}
+\address[]{Institute of Mathematics, Academia Sinica, Taipei 10617, Taiwan}
+\email{mlhsieh@math.sinica.edu.tw}
+
+%\dedicatory{Dedicated to Jean-Pierre Serre}
+
+%\commby{}
+
+% ----------------------------------------------------------------
+
+\begin{abstract}
+We prove the first cases of a conjecture by Darmon--Rotger on the non-vanishing of generalized Kato classes attached to elliptic curves $E$ over $\bQ$ of rank $2$. Our method also shows that the non-vanishing of generalized Kato classes implies that the
+$p$-adic Selmer group of $E$ is $2$-dimensional. The main novelty in the proof is a formula 
+%the generalized Kato classes in terms of 
+for the leading term at the trivial character of an anticyclotomic $p$-adic $L$-function attached to $E$ 
+%over an auxiliary imaginary quadratic field $K$ 
+in terms of the derived $p$-adic height of generalized Kato classes and an enhanced $p$-adic regulator.
+
+%In particular, this gives a new construction of Selmer classes for elliptic curves of rank $2$.
+\end{abstract}
+
+% ----------------------------------------------------------------
+
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+
+\section{Introduction}
+\input{Intro}
+
+%\section{Derived $p$-adic heights}
+\input{Howard}
+
+%\section{Perrin-Riou's theory for Lubin--Tate $\bZ_p$-extensions}
+
+\section{Euler system construction of theta elements}
+\label{sec:GKC}
+\input{GKC}
+
+\section{Proof of the main theorem}
+\input{Main}
+
+\section{Numerical examples}\label{S:example}
+\input{example}
+%\newpage
+% ----------------------------------------------------------------
+\bibliographystyle{amsalpha}
+\bibliography{Kato-refs}
+
+
+
+\end{document}
+% ----------------------------------------------------------------

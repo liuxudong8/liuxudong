@@ -1,0 +1,14 @@
+基准 lfun(2) = 0.36009286357888072969800409205483284502
+[0;31m[0;31m  ***   at top-level: ...[0;35m=[1] check = ",lfuncheck([0;35mlfuncreate([[anE],2,[
+[0;31m[0;31m  ***                                             ^---------------------
+  *** lfuncreate: incorrect type in lfunmisc_to_ldata (t_VEC).[0m
+... skipping file 'lfun_calibrate.gp'
+[0;31m[0;31m  ***   at top-level: ...[0;35m[v]=[1] lfun(2) = ",lfun([0;35mlfuncreate([[anE],2,[
+[0;31m[0;31m  ***                                             ^---------------------
+  *** lfuncreate: incorrect type in lfunmisc_to_ldata (t_VEC).[0m
+[0;31m[0;31m  ***   at top-level: ...[0;35m=[0] check = ",lfuncheck([0;35mlfuncreate([[anE],2,[
+[0;31m[0;31m  ***                                             ^---------------------
+  *** lfuncreate: incorrect type in lfunmisc_to_ldata (t_VEC).[0m
+[0;31m[0;31m  ***   at top-level: ...[0;35m[v]=[0] lfun(2) = ",lfun([0;35mlfuncreate([[anE],2,[
+[0;31m[0;31m  ***                                             ^---------------------
+  *** lfuncreate: incorrect type in lfunmisc_to_ldata (t_VEC).[0m

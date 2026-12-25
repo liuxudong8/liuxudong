@@ -1,0 +1,8 @@
+a= 1 ideal: Fractional ideal (1/2 + 19/4*i + 121/4*k, 121/4*i + 1/2*j + 261/4*k, j + 70*k, 121*k)
+  norm: 121
+  reduced: (1/2 + 19/4*i + 121/4*k, 121/4*i + 1/2*j + 261/4*k, j + 70*k, 121*k)
+  right_order: Order of Quaternion Algebra (-2, -389) with base ring Rational Field with basis (1/2 + 1/2*j + 1/2*k, 1/4*i + 1/2*j + 1/4*k, j, k)
+a= 2 ideal: Fractional ideal (1/2 + 19/4*i + 121/4*k, 121/4*i + 1/2*j + 261/4*k, j + 70*k, 121*k)
+  norm: 121
+  reduced: (1/2 + 19/4*i + 121/4*k, 121/4*i + 1/2*j + 261/4*k, j + 70*k, 121*k)
+  right_order: Order of Quaternion Algebra (-2, -389) with base ring Rational Field with basis (1/2 + 1/2*j + 1/2*k, 1/4*i + 1/2*j + 1/4*k, j, k)

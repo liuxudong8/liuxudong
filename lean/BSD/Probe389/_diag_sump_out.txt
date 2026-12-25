@@ -1,0 +1,5 @@
+  ***   Warning: new stack size = 256000000 (244.141 Mbytes).
+p=3 sum_unit_p3=0 sum_unit_p2=0
+p=5 sum_unit_p3=0 sum_unit_p2=0
+p=7 sum_unit_p3=0 sum_unit_p2=0
+DONE

@@ -1,0 +1,37 @@
+== 16 候选: sq2_fast(K7) vs 旧 == p=389: K4 vs 旧 K3 ==
+  # 0 delta=(1, 0, 0): p2 fast=True old=True | p389 K4=True old=True
+  # 1 delta=(-7, 2, 1): p2 fast=True old=True | p389 K4=True old=True
+  # 2 delta=(-3, 10, 4): p2 fast=True old=True | p389 K4=True old=True
+  # 3 delta=(1, -4, 1): p2 fast=True old=True | p389 K4=True old=True
+  # 4 delta=(181, -14, -48): p2 fast=True old=True | p389 K4=False old=False
+  # 5 delta=(-1239, 444, 133): p2 fast=True old=True | p389 K4=False old=False
+  # 6 delta=(-239, 1020, -504): p2 fast=True old=True | p389 K4=False old=False
+  # 7 delta=(-367, 1550, -743): p2 fast=True old=True | p389 K4=False old=False
+  # 8 delta=(0, 0, 1): p2 fast=True old=True | p389 K4=True old=True
+  # 9 delta=(0, -2, 1): p2 fast=True old=True | p389 K4=True old=True
+  #10 delta=(-4, 8, 25): p2 fast=True old=True | p389 K4=True old=True
+  #11 delta=(12, -50, 21): p2 fast=True old=True | p389 K4=True old=True
+  #12 delta=(-164, 752, -367): p2 fast=True old=True | p389 K4=False old=False
+  #13 delta=(-356, 1158, -531): p2 fast=True old=True | p389 K4=False old=False
+  #14 delta=(-4056, 17232, -8327): p2 fast=True old=True | p389 K4=False old=False
+  #15 delta=(-6072, 25774, -12383): p2 fast=True old=True | p389 K4=False old=False
+
+== fast(K7)+389K4 可解数 = 8 ==
+   (1, 0, 0)
+   (-7, 2, 1)
+   (-3, 10, 4)
+   (1, -4, 1)
+   (0, 0, 1)
+   (0, -2, 1)
+   (-4, 8, 25)
+   (12, -50, 21)
+
+== p2 old + p389 K4 可解数 = 8 ==
+   (1, 0, 0)
+   (-7, 2, 1)
+   (-3, 10, 4)
+   (1, -4, 1)
+   (0, 0, 1)
+   (0, -2, 1)
+   (-4, 8, 25)
+   (12, -50, 21)

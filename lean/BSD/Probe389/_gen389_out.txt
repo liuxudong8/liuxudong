@@ -1,0 +1,2 @@
+points written: 220 ; script lines: 229
+padic_prec = 6 teich[1..3] = 1 349318 1013015

@@ -1,0 +1,40 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+  *** concat: Warning: increasing stack size to 16000000.
+  *** concat: Warning: increasing stack size to 32000000.
+  *** concat: Warning: increasing stack size to 64000000.
+#an = 50000
+  *** lfuncheckfeq: Warning: #an = 15000 < 22132, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 15000 < 22132, results may be imprecise.
+S15 N=77800 eps=+1 checkfeq=-1
+  *** lfuncheckfeq: Warning: #an = 15000 < 22132, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 15000 < 22132, results may be imprecise.
+S15 N=77800 eps=-1 checkfeq=0
+  *** lfuncheckfeq: Warning: #an = 15000 < 45433, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 15000 < 45433, results may be imprecise.
+S15 N=311200 eps=+1 checkfeq=-1
+  *** lfuncheckfeq: Warning: #an = 15000 < 45433, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 15000 < 45433, results may be imprecise.
+S15 N=311200 eps=-1 checkfeq=1
+  *** lfuncheckfeq: Warning: #an = 15000 < 69185, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 15000 < 69185, results may be imprecise.
+S15 N=700200 eps=+1 checkfeq=-6
+  *** lfuncheckfeq: Warning: #an = 15000 < 69185, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 15000 < 69185, results may be imprecise.
+S15 N=700200 eps=-1 checkfeq=1
+  *** lfuncheckfeq: Warning: #an = 15000 < 117502, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 15000 < 117502, results may be imprecise.
+S15 N=1945000 eps=+1 checkfeq=-3
+  *** lfuncheckfeq: Warning: #an = 15000 < 117502, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 15000 < 117502, results may be imprecise.
+S15 N=1945000 eps=-1 checkfeq=0
+  *** lfuncheckfeq: Warning: #an = 15000 < 15445, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 15000 < 15445, results may be imprecise.
+S15 N=38900 eps=+1 checkfeq=-2
+  *** lfuncheckfeq: Warning: #an = 15000 < 15445, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 15000 < 15445, results may be imprecise.
+S15 N=38900 eps=-1 checkfeq=0
+checkfeq(50000)=-1
+L1(50000)=4.3011229048408065411156672259748935048
+  *** lfun: Warning: #an = 5000 < 19602, results may be imprecise.
+  *** lfun: Warning: #an = 5000 < 19602, results may be imprecise.
+L1(5000)=4.3011229048408065411158531777681062512

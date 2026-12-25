@@ -1,0 +1,17 @@
+  ***   Warning: new stack size = 256000000 (244.141 Mbytes).
+  ***   syntax error, unexpected $end, expecting )-> or ',' or ')': for(c=1,12,
+  ***                                                                         ^-
+... skipping file '/mnt/c/proj2/BSD/Probe389/_diag_pari_dist.gp'
+  ***   at top-level: lhs=a13*mseval(M,v,[0,1;c,169])
+  ***                         ^-----------------------
+  *** mseval: incorrect type in mspathlog [integer matrix] (t_MAT).
+  ***   at top-level: for(m=0,12,s+=mseval(M,v,[0,1;c+169*m,2197]))
+  ***                               ^-------------------------------
+  *** mseval: incorrect type in mspathlog [integer matrix] (t_MAT).
+  ***   at top-level: rhs=s+mseval(M,v,[0,1;c,13])
+  ***                       ^----------------------
+  *** mseval: incorrect type in mspathlog [integer matrix] (t_MAT).
+c=c lhs=lhs rhs=rhs d=lhs - rhs
+  ***   syntax error, unexpected ')', expecting $end: );
+  ***                                                 ^--
+DONE

@@ -1,0 +1,9 @@
+f_E = [0, 0, 0, 1, -1, 1, -1, -1, 1, -1, -1, -1, 0, 0, 1, -1, -1, 0, 0, 2, 2, 1, 0, 0, 0, 1, 1, -2, 1, -2, -2, 2, 0]
+P_2^1 norm: 1
+class of P_2^1 = 9
+f_E value = -1
+a= 1 class= 9 f= -1 norm= 1
+a= 2 class= 21 f= 1 norm= 1
+a= 3 class= 13 f= 0 norm= 1
+a= 4 class= 1 f= 0 norm= 1
+a= 5 class= 4 f= -1 norm= 1

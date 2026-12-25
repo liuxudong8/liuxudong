@@ -1,0 +1,6 @@
+  ***   Warning: new stack size = 256000000 (244.141 Mbytes).
+sum13=0
+sum169=0
+sum2197=1
+f11=0
+DONE

@@ -1,0 +1,15 @@
+M(0) = 0 | distinct r125: 100 | distinct r25: 20 | dups consistent: True
+
+--- L_5(T) series(5) ---
+0 + 0T^1 + 4 + 4·5^1T^2 + 2 + 4·5^1T^3 + 3T^4
+T^0: c = 0 mod 5^5 | mod 5 = 0 | 估值 v_5 >= 5
+T^1: c = 0 mod 5^2 | mod 5 = 0 | 估值 v_5 >= 2
+T^2: c = 24 mod 5^2 | mod 5 = 4 | 估值 v_5 >= 2
+T^3: c = 22 mod 5^2 | mod 5 = 2 | 估值 v_5 >= 2
+T^4: c = 3 mod 5^2 | mod 5 = 3 | 估值 v_5 >= 2
+
+ord_T 判定: T0 ≡ 0 mod 5^5: True | T1 ≡ 0 mod 5^2: True | T2 ≢ 0 mod 5: True
+结论: ord_T = 2
+
+--- 跨素数核对: λ_5(E) = ord_T L_5 ---
+λ_3(E) = 2 (series(3) 复刻) | λ_5(E) = ord_T 判定结果 | λ_11(E) = 2 (series(11) 复刻) | rank = 2

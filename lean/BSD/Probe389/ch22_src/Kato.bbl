@@ -1,0 +1,217 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{BCDT01}
+
+\bibitem[BCDT01]{BCDT}
+Christophe Breuil, Brian Conrad, Fred Diamond, and Richard Taylor, \emph{On the
+  modularity of elliptic curves over {$\bold Q$}: wild 3-adic exercises}, J.
+  Amer. Math. Soc. \textbf{14} (2001), no.~4, 843--939 (electronic).
+
+\bibitem[BD95]{bd-117}
+Massimo Bertolini and Henri Darmon, \emph{Derived {$p$}-adic heights}, Amer. J.
+  Math. \textbf{117} (1995), no.~6, 1517--1554.
+
+\bibitem[BD96]{BDmumford-tate}
+M.~Bertolini and H.~Darmon, \emph{Heegner points on {M}umford-{T}ate curves},
+  Invent. Math. \textbf{126} (1996), no.~3, 413--456.
+
+\bibitem[BD05]{bdIMC}
+\bysame, \emph{Iwasawa's main conjecture for elliptic curves over
+  anticyclotomic {$\Bbb Z_p$}-extensions}, Ann. of Math. (2) \textbf{162}
+  (2005), no.~1, 1--64.
+
+\bibitem[BDP13]{bdp1}
+Massimo Bertolini, Henri Darmon, and Kartik Prasanna, \emph{Generalized
+  {H}eegner cycles and {$p$}-adic {R}ankin {$L$}-series}, Duke Math. J.
+  \textbf{162} (2013), no.~6, 1033--1148.
+
+\bibitem[BFH90]{bfh90}
+Daniel Bump, Solomon Friedberg, and Jeffrey Hoffstein, \emph{Nonvanishing
+  theorems for {$L$}-functions of modular forms and their derivatives}, Invent.
+  Math. \textbf{102} (1990), no.~3, 543--618.
+
+\bibitem[BK90]{BK}
+Spencer Bloch and Kazuya Kato, \emph{{$L$}-functions and {T}amagawa numbers of
+  motives}, The {G}rothendieck {F}estschrift, {V}ol.\ {I}, Progr. Math.,
+  vol.~86, Birkh\"auser Boston, Boston, MA, 1990, pp.~333--400.
+
+\bibitem[CH15]{ChHs2}
+Masataka Chida and Ming-Lun Hsieh, \emph{On the anticyclotomic {I}wasawa main
+  conjecture for modular forms}, Compos. Math. \textbf{151} (2015), no.~5,
+  863--897.
+
+\bibitem[CH18]{ChHs1}
+\bysame, \emph{Special values of anticyclotomic {$L$}-functions for modular
+  forms}, J. Reine Angew. Math. \textbf{741} (2018), 87--131.
+
+\bibitem[Col98]{colmez148}
+Pierre Colmez, \emph{Th\'eorie d'{I}wasawa des repr\'esentations de de {R}ham
+  d'un corps local}, Ann. of Math. (2) \textbf{148} (1998), no.~2, 485--571.
+
+\bibitem[CV05]{CV-doc}
+C.~Cornut and V.~Vatsal, \emph{C{M} points and quaternion algebras}, Doc. Math.
+  \textbf{10} (2005), 263--309.
+
+\bibitem[DR16]{DR2.5}
+Henri Darmon and Victor Rotger, \emph{Elliptic curves of rank two and
+  generalised {K}ato classes}, Res. Math. Sci. \textbf{3} (2016), Paper No. 27,
+  32.
+
+\bibitem[DR17a]{DR2}
+\bysame, \emph{Diagonal cycles and {E}uler systems {II}: {T}he {B}irch and
+  {S}winnerton-{D}yer conjecture for {H}asse-{W}eil-{A}rtin {$L$}-functions},
+  J. Amer. Math. Soc. \textbf{30} (2017), no.~3, 601--672.
+
+\bibitem[DR17b]{DR3}
+\bysame, \emph{Stark--{H}eegner points and generalised {K}ato classes},
+  Preprint (2017), available at http://www.math.mcgill.ca/darmon/pub/pub.html.
+
+\bibitem[Fon94]{fontaine223}
+Jean-Marc Fontaine, \emph{Le corps des p\'{e}riodes {$p$}-adiques},
+  Ast\'{e}risque (1994), no.~223, 59--111, With an appendix by Pierre Colmez,
+  P\'{e}riodes $p$-adiques (Bures-sur-Yvette, 1988).
+
+\bibitem[GK92]{gross-kudla}
+Benedict~H. Gross and Stephen~S. Kudla, \emph{Heights and the central critical
+  values of triple product {$L$}-functions}, Compositio Math. \textbf{81}
+  (1992), no.~2, 143--209.
+
+\bibitem[Gro87]{gross7}
+Benedict~H. Gross, \emph{Heights and the special values of {$L$}-series},
+  Number theory ({M}ontreal, {Q}ue., 1985), CMS Conf. Proc., vol.~7, Amer.
+  Math. Soc., Providence, RI, 1987, pp.~115--187.
+
+\bibitem[GS95]{gross-schoen}
+B.~H. Gross and C.~Schoen, \emph{The modified diagonal cycle on the triple
+  product of a pointed curve}, Ann. Inst. Fourier (Grenoble) \textbf{45}
+  (1995), no.~3, 649--679.
+
+\bibitem[GZ86]{GZ}
+Benedict~H. Gross and Don~B. Zagier, \emph{Heegner points and derivatives of
+  {$L$}-series}, Invent. Math. \textbf{84} (1986), no.~2, 225--320.
+
+\bibitem[Hid86]{hida86b}
+Haruzo Hida, \emph{Galois representations into {${\rm GL}\sb 2({\bf Z}\sb
+  p[[X]])$} attached to ordinary cusp forms}, Invent. Math. \textbf{85} (1986),
+  no.~3, 545--613.
+
+\bibitem[How04]{howard-derived}
+Benjamin Howard, \emph{Derived {$p$}-adic heights and {$p$}-adic
+  {$L$}-functions}, Amer. J. Math. \textbf{126} (2004), no.~6, 1315--1340.
+
+\bibitem[How07]{howard-invmath}
+\bysame, \emph{Variation of {H}eegner points in {H}ida families}, Invent. Math.
+  \textbf{167} (2007), no.~1, 91--128.
+
+\bibitem[Hsi19]{hsieh-triple}
+Ming-Lun Hsieh, \emph{Hida families and $p$-adic triple product
+  {$L$}-functions}, American Journal of Mathematics, to appear. Preprint, {\tt
+  arXiv:1705.02717} (2019).
+
+\bibitem[Kat04]{Kato295}
+Kazuya Kato, \emph{{$p$}-adic {H}odge theory and values of zeta functions of
+  modular forms}, Ast\'erisque (2004), no.~295, ix, 117--290, Cohomologies
+  $p$-adiques et applications arithm{\'e}tiques. III.
+
+\bibitem[Kob18]{kobayashi-pr}
+Shinichi Kobayashi, \emph{A $p$-adic interpolation of generalized {H}eegner
+  cycles and integral {P}errin-{R}iou twist}, preprint, available at the
+  website https://sites.google.com/view/shinichikobayashi/.
+
+\bibitem[Kol88]{kol88}
+V.~A. Kolyvagin, \emph{Finiteness of {$E({\bf Q})$} and {S}ha(${E}$,${{\bf
+  Q}}$) for a subclass of {W}eil curves}, Izv. Akad. Nauk SSSR Ser. Mat.
+  \textbf{52} (1988), no.~3, 522--540, 670--671.
+
+\bibitem[LZ14]{LZ2}
+David Loeffler and Sarah~Livia Zerbes, \emph{Iwasawa theory and {$p$}-adic
+  {$L$}-functions over {$\Bbb{Z}_p^2$}-extensions}, Int. J. Number Theory
+  \textbf{10} (2014), no.~8, 2045--2095.
+
+\bibitem[Maz78]{mazur-prime}
+B.~Mazur, \emph{Rational isogenies of prime degree (with an appendix by {D}.
+  {G}oldfeld)}, Invent. Math. \textbf{44} (1978), no.~2, 129--162.
+
+\bibitem[Nek01]{nekovarII}
+Jan Nekov{\'a}{\v{r}}, \emph{On the parity of ranks of {S}elmer groups. {II}},
+  C. R. Acad. Sci. Paris S\'er. I Math. \textbf{332} (2001), no.~2, 99--104.
+
+\bibitem[Nek06]{nekovar310}
+\bysame, \emph{Selmer complexes}, Ast\'erisque (2006), no.~310, viii+559.
+
+\bibitem[Oht00]{OhtaII}
+Masami Ohta, \emph{Ordinary {$p$}-adic \'etale cohomology groups attached to
+  towers of elliptic modular curves. {II}}, Math. Ann. \textbf{318} (2000),
+  no.~3, 557--583.
+
+\bibitem[PR94]{PR115}
+Bernadette Perrin-Riou, \emph{Th\'eorie d'{I}wasawa des repr\'esentations
+  {$p$}-adiques sur un corps local}, Invent. Math. \textbf{115} (1994), no.~1,
+  81--161, With an appendix by Jean-Marc Fontaine.
+
+\bibitem[PR00]{PR:Lp}
+\bysame, \emph{{$p$}-adic {$L$}-functions and {$p$}-adic representations},
+  SMF/AMS Texts and Monographs, vol.~3, American Mathematical Society,
+  Providence, RI, 2000, Translated from the 1995 French original by Leila
+  Schneps and revised by the author.
+
+\bibitem[PW11]{pollack-weston}
+Robert Pollack and Tom Weston, \emph{On anticyclotomic {$\mu$}-invariants of
+  modular forms}, Compos. Math. \textbf{147} (2011), no.~5, 1353--1381.
+
+\bibitem[Rib90]{ribet-eps}
+K.~A. Ribet, \emph{On modular representations of {${\rm Gal}(\overline{\bf
+  Q}/{\bf Q})$} arising from modular forms}, Invent. Math. \textbf{100} (1990),
+  no.~2, 431--476.
+
+\bibitem[Rub94]{rubin-ht}
+Karl Rubin, \emph{Abelian varieties, {$p$}-adic heights and derivatives},
+  Algebra and number theory ({E}ssen, 1992), de Gruyter, Berlin, 1994,
+  pp.~247--266.
+
+\bibitem[Ski14]{skinner}
+Christopher Skinner, \emph{A converse to a theorem of {G}ross, {Z}agier, and
+  {K}olyvagin}, Preprint, {\tt arXiv:1405.7294} (2014).
+
+\bibitem[SU06]{SU-ICM}
+Christopher Skinner and Eric Urban, \emph{Vanishing of {$L$}-functions and
+  ranks of {S}elmer groups}, International {C}ongress of {M}athematicians.
+  {V}ol. {II}, Eur. Math. Soc., Z\"urich, 2006, pp.~473--500.
+
+\bibitem[SU14]{SU}
+\bysame, \emph{The {I}wasawa {M}ain {C}onjectures for {$GL\sb 2$}}, Invent.
+  Math. \textbf{195} (2014), no.~1, 1--277.
+
+\bibitem[Urb13]{urban-tifr}
+Eric Urban, \emph{On the rank of {S}elmer groups for elliptic curves over
+  {$\Bbb Q$}}, Automorphic representations and {$L$}-functions, Tata Inst.
+  Fundam. Res. Stud. Math., vol.~22, Tata Inst. Fund. Res., Mumbai, 2013,
+  pp.~651--680.
+
+\bibitem[Vat03]{vatsal-special}
+V.~Vatsal, \emph{Special values of anticyclotomic {$L$}-functions}, Duke Math.
+  J. \textbf{116} (2003), no.~2, 219--261.
+
+\bibitem[Wal85]{walds}
+J.-L. Waldspurger, \emph{Sur les valeurs de certaines fonctions {$L$}
+  automorphes en leur centre de sym\'etrie}, Compositio Math. \textbf{54}
+  (1985), no.~2, 173--242.
+
+\bibitem[Wan19]{wanIMC}
+Xin Wan, \emph{Iwasawa main conjecture for {R}ankin-{S}elberg $p$-adic
+  {$L$}-functions}, Algebra {N}umber {T}heory (to appear, 2019).
+
+\bibitem[Wil88]{wiles88}
+A.~Wiles, \emph{On ordinary {$\lambda$}-adic representations associated to
+  modular forms}, Invent. Math. \textbf{94} (1988), no.~3, 529--573.
+
+\bibitem[Zha04]{zhang04}
+Shaowei Zhang, \emph{On explicit reciprocity law over formal groups}, Int. J.
+  Math. Math. Sci. (2004), no.~9-12, 607--635.
+
+\end{thebibliography}

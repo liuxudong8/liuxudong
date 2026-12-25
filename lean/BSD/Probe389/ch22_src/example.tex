@@ -1,0 +1,106 @@
+%!TEX root = Kato.tex
+In this section, we give examples of elliptic curves of rank $2$ having non-trivial generalized Kato classes. To be more precise, we consider elliptic curves $E/\Q$ with 
+\[
+\Ord_{s=1}L(E,s)=\rank_{\Z}E(\Q)=2
+\] 
+and conductor $N\in\{q,2q\}$ with $q$ an odd prime. We take a square-free integer $-\Delta<0$ such that $K=\Q(\sqrt{-\Delta})$ has class number one, $q$ is inert in $K$, and $L(E^K,1)\neq 0$, and take a prime $p>3$ of good ordinary prime for $E$ which is split in $K$ and such that $E[p]$ is an  irreducible $G_{\bQ}$-module. %In the following tables, 
+For every triple $(E,p,-\Delta)$, letting $f\in S_2(\Gamma_0(N))$ be the newform associated to $E$, we give numerical examples where the associated theta element 
+\[
+\Theta_{E/K}(T)=\Theta_{f/K}(T)\in\Z_p\dBr{T}
+\] 
+vanishes to order exactly $2$ at $T=0$. When that is the case, by the work of Bertolini--Darmon \cite{bd-117,bdIMC} 
+on the anticyclotomic Iwasawa main conjecture\footnote{As extended by Pollack--Weston \cite{pollack-weston} to allow for weaker hypotheses.} (see  \cite[Cor.~3]{bdIMC}), 
+it follows that $\Sha(E/K)[p^\infty]$ is finite. Moreover, 
+the residual representation 
+$E[p]$ must ramify at $N^-=q$ by \cite[Thm.~1.1]{ribet-eps} and we checked that $E[p]$ is irreducible, either by \cite{mazur-prime} for $p\geqslant 11$ or checking that the elliptic curves we consider have no rational $m$-isogeny for $m>3$ according to Cremona's tables. Thus for every ring class character $\chi$ with $L(E/K,\chi^2,1)\neq 0$ (as one can always find by virtue of \cite[Thm.~1.4]{vatsal-special}, as extended in \cite[Thm.~D]{ChHs1}), the examples below provide instances where the generalized Kato class $\kappa_{E,K}$ is a nonzero class in the $2$-dimensional ${\rm Sel}(\bQ,V_pE)$ by virtue of Corollary~B. 
+
+To explain these numerical examples, we prepare some notation. Let $B/\mathbf{Q}$ be the definite quaternion algebra of discriminant $q$. Let $R$ be an Eichler order of level $N/q$ and ${\rm Cl}(R)$ be the class group of $R$. Let $f_E:{\rm Cl}(R)\to\Z$ be the ($p$-adically normalized) Hecke eigenfunction associated with $f$ by the Jacquet--Langlands correspondence. Fix an optimal embedding $\cO_K\hookto R$ and an isomorphism $i_p:R\ot\Zp\iso {\rm M}_2(\Zp)$ such that $i_p(K)$ lies in the subspace of diagonal matrices. For $a\in\Zp^\x$ and an integer $n$, put \[r_n(a)=i_p^{-1}(\begin{pmatrix} 1&ap^{-n}\\ 0&1\end{pmatrix})\in \wh B^\x,\quad \wh B:=B\ot_\Z\wh\Z.\]Consider the sequence $\stt{P^a_n}_{n=0,1,\ldots}$ of right $R$-ideals defined by $P_n^a:=(r_n(a)\wh R)\cap B$. The images of these ideals $P_n^a$ in $\Cl(R)$ are usually referred to Gross points of level $p^n$. Letting $\bfu=1+p$, we
+%Then ${\rm Art}: \cO_K^\x\bksl \wh\cO_K^\x/\wh\cO_{p^n}\iso \Gal(H_{p^n}/K)$.
+%Fix a compatible sequence $\{P_n\}$ of Gross points of level $p^n$ \cite[\S 2.4]{BDmumford-tate}in ${\rm Cl}(R)$ with $P_0$ the trivial ideal class represented by $R$.  Let $H_{p^n}/K$ be the ring class field of conductor $p^n$ and $H_{p^\infty}=\cup_{n=0}^\infty H_{p^n}$. Fix a topological generator $\gen$ of $\Gal(H_{p^\infty}/K)$, which yields  $\Gal(H_{p^{n+1}}/H_p)=(\Z/p^n\Z)\gen$. 
+define the $n$-th theta element $\Theta_{E/K,n}(T)\in\Z_p[T]$ by 
+\[\Theta_{E/K,n}(T):=\frac{1}{\al_p^{n+1}}\sum_{i=0}^{p^n-1}\sum_{a\in \mu_{p-1}}\left(\al_p\cdot f_E(P_{n}^{a\bfu^i})-f_E(P_{n+1}^{a\bfu^i})\right)(1+T)^{i}.\]
+%so that \[
+%\Theta_{E/K}=\prolim_n\Theta_{E/K,n}.
+%\] 
+By the definition of theta elements in \cite[\S 2.7]{BDmumford-tate}, if $K$ has class number one, we then have 
+\begin{align*}
+\Theta_{E/K}(T)&\con\Theta_{E/K,n}(T)\pmod{(1+T)^{p^n}-1}.%\\
+%&=\sum_{i=0}^{p^n-1}\sum_{\tau\in \Gal(H_p/K)}f_E(\gen^i\tau P_{n+1}^\dagger)(1+T)^{i}\pmod{(1+T)^{p^n}-1}
+\end{align*}
+%with $H_p$ the ring class field of $K$ of conductor $p$.
+Since $(p^n,(1+T)^{p^n}-1)\subset (p^n,T^p)$ and $p>2$, to check the vanishing $\Theta_{E/K}(T)$ to exact order $2$ at $T=0$, it suffices to compute $\Theta_{E/K,n}(T)$ for sufficiently large $n$. The following examples were obtained by implementing the Brandt module package in SAGE.
+\begin{table}[htbp!]
+	%\begin{footnotesize}
+		\centering
+\begin{tabu}
+{ | X[3,c] | X[1,c] | X[2,c] | X[30,l] | }
+\hline
+$E$ & $p$&$-\Delta$ &$\Theta_{E/K,2}(T)\;{\rm mod}\;{(p^2,T^p)}$\\%[0.5em]
+\hline\hline
+389a1&$11$&$-2$&$10T^2+69T^3+T^4+103T^5 +106T^6+66T^7+ 11T^8+ 55T^9+110T^{10}$ 
+%120T^2 + 58T^3 + 78T^4 + 59T^5 + 40T^6
+\\
+433a1&$11$&$-7$&$88T^2+22T^3+86T^4+7T^5+10T^6+12T^7+29T^8+88T^9+48T^{10}$\\
+446c1&7&$-3$&$22T^2 + 27T^3 + 3T^4 + 16T^5 + 11T^6$\\
+563a1&$5$&$-1$&$18T^2+9T^3+5T^4$\\
+643a1&$5$&$-1$&$T^2+21T^4$\\
+709a1&11&$-2$&$27T^2 + 114T^3 + 3T^4 + 14T^5 + 36T^6 + 15T^7 + 42T^8 + 44T^9 + 91T^{10}$\\
+718b1&5&$-19$&$3T^2 + 20T^3 + 12T^4$\\
+794a1&7&$-3$&$47T^2 + 23T^3 + 8T^4 + 24T^5 + 7T^6$\\
+997b1&$11$&$-2$&$71T^2 + 41T^3 + 83T^4 + 19T^5 + 114T^6 + 111T^7 + 101T^8 + 46T^9 + 102T^{10}$\\
+997c1&$11$&$-2$&$54T^2 + 38T^3 + 36T^4 + 81T^5 + 82T^6 + 18T^7 + 72T^8 + 95T^9 + 4T^{10}$\\
+1034a1&$5$&$-19$&$22T^2 + 4T^3 + 6T^4$\\
+1171a1&$5$&$-1$&$6T^2+6T^3+20T^4$\\
+1483a1&$13$&$-1$&$128T^2+148T^3+ 127T^4 +162T^5+30T^6+149T^7+ 141T^8+97T^9+49T^{10}+13T^{11} +29T^{12}$\\
+1531a1&$5$&$-1$&$16T^2+7T^3+21T^4$\\
+1613a1&$17$&$-2$&$128T^2 + 165T^3 + 224T^4 + 287T^5 + 140T^6 + 211T^7 + 147T^8 + 160T^9 + 59T^{10} + 122T^{11} + 195T^{12} + 43T^{13} + 207T^{14} + 214T^{15} + 285T^{16} $\\
+1627a1&$13$&$-1$&$101T^2+151T^3+58T^4+104T^5+3T^6+165T^7+128T^8+63T^9+17T^{10}+55T^{11}+166T^{12}$\\
+1907a1&$13$&$-1$&$72T^2+131T^3+32T^4+142T^5+84T^6+104T^7+90T^8+105T^9+38T^{10}+92T^{11}+116T^{12}$\\
+1913a1&$7$&$-3$&$41T^2 + 16T^3 + 28T^4 + 23T^5 + 14T^6 $\\
+2027a1&$13$&$-1$&$54T^2 + 128T^3 + 65T^4 + 93T^5 + 83T^6 + 161T^7 + 113T^8 + 133T^9 + 49T^{10} + 151T^{11} + 13T^{12}$ \\
+\hline
+\end{tabu}
+%\end{footnotesize}
+\end{table}
+%\vspace{.3cm}
+%\caption{Examples of $\Theta_{E/K,2}(T)\;{\rm mod}\;{(p^2,T^p)}$.}
+%\label{}
+
+
+\begin{table}[htbp!]
+%	\begin{footnotesize}
+		\centering
+		\begin{tabu} { | X[3,c] | X[1,c] | X[2,c] | X[30,l] | }
+			\hline
+			$E$ &$p$ & $-\Delta$& $\Theta_{E/K,3}(T)\;{\rm mod}\;{(p^3,T^p)}$\\%[0.5em]
+			\hline\hline
+			571b1&5&$-1$&$100T^2+100T^3+15T^4$\\
+			1621a1&11&$-2$&$1089T^2+807T^4+ 986T^5+ 586T^6+ 1098T^7+ 772T^8+ 228T^9 +1296T^{10}$\\
+			\hline
+		\end{tabu}
+%	\end{footnotesize}
+	%\vspace{.3cm}
+	%\caption{Examples for $\Theta_{E/K,3}(T)\;{\rm mod}\;{(p^3,T^p)}$. }
+	%\label{}
+\end{table}
+
+%\vskip 12cm
+
+%\begin{table}[htbp!]
+%\begin{footnotesize}
+%\centering
+%\begin{tabu} { | X[3,c] | X[1,c] | X[2,c] | X[30,l] | }
+%\hline
+%$E$ & $p$ &$-\Delta$& $\Theta_{E/K,2}(T)\;{\rm mod}\;{(p^2,T^p)}$\\%[0.5em]
+%\hline\hline
+%446c1&7&$-3$&$22T^2 + 27T^3 + 3T^4 + 16T^5 + 11T^6$\\
+%718b1&5&$-19$&$3T^2 + 20T^3 + 12T^4$\\
+%794a1&7&$-3$&$47T^2 + 23T^3 + 8T^4 + 24T^5 + 7T^6$\\
+%1034a1&$5$&$-19$&$22T^2 + 4T^3 + 6T^4$\\
+%\hline
+%\end{tabu}
+%\end{footnotesize}
+%\vspace{.3cm}
+%\caption{Examples for $\Theta_{E/K,2}(T)\;{\rm mod}\;{(p^2,T^p)}$ and $N^-=2$. }
+%\label{}
+%\end{table}

@@ -1,0 +1,30 @@
+  ***   Warning: new stack size = 4000000000 (3814.697 Mbytes).
+  ***   at top-level: print("p=13 Lp0=",L(0))
+  ***                                   ^-----
+  ***   not a function in function call
+... skipping file '/mnt/c/proj2/BSD/Probe389/_diag_mspadicL4.gp'
+  ***   at top-level: print("p=13 Lp1=",L(1))
+  ***                                   ^-----
+  ***   not a function in function call
+  ***   at top-level: print("p=13 Lp2=",L(2))
+  ***                                   ^-----
+  ***   not a function in function call
+  ***   at top-level: print("p=17 Lp0=",L(0))
+  ***                                   ^-----
+  ***   not a function in function call
+  ***   at top-level: print("p=17 Lp1=",L(1))
+  ***                                   ^-----
+  ***   not a function in function call
+  ***   at top-level: print("p=17 Lp2=",L(2))
+  ***                                   ^-----
+  ***   not a function in function call
+  ***   at top-level: print("p=19 Lp0=",L(0))
+  ***                                   ^-----
+  ***   not a function in function call
+  ***   at top-level: print("p=19 Lp1=",L(1))
+  ***                                   ^-----
+  ***   not a function in function call
+  ***   at top-level: print("p=19 Lp2=",L(2))
+  ***                                   ^-----
+  ***   not a function in function call
+DONE

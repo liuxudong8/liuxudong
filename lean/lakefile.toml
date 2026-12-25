@@ -1,0 +1,55 @@
+# ============================================================
+# lean/lakefile.toml —— 独立 Lean 形式化项目（位于 liuxudong 仓库 lean/ 子目录）
+#
+# 本项目为自包含 Lake 工程：四个自有库 + 一个可执行入口，
+# 依赖 Mathlib（标准 git 依赖，见下方 [[require]]）。
+# 自有源码在原独立工程已验证可构建：
+#   lake build A5CharQ5（3509 jobs）、lake build QRH（4025 jobs）成功。
+# ============================================================
+
+name = "OrderPreservingBijection"
+version = "0.1.0"
+
+# 保持在 exe 上：默认目标不该背着 QRH 一起跑（否则每次 push 都全量）
+defaultTargets = ["orderpreservingbijection"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+# 与 lean-toolchain（v4.34.0-rc2）对齐的 Mathlib 发布 tag。
+# 断网期间按 Mathlib 发布约定填写；联网后用 lake update 核验精确 rev，推送前再确认。
+rev = "v4.34.0-rc2"
+
+[[lean_lib]]
+name = "OrderPreservingBijection"
+
+[[lean_lib]]
+name = "BSD"
+
+# ---- QRH ----
+# 方案 B（推荐，配合 migrate_qrh_layout.ps1）：QRH/ 下只剩 8 个顶层 .lean，
+# 无子目录，default globs 即可，与本地已验证配置一致。
+[[lean_lib]]
+name = "QRH"
+
+# 方案 A（备选，不搬目录时启用）：显式锁死 8 个顶层模块，
+# 绕开 QRH/<日期>/ 下的快照（日期名含数字与连字符，不是合法 Lean 标识符，
+# 一旦进入 glob 会解析成非法模块名 QRH.2026-11-25.S7_1_Main）。
+#
+# [[lean_lib]]
+# name = "QRH"
+# globs = ["QRH",
+#          "QRH.S7_1_Core",
+#          "QRH.S7_1_Main",
+#          "QRH.S7_1_Stage3",
+#          "QRH.Dbg_Khat",
+#          "QRH.Test_import",
+#          "QRH.Probe_f0",
+#          "QRH.Probe_norm"]
+
+[[lean_lib]]
+name = "A5CharQ5"
+
+[[lean_exe]]
+name = "orderpreservingbijection"
+root = "Main"

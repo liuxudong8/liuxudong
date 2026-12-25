@@ -1,0 +1,26 @@
+'BSD.RankTwo389.rank_le_two_389' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Curve389a1,
+ K389a1,
+ Rank,
+ BSD.SelmerLayer.SelPOrder,
+ BSD.Sha11_389.sel2_order_four_389]
+'BSD.RankTwo389.rank_ge_two_389' depends on axioms: [Curve389a1,
+ K389a1,
+ Rank,
+ BSD.RankTwo389.PointsIndependent389,
+ BSD.RankTwo389.points_independent_389,
+ BSD.RankTwo389.rank_ge_two_of_points]
+'BSD.RankTwo389.rank_two_389' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Curve389a1,
+ K389a1,
+ Rank,
+ BSD.RankTwo389.PointsIndependent389,
+ BSD.RankTwo389.points_independent_389,
+ BSD.RankTwo389.rank_ge_two_of_points,
+ BSD.SelmerLayer.SelPOrder,
+ BSD.Sha11_389.sel2_order_four_389]
+

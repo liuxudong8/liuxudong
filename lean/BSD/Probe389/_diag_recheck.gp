@@ -1,0 +1,11 @@
+default(parisize, 256M);
+E = ellinit([0,1,1,-2,0]);
+MS = msfromell(E, 1);
+M = MS[1];
+v = MS[2];
+print(Str("c=641/2197: ", mseval(M, v, [0,1;641,2197])));
+print(Str("c=1556/2197: ", mseval(M, v, [0,1;1556,2197])));
+print(Str("c=778/2197: ", mseval(M, v, [0,1;778,2197])));
+print(Str("c=1419/2197: ", mseval(M, v, [0,1;1419,2197])));
+print("DONE");
+quit();

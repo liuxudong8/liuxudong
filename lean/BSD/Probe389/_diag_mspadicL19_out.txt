@@ -1,0 +1,6 @@
+  ***   Warning: new maximum stack size = 16000000000 (15258.789 Mbytes).
+  ***   Warning: new stack size = 8000000000 (7629.395 Mbytes).
+p=19 r0=O(19^9)
+p=19 r1=O(19^9)
+p=19 r2=13*19^2 + 2*19^3 + 13*19^4 + 7*19^5 + 15*19^6 + 11*19^7 + 17*19^8 + O(19^9)
+DONE

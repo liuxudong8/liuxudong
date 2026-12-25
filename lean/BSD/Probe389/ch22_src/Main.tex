@@ -1,0 +1,89 @@
+%!TEX root = Kato.tex
+
+
+\begin{proof}[Proof of Theorem~A]
+ Let $V=V_pE\ot_{\Qp}L$ and $S={\rm Sel}(K,V)$. Let $S^{(r)}:=S_p^{(r)}(E/K)\otimes_{\bQ_p}L$ be the subspaces in \S\ref{SS:derived} and $S^{(\infty)}$ be the subspace of anticyclotomic universal norms. By \cite[Thm.~4.2]{howard-derived} we have  the filtration \begin{equation}\label{eq:howard-fil}
+S=S^{(1)}\supset S^{(2)}\supset\cdots\supset S^{(r)}\supset S^{(r+1)}\supset\cdots\supset S^{(\infty)},
+\end{equation}
+and $S^{(r+1)}$ is the null space of the $r$-th derived height pairing $h^{(r)}\colon S^{(r)}\times S^{(r)}\to J^r/J^{r+1}\otimes L$. 
+In addition, by \cite[Remark 1.12, Thm.~4.2]{howard-derived} we have for every $x,y\in S^{(r)}$
+\beq\label{E:alt}
+h^{(r)}(x,y)=(-1)^{r+1}h^{(r)}(y,x);\quad 
+h^{(r)}(x^\tau,y^\tau)=(-1)^rh^{(r)}(x,y), 
+\eeq
+where $\tau$ denotes the complex conjugation. 
+%and so 
+%\[
+%r_0:=\inf\{r\;\vert\;S_p^{(r)}\supsetneq S_p^{(r+1)}\}<+\infty.
+%\] 
+Since $L(E^K,1)\neq 0$, we have ${\rm Sel}(\bQ,V_pE^K)=\{0\}$ by Kolyvagin's work \cite{kol88} (or Kato's \cite{Kato295}), and so letting $S^+$
+%\iso{\rm Sel}(\bQ,V_pE)\otimes_{\bQ_p}L$ denote 
+be the subspace of $S$ fixed by $\tau$, this shows 
+\[
+S=S^+.
+\] 
+By \eqref{E:alt}, this implies that $h^{(1)}$ is identically zero, and so $S=S^{(2)}$; by the same argument, $S^{(r)}=S^{(r+1)}$ for every odd $r\geqslant 1$. On the other hand, $S^{(\infty)}=\{0\}$ by Cornut--Vatsal \cite{CV-doc}.
+ 
+We first prove the implication ${\rm (ii)}\Rightarrow{\rm (i)}$. Suppose that $\dim_{\Qp}{\rm Sel}_{\rm str}(\bQ,V_pE)=1$. By $p$-parity \cite{nekovarII}, this implies that $\dim_{\Qp}{\rm Sel}(\bQ,V_pE)=2$ and the composite map 
+\[
+\log_{\omega_E,\pp}:S={\rm Sel}(K,V)\overset{\loc_\pp}\rightarrow\rmH^1_{\rm fin}(K_\pp,V)\overset{(\ref{log})}\rightarrow L
+\] 
+is nonzero. Under our hypotheses we have
+\[ 
+{\rm dim}_{L}S={\rm dim}_{\Q_p}{\rm Sel}(\bQ,V_pE)=2.
+\] 
+In view of \eqref{E:alt}, we thus find that $(\ref{eq:howard-fil})$ reduces to
+\begin{equation}\label{eq:fil-Howard-red}
+S=S^{(1)}=S^{(2)}=\cdots= S^{(r)}\quad\textrm{and}\quad S^{(r+1)}=\cdots= S^{(\infty)}=\{0\}
+\end{equation}	
+for some (even) integer $r\geqslant 2$ and the derived $p$-adic height $h^{(r)}$ is a non-degenerate pairing on $S^{(r)}$. 
+
+Let $X_\infty$ 
+be the Pontryagin dual of ${\rm Sel}_{p^\infty}(E/K_\infty)$, which is known to be  $\Lambda$-torsion \cite{bdIMC}. Let $J\subset\Lambda$ be the augmentation ideal, and fix a pseudo-isomorphism
+\begin{equation}\label{eq:ps}
+X_\infty\sim M\oplus M',\quad\textrm{with}\quad M\iso(\Lambda/J)^{e_1}\oplus(\Lambda/J^2)^{e_2}\oplus\cdots
+\end{equation}
+with $M'$ a torsion $\Lambda$-module having characteristic ideal prime to $J$. By \cite[Cor.~4.3(c)]{howard-derived} we have $e_i={\rm dim}_{L}(S^{(i)}/S^{(i+1)})$; letting  
+$\mathcal{L}_p\in\Lambda$ be a generator of the principal ideal 
+${\rm char}_\Lambda(X_\infty)$, combining $(\ref{eq:fil-Howard-red})$ and $(\ref{eq:ps})$ this shows that
+\begin{equation}\label{eq:r}
+{\rm ord}_{J}\mathcal{L}_p=2r.\nonumber
+\end{equation}
+On the other hand, by our hypotheses on $\bar\rho_{E,p}$ the divisibility in the Iwasawa main conjecture due to Skinner--Urban \cite{SU} (see [\emph{loc.cit.}, \S{3.6.3}]) implies that $(\Theta_{f/K}^2)\supset(\mathcal{L}_p)$, and so 
+%from $(\ref{eq:r})$ we obtain
+\begin{equation}\label{eq:ineq}
+r\geqslant\rho:={\rm ord}_{J}(\Theta^{}_{f/K}).
+\end{equation}
+Let $\bar\theta_{f/K}$ be the \emph{leading coefficient} of $\Theta_{f/K}$ defined by \[
+\bar\theta_{f/K}:=\Theta^{}_{f/K}(T)\pmod{J^{\rho+1}}\in J^\rho/J^{\rho+1}.
+\]
+From (\ref{eq:fil-Howard-red}) and (\ref{eq:r}) we see that $S=S^{(\rho)}$. Thus combining the derived $p$-adic height formula in Proposition~\ref{P:37.H}, Theorem~\ref{thm:theta-Euler}, and part (2) of Lemma~\ref{lem:ERL}, we deduce that for every $x\in S^{(\rho)}=S$ we have
+\beq\label{E:1.Main}
+h^{(\rho)}(\kappa_{\alpha,\alpha^{-1}},x)=\frac{1-p^{-1}\alpha_p}{1-\alpha_p^{-1}}\cdot\bar\theta_{f/K}\cdot\log_{\omega_E,\pp}(x)\cdot  C,
+\eeq
+where $\alpha_p$ is the $p$-adic unit root of $X^2-a_p(E)X+p=0$ and $C$ is a non-zero algebraic number with $C^2\in K(\chi,\al_p)^\x$. 
+Since $\bar\theta_{f/K}\neq 0$ and as noted above our hypotheses imply that the map $\log_{\omega_E,\pp}$ is nonzero, we see that $r=\rho$ and the non-vanishing of $\kappa_{\alpha,\alpha^{-1}}$ follows. 
+%from the non-degeneracy of the derived height $h^{(\rho)}$ on $S^{(\rho)}$.
+
+Now we proceed to establish the implication ${\rm (i)}\Rightarrow{\rm (ii)}$. Suppose that $\kappa_{\al,\al^{-1}}\neq 0$.  We shall prove that $\dim_L S=2$ and $\log_{\omega_E,\pp}$ is a nonzero map. Consider again the filtration (\ref{eq:howard-fil}).
+%\begin{equation}\label{eq:howard-fil-2}
+%S=S^{(1)}\supset S^{(2)}\supset\cdots\supset S^{(r)}\supset S^{(r+1)}\supset\cdots\supset S^{(\infty)}=\{0\}.\nonumber
+%\end{equation} 
+%As in the proof of Theorem~A, from the nonvanishing of $L(E^K,1)$ we get $S=S^+$ and $S^{(r)}=S^{(r+1)}$ for every odd $r\geqslant 1$. Moreover, 
+Then the combination of Proposition~\ref{P:37.H}, Theorem~\ref{thm:theta-Euler}, and part (2) of Lemma~\ref{lem:ERL} shows that the class $\kappa_{\alpha,\alpha^{-1}}$ belongs to $S^{(\rho)}$ with $\rho={\rm ord}_J(\Theta_{f/K})$; in particular, $S^{(\rho)}\neq 0$. With notations as in (\ref{eq:ps}), this implies that $e_{r_0}\neq 0$ for some \emph{even} $r_0\geqslant\rho$, and so $e_{r_0}\geqslant 2$ by (\ref{E:alt}). %\cite[Cor.~4.3(d)]{howard-derived}. 
+On the other hand, we have \[2\rho\geqslant e_1+2e_2+\cdots+re_r+\cdots\] according to the divisibility in the Iwasawa main conjecture due to Bertolini--Darmon \cite{bdIMC} (see also \cite{pollack-weston}). This implies that $e_{\rho}=2$ and $e_r=0$ if $r\neq \rho$. We thus conclude that ${\rm dim}_{L}S=2$ and $h^{(\rho)}$ is non-degenerate on $S^{(\rho)}=S$. In light of $(\ref{E:1.Main})$, this shown that the map ${\rm log}_{\omega_E,\pp}$ is non-zero, yielding the proof of the implication ${\rm (i)}\Rightarrow{\rm (ii)}$. 
+\end{proof}
+
+The following is an immediate consequence of the height formula \eqref{E:1.Main}: \begin{cor}\label{C:51.M}The class $\kappa_{\alpha,\alpha^{-1}}\mod{\Qbar^\x}$ depends only on $K$, not on the auxiliary choice of ring class character $\chi$. Moreover, as elements in $E(\Q)\ot_{\Z}L$, we have
+\[\kappa_{\alpha,\alpha^{-1}}=C\cdot \frac{1-p^{-1}\alpha_p}{1-\alpha_p^{-1}}\cdot\frac{\bar\theta_{f/K}}{h^{(\rho)}(P,Q)}\cdot\left(P\ot \log_pQ-Q\ot \log_pP\right)\]
+for any basis $(P,Q)$ of $E(\Q)\ot_\Z \Q$.
+\end{cor}
+
+%\begin{rem}\label{R:51.M} Using the height formula \eqref{E:1.Main}, we immediately see that the class $\kappa_{\alpha,\alpha^{-1}}\mod{\Qbar^\x}$ depends only on $K$, not on the auxiliary choice of ring class character $\chi$, and that as elements in $E(\Q)\ot_{\Z}L$ we have
+%\[\kappa_{\alpha,\alpha^{-1}}=C\cdot \frac{1-p^{-1}\alpha_p}{1-\alpha_p^{-1}}\cdot\frac{\bar\theta_{f/K}}{h^{(\rho)}(P,Q)}\cdot\left(P\ot \log_pQ-Q\ot \log_pP\right)\]
+%for $(P,Q)$ any basis of $E(\Q)\ot_{\Z}\bQ$.
+%\end{rem}
+
+This suggests that the refined conjecture \cite[Conj.~3.12]{DR2.5} in this case should follow from the $p$-adic Birch--Swinnerton-Dyer formula of \cite[Conj.~4.3]{BDmumford-tate}.
+
+

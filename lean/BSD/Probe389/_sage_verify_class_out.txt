@@ -1,0 +1,38 @@
+P norm: 1
+ris[9] norm: 128
+P is_equiv ris[9]: True
+theta P(20): (1, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 2, 2, 2, 0, 2, 2, 2, 2)
+theta ris[9](20): (1, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 2, 2, 2, 0, 2, 2, 2, 2)
+k= 0 is_equiv= False theta20_match= False
+k= 1 is_equiv= False theta20_match= False
+k= 2 is_equiv= False theta20_match= False
+k= 3 is_equiv= False theta20_match= False
+k= 4 is_equiv= False theta20_match= False
+k= 5 is_equiv= False theta20_match= False
+k= 6 is_equiv= False theta20_match= False
+k= 7 is_equiv= False theta20_match= False
+k= 8 is_equiv= False theta20_match= False
+k= 9 is_equiv= True theta20_match= True
+k= 10 is_equiv= False theta20_match= True
+k= 11 is_equiv= False theta20_match= False
+k= 12 is_equiv= False theta20_match= False
+k= 13 is_equiv= False theta20_match= False
+k= 14 is_equiv= False theta20_match= False
+k= 15 is_equiv= False theta20_match= False
+k= 16 is_equiv= False theta20_match= False
+k= 17 is_equiv= False theta20_match= False
+k= 18 is_equiv= False theta20_match= False
+k= 19 is_equiv= False theta20_match= False
+k= 20 is_equiv= False theta20_match= False
+k= 21 is_equiv= False theta20_match= False
+k= 22 is_equiv= False theta20_match= False
+k= 23 is_equiv= False theta20_match= False
+k= 24 is_equiv= False theta20_match= False
+k= 25 is_equiv= False theta20_match= False
+k= 26 is_equiv= False theta20_match= False
+k= 27 is_equiv= False theta20_match= False
+k= 28 is_equiv= False theta20_match= False
+k= 29 is_equiv= False theta20_match= False
+k= 30 is_equiv= False theta20_match= False
+k= 31 is_equiv= False theta20_match= False
+k= 32 is_equiv= False theta20_match= False

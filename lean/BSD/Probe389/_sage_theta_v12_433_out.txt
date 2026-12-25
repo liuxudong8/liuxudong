@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/mnt/c/proj2/BSD/Probe389/_sage_theta_v12_fvalue.sage.py", line 142, in <module>
+    f2 = class_f(a2, _sage_const_2 , cache2)
+  File "/mnt/c/proj2/BSD/Probe389/_sage_theta_v12_fvalue.sage.py", line 110, in class_f
+    k = find_class(P)
+  File "/mnt/c/proj2/BSD/Probe389/_sage_theta_v12_fvalue.sage.py", line 101, in find_class
+    if P.is_equivalent(ris[k]):
+  File "/usr/lib/python3/dist-packages/sage/algebras/quatalg/quaternion_algebra.py", line 2591, in is_equivalent
+    raise ValueError("I and J must be right ideals")
+ValueError: I and J must be right ideals

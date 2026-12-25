@@ -1,0 +1,8 @@
+BSD.Eprime_double (P : BSD.Eprime) (hY : P.Y ≠ 0) : BSD.Eprime
+BSD.Eprime_add (P Q : BSD.Eprime) (hx : P.X ≠ Q.X) : BSD.Eprime
+BSD.P2_eq_double : BSD.Eprime_double BSD.Pprime ⋯ = BSD.P2
+BSD.P7_eq_add : BSD.Eprime_add BSD.P6 BSD.Pprime ⋯ = BSD.P7
+BSD.P7_X_den_nonbad_factor : 3 ∣ BSD.P7.X.den ∧ 3 ≠ 2 ∧ 3 ≠ 37
+'BSD.P7_eq_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSD.P7_X_den_nonbad_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+

@@ -1,0 +1,24 @@
+// G2b: 独立 11-descent —— #Sel11(389a1)
+// Magma 脚本（本地 Magma 或在线计算器 https://magma.maths.usyd.edu.au/calc/ 运行）
+// 预期：#Sel11 = 121 = 11^2  ⟹  #Sha[11] = 121/11^2 = 1（descent 阶关系，rank 2）
+// 运行方式：
+//   本地: magma g2b_sel11.magma
+//   在线: 粘贴下列命令到 https://magma.maths.usyd.edu.au/calc/ ，Submit（匿名，限时）
+SetVerbose("Selmer", 2);          // 输出 descent 过程（可选，观察进度）
+
+E := EllipticCurve("389a1");
+printf "E = %o\n", E;
+
+// 11-Selmer group：Magma 手册 Selmer Groups 一节，SelmerGroup(E, p)
+S, mS := SelmerGroup(E, 11);
+printf "Sel11(E) 阶 = %o\n", #S;
+printf "Sel11(E) 生成元阶 = %o\n", [Order(S.i) : i in [1..Ngens(S)]];
+
+// 交叉核验：2-Selmer 已知 = 4（Magma 手册 H133E28 权威）
+S2, mS2 := SelmerGroup(E);
+printf "Sel2(E) 阶 = %o（已知权威值 4）\n", #S2;
+
+// descent: #Sha[11] = #Sel11 / 11^rank（rank = 2 ⟹ 除 121）
+r := Rank(E);
+printf "rank = %o\n", r;
+printf "=> #Sha[11] = %o / 11^%o = %o\n", #S, r, #S div (11^r);

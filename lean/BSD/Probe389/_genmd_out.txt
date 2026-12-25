@@ -1,0 +1,2 @@
+written 5780 bytes, 118 lines
+Σ s_j = 1845, mod 243 = 144, 目标 68, 偏差 = 562

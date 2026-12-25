@@ -1,0 +1,29 @@
+cyclic_submodules doc: 
+        Return a list of rescaled versions of the fractional right
+        ideals `J` such that `J` contains `I` and the quotient has
+        group structure the product of two cyclic groups of order `p`.
+
+        We emphasize again that `J` is rescaled to be integral.
+
+        INPUT:
+
+        - `I` -- ideal I in R = self.order_of_level_N()
+        - `p` -- prime `p` coprime to self.level()
+
+        OUTPUT:
+
+        list of the `p+1` fractional right R-ideals that contain I
+        such that J/I is GF(p) x GF(p).
+
+        EXAMPLES::
+
+            sage: B = BrandtModule(11)
+            sage: I 
+ideal 0: Fractional ideal (2 + 2*j + 2*k, i + 2*j + k, 4*j, 4*k)
+ideal 0 type: <class 'sage.algebras.quatalg.quaternion_algebra.QuaternionFractionalIdeal_rational'>
+ideal 0 gens: (2 + 2*j + 2*k, i + 2*j + k, 4*j, 4*k)
+ideal 0 basis: (2 + 2*j + 2*k, i + 2*j + k, 4*j, 4*k)
+ideal methods: ['absolute_norm', 'basis', 'basis_matrix', 'cyclic_right_subideals', 'gens_reduced', 'left_order', 'multiplicative_order', 'norm', 'order', 'quaternion_order', 'reduce', 'right_order']
+constructed ideal: Fractional ideal (1, 389*i)
+Q gens: [i, j, k]
+Q(i) i^2: -389  j^2: -778

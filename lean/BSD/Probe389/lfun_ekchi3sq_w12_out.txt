@@ -1,0 +1,17 @@
+  ***   Warning: new maximum stack size = 2000003072 (1907.352 Mbytes).
+  *** concat: Warning: increasing stack size to 16000000.
+  *** concat: Warning: increasing stack size to 32000000.
+  *** concat: Warning: increasing stack size to 64000000.
+#an = 50000
+eps=w12^0  checkfeq=-1
+eps=w12^1  checkfeq=-1
+eps=w12^2  checkfeq=0
+eps=w12^3  checkfeq=0
+eps=w12^4  checkfeq=0
+eps=w12^5  checkfeq=0
+eps=w12^6  checkfeq=0
+eps=w12^7  checkfeq=0
+eps=w12^8  checkfeq=-1
+eps=w12^9  checkfeq=-2
+eps=w12^10 checkfeq=-2
+eps=w12^11 checkfeq=-2

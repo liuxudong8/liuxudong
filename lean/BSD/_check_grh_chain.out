@@ -1,0 +1,7 @@
+'BSD.GrHChain389.sha11_one_of_grh_fine_bsd_389' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ BSD.EulerSystem.Curve389a1,
+ hyp389,
+ BSD.SelmerLayer.ShaPOrder]
+

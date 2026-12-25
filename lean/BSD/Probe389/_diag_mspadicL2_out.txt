@@ -1,0 +1,48 @@
+  ***   Warning: new stack size = 4000000000 (3814.697 Mbytes).
+  ***   at top-level: mu=mspadicmoments(W,v,7)
+  ***                    ^---------------------
+  *** mspadicmoments: incorrect type in mspadicmoments (t_INT).
+... skipping file '/mnt/c/proj2/BSD/Probe389/_diag_mspadicL2.gp'
+  ***   at top-level: L=mspadicL(mu)
+  ***                   ^------------
+  *** mspadicL: incorrect type in checkoms [apply mspadicmoments] (t_POL).
+  ***   at top-level: print(Str("p=13 Lp0=",L(0)))
+  ***                                       ^------
+  ***   not a function in function call
+  ***   at top-level: print(Str("p=13 Lp1=",L(1)))
+  ***                                       ^------
+  ***   not a function in function call
+  ***   at top-level: print(Str("p=13 Lp2=",L(2)))
+  ***                                       ^------
+  ***   not a function in function call
+  ***   at top-level: mu=mspadicmoments(W,v,7)
+  ***                    ^---------------------
+  *** mspadicmoments: incorrect type in mspadicmoments (t_INT).
+  ***   at top-level: L=mspadicL(mu)
+  ***                   ^------------
+  *** mspadicL: incorrect type in checkoms [apply mspadicmoments] (t_POL).
+  ***   at top-level: print(Str("p=17 Lp0=",L(0)))
+  ***                                       ^------
+  ***   not a function in function call
+  ***   at top-level: print(Str("p=17 Lp1=",L(1)))
+  ***                                       ^------
+  ***   not a function in function call
+  ***   at top-level: print(Str("p=17 Lp2=",L(2)))
+  ***                                       ^------
+  ***   not a function in function call
+  ***   at top-level: mu=mspadicmoments(W,v,7)
+  ***                    ^---------------------
+  *** mspadicmoments: incorrect type in mspadicmoments (t_INT).
+  ***   at top-level: L=mspadicL(mu)
+  ***                   ^------------
+  *** mspadicL: incorrect type in checkoms [apply mspadicmoments] (t_POL).
+  ***   at top-level: print(Str("p=19 Lp0=",L(0)))
+  ***                                       ^------
+  ***   not a function in function call
+  ***   at top-level: print(Str("p=19 Lp1=",L(1)))
+  ***                                       ^------
+  ***   not a function in function call
+  ***   at top-level: print(Str("p=19 Lp2=",L(2)))
+  ***                                       ^------
+  ***   not a function in function call
+DONE

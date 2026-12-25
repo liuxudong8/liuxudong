@@ -1,0 +1,9 @@
+I0: Fractional ideal (2 + 2*j + 2*k, i + 2*j + k, 4*j, 4*k)
+I0 reduced: (2 + 2*j + 2*k, i + 2*j + k, 4*j, 4*k)
+I0 norm: 16
+num level-11 lifts = 12
+  J: Fractional ideal (2 + 6*j + 14*k, i + 14*j + 41*k, 44*j, 44*k) norm: 176 reduced: (2 + 6*j + 14*k, i + 14*j + 41*k, 44*j, 44*k)
+  J: Fractional ideal (2 + 38*j + 30*k, i + 30*j + 25*k, 44*j, 44*k) norm: 176 reduced: (2 + 38*j + 30*k, i + 30*j + 25*k, 44*j, 44*k)
+  J: Fractional ideal (2 + 2*j + 6*k, i + 6*j + 21*k, 44*j, 44*k) norm: 176 reduced: (2 + 2*j + 6*k, i + 6*j + 21*k, 44*j, 44*k)
+=== from O ===
+O cyclic err: 'QuaternionOrder_with_category' object has no attribute 'cyclic_right_subideals'

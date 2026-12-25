@@ -1,0 +1,5 @@
+[0;31m  ***   Warning: new maximum stack size = 4000002048 (3814.699 Mbytes).[0m
+checkfeq(50000)=-5
+L1(50000)=4.9098500369129333522552480141603036183
+[0;31m  *** lfun: Warning: #an = 5000 < 19602, results may be imprecise.[0m
+L1(5000)=4.9098500369129333522553079300191170446

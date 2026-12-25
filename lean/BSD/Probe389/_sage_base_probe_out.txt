@@ -1,0 +1,8 @@
+P_0^1 class=0 (trivial=0)
+P_0^2 class=0 (trivial=0)
+P_0^5 class=0 (trivial=0)
+P_1^1 class=19 f=2
+P_1^2 class=28 f=1
+S_i (first 22): [67, 115, 20, 100, 114, 103, 9, 5, 94, 17, 80, 71, 0, 75, 96, 119, 1, 10, 58, 78, 36, 120]
+sum S_i mod 121: 15
+S_i period: 121

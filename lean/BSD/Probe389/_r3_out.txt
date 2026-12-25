@@ -1,0 +1,16 @@
+M(0) = 0 | distinct r27: 18 | distinct r9: 6 | dups consistent: True
+
+--- L_3(T) series(3) ---
+0 + 0T^1 + 2 + 2·3^1T^2 + 2T^3 + 1T^4
+T^0: c = 0 mod 3^5 | mod 3 = 0 | 估值 v_3 >= 5
+T^1: c = 0 mod 3^2 | mod 3 = 0 | 估值 v_3 >= 2
+T^2: c = 8 mod 3^2 | mod 3 = 2 | 估值 v_3 >= 2
+T^3: c = 2 mod 3^1 | mod 3 = 2 | 估值 v_3 >= 1
+T^4: c = 1 mod 3^1 | mod 3 = 1 | 估值 v_3 >= 1
+
+ord_T 判定: T0 ≡ 0 mod 3^5: True | T1 ≡ 0 mod 3^2: True | T2 ≢ 0 mod 3: True
+Sage docstring 靶  : O(3^5) + O(3^2)T + (2+2*3+O(3^2))T^2 + O(3)T^3 + O(3)T^4
+结论: ord_T = 2
+
+--- 跨素数核对: λ_3(E) = ord_T L_3 = 2 = rank(E) ---
+λ_3(E) = 2 (本地复刻) | rank = 2 (rank_389a1) | λ_11(E) = 2 (series(11) 复刻)

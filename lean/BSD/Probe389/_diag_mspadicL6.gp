@@ -1,0 +1,12 @@
+default(parisize, 4G);
+E = ellinit([0,1,1,-2,0]);
+MS = msfromell(E, 1);
+M = MS[1];
+v = MS[2];
+W = mspadicinit(M, 13, 7, 1);
+mu = mspadicmoments(W, v);
+print("r0=", mspadicL(mu, 0, 0));
+print("r1=", mspadicL(mu, 0, 1));
+print("r2=", mspadicL(mu, 0, 2));
+print("DONE");
+quit();

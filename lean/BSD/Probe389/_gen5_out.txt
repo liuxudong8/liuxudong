@@ -1,0 +1,2 @@
+gp script written: 209 lines (100 r125 + 100 r25 points)
+distinct r125: 100 | distinct r25: 20

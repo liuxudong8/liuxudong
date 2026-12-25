@@ -1,0 +1,15 @@
+default(parisize, 256M);
+E = ellinit([0,1,1,-2,0]);
+MS = msfromell(E, 1);
+M = MS[1];
+v = MS[2];
+print(Str("f(0/1)= ", mseval(M, v, [0,1;0,1])));
+print(Str("f(1/1)= ", mseval(M, v, [0,1;1,1])));
+print(Str("f(35/13)= ", mseval(M, v, [0,1;35,13])));
+print(Str("f(102/13)= ", mseval(M, v, [0,1;102,13])));
+print(Str("f(9/13)= ", mseval(M, v, [0,1;9,13])));
+print(Str("f(11/13)= ", mseval(M, v, [0,1;11,13])));
+print(Str("f(2/1)= ", mseval(M, v, [0,1;2,1])));
+print(Str("f(3/1)= ", mseval(M, v, [0,1;3,1])));
+print("DONE");
+quit();

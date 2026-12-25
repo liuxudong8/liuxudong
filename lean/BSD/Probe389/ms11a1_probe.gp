@@ -1,0 +1,17 @@
+default(parisize, 128M);
+f = "/tmp/ms11a1_probe_out.txt";
+E = ellinit([0,-1,1,-10,-20]);
+MS = msfromell(E, 1);
+M = MS[1];
+v = MS[2];
+write(f, "M(0)  [1,0;0,1]   = ", mseval(M, v, [1,0;0,1]));
+write(f, "A [1,0;1,2]      = ", mseval(M, v, [1,0;1,2]));
+write(f, "B [1,2;1,0]      = ", mseval(M, v, [1,2;1,0]));
+write(f, "C [1,0;2,1]      = ", mseval(M, v, [1,0;2,1]));
+write(f, "D [0,1;1,2]      = ", mseval(M, v, [0,1;1,2]));
+write(f, "E [1,2;0,1]      = ", mseval(M, v, [1,2;0,1]));
+write(f, "F [2,1;1,0]      = ", mseval(M, v, [2,1;1,0]));
+write(f, "G [1,0;1,3]      = ", mseval(M, v, [1,0;1,3]));
+write(f, "H [3,1;1,0]      = ", mseval(M, v, [3,1;1,0]));
+write(f, "DONE");
+quit();

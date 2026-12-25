@@ -1,0 +1,13 @@
+lambda2 = -2
+lambda3 = -2
+lambda5 = -3
+f_E = [0, 0, 0, 1, -1, 1, -1, -1, 1, -1, -1, -1, 0, 0, 1, -1, -1, 0, 0, 2, 2, 1, 0, 0, 0, 1, 1, -2, 1, -2, -2, 2, 0]
+=== maximal_order ===
+Order of Quaternion Algebra (-2, -389) with base ring Rational Field with basis (1/2 + 1/2*j + 1/2*k, 1/4*i + 1/2*j + 1/4*k, j, k)
+basis: (1/2 + 1/2*j + 1/2*k, 1/4*i + 1/2*j + 1/4*k, j, k)
+disc of order: 389
+=== right_ideals count ===
+num = 33
+=== quaternion algebra ===
+Q = Quaternion Algebra (-2, -389) with base ring Rational Field
+disc = 389 ramified = [389]

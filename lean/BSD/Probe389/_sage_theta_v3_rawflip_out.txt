@@ -1,0 +1,4 @@
+mode: raw flip: True
+Theta coeffs mod 121: [66, 33, 99, 0, 88, 88, 22, 99, 77, 22, 22]
+target     mod 121: [0, 0, 10, 69, 1, 103, 106, 66, 11, 55, 110]
+MATCH: False

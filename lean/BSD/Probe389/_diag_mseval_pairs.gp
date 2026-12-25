@@ -1,0 +1,14 @@
+default(parisize, 4G);
+E = ellinit([0,1,1,-2,0]);
+MS = msfromell(E, 1);
+M = MS[1];
+v = MS[2];
+print("f1/11 =", mseval(M, v, [0,1;1,11]));
+print("f10/11 =", mseval(M, v, [0,1;10,11]));
+print("f1/121 =", mseval(M, v, [0,1;1,121]));
+print("f120/121 =", mseval(M, v, [0,1;120,121]));
+print("f1/1331 =", mseval(M, v, [0,1;1,1331]));
+print("f1330/1331 =", mseval(M, v, [0,1;1330,1331]));
+print("f1/11 negative =", mseval(M, v, [0,1;-1,11]));
+print("f1/1331 negative =", mseval(M, v, [0,1;-1,1331]));
+quit();

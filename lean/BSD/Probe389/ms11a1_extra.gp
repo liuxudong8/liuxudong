@@ -1,0 +1,15 @@
+default(parisize, 128M);
+f = "/tmp/ms11a1_extra_out.txt";
+E = ellinit([0,-1,1,-10,-20]);
+MS = msfromell(E, 1);
+M = MS[1];
+v = MS[2];
+write(f, "r=2/3  : ", mseval(M, v, [0,1;2,3]));
+write(f, "r=1    : ", mseval(M, v, [0,1;1,1]));
+write(f, "r=11/27: ", mseval(M, v, [0,1;11,27]));
+write(f, "r=16/27: ", mseval(M, v, [0,1;16,27]));
+write(f, "r=22/27: ", mseval(M, v, [0,1;22,27]));
+write(f, "r=5/27 : ", mseval(M, v, [0,1;5,27]));
+write(f, "r=1/81 : ", mseval(M, v, [0,1;1,81]));
+write(f, "DONE");
+quit();

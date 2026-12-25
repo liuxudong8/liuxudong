@@ -1,0 +1,741 @@
+%!TEX root = Kato.tex
+\def\fraka{\mathfrak a}
+In this section we prove Theorem~\ref{thm:theta-Euler}, recovering the square-root anticyclotomic $p$-adic $L$-functions of Bertolini--Darmon \cite{BDmumford-tate} (in the definite case) 
+as the image of a $p$-adic family of diagonal cycles 
+\cite{DR2} under 
+%Perrin-Riou's big exponential map for a certain Lubin--Tate $\bZ_p$-extension. 
+the Coleman map of $\S\ref{subsec:Col}$.
+%The key ingredients in the proof are the factorization of \cite[\S{8}]{hsieh-triple} and the explicit reciprocity law of \cite[\S{5}]{DR2}.
+
+\subsection{Ordinary $\Lambda$-adic forms}\label{subsec:Hida}
+
+Fix a prime $p>2$. Let $\cR$ be a normal domain finite flat over $\Lambda:=\cO\dBr{1+p\bZ_p}$, where $\cO$ is the ring of integers of a finite extension $L/\bQ_p$. We say that a point $x\in{\rm Spec}\;\cR(\overline{\bQ}_p)$ is \emph{locally algebraic} if its restriction to $1+p\bZ_p$ is given by $x(\gamma)=\gamma^{k_x}\epsilon_x(\gamma)$ for some integer $k_x$, called the \emph{weight} of $x$, and some finite order character $\epsilon_x:1+p\bZ_p\rightarrow\mu_{p^\infty}$; we say that $x$ is \emph{arithmetic} if it has weight $k_x\geqslant 2$. Let $\mathfrak{X}_\cR^+$ be the set of arithmetic points. 
+
+Fix a positive integer $N$ prime to $p$, and let $\chi:(\bZ/Np\bZ)^\times\rightarrow\cO^\times$ be a Dirichlet character modulo $Np$. Let $S^{o}(N,\chi,\cR)$ be the space of \emph{ordinary $\cR$-adic cusp forms} of tame level $N$ and branch character $\chi$, consisting of formal power series 
+\[
+\boldsymbol{f}(q)=\sum_{n=1}^\infty a_n(\boldsymbol{f})q^n\in\cR\dBr{q}
+\] 
+such that for every $x\in\mathfrak{X}_\cR^+$ the specialization $\boldsymbol{f}_x(q)$ 
+%=\sum x(a_n(\boldsymbol{f}))q^n$ 
+is the $q$-expansion of a $p$-ordinary cusp form $\boldsymbol{f}_x\in S_{k_x}(Np^{r_x+1},\chi\omega^{2-k_x}\epsilon_x)$. Here $r_x\geqslant 0$ 
+is such that $\epsilon_x(1+p)$ has exact order $p^{r_x}$, and  $\omega:(\bZ/p\bZ)^\times\rightarrow\mu_{p-1}$ is the Teichm\"uller character. 
+
+%By Hida's theory, for any $\cR$-adic cusp form $\bff\in S^o(N,\chi,\cR)$, and letting $\mathfrak{X}_{\cR}^{\rm cls}$ be the set of locally algebraic points in ${\rm Spec}\;\cR_{}(\overline{\bQ}_p)$ for which $\bff_x(q)$ is the $q$-expansion of a classical modular form, we have $\mathfrak{X}_{\cR}^+\subset\mathfrak{X}^{\rm cls}_{\cR}$.
+ %Recall Hida's ordinary projector 
+%\[
+%e=\lim_{n\to\infty}U_p^{n!},
+%\] 
+%where $U_p$ is given by $a_n(\mathbf{f})\mapsto a_{np}(\mathbf{f})$ on $q$-expansions.
+We say that $\boldsymbol{f}\in S^o(N,\chi,\cR)$ is a \emph{primitive Hida family}    
+if for every $x\in\mathfrak{X}_\cR^+$ we have that $\boldsymbol{f}_x$ is an ordinary $p$-stabilized newform (in the sense of \cite[Def.~2.4]{hsieh-triple}) of tame level $N$.  
+%we thus have $\mathfrak{X}_\cR^+\subset\mathfrak{X}^{\rm cls}_\cR$. 
+Given a primitive Hida family  $\bff\in S^o(N,\chi,\cR)$, and writing $\chi=\chi'\chi_p$ with $\chi'$ (resp. $\chi_p$) a Dirichlet modulo $N$ (resp. $p$), there is a primitive ${\bff}^\iota\in S^o(N,\chi_p\overline{\chi}',\cR)$ with Fourier coefficients
+\[
+a_\ell({\bff}^\iota)=\left\{
+\begin{array}{ll}
+\overline{\chi}'(\ell)a_\ell(\bff)&\textrm{if $\ell\nmid N$,}\\
+a_\ell(\bff)^{-1}\chi_p\omega^2(\ell)\langle\ell\rangle_\cR\ell^{-1}&
+\textrm{if $\ell\mid N$,}
+\end{array}
+\right.
+\]
+having the property that for every $x\in\mathfrak{X}_\cR^+$ the specialization ${\bff}^\iota_x$ is the $p$-stabilized newform attached to the character twist $\bff_x\otimes\overline{\chi}'$.
+
+By \cite{hida86b} (\emph{cf.} \cite[Thm.~2.2.1]{wiles88}), attached to every primitive Hida family $\bff\in S^o(N,\chi,\cR)$ there is a continuous $\cR$-adic representation $\rho_{\boldsymbol{f}}:G_\bQ\rightarrow{\rm GL}_2({\rm Frac}\;\cR)$ %, where $F_\cR$ is the fraction field of $\cR$,
+which is unramified outside $Np$ and such that for every prime $\ell\nmid Np$,
+\[
+{\rm tr}\;\rho_{\boldsymbol{f}}({\rm Frob}_\ell)=a_\ell(\bff),
+\quad
+{\rm det}\;\rho_{\bff}({\rm Frob}_\ell)=\chi\omega^2(\ell)\langle\ell\rangle_\cR\ell^{-1},
+\]
+where 
+%${\rm Frob}_\ell$ is a geometric Frobenius element at $\ell$, and 
+$\langle\ell\rangle\in\cR^\times$ is the image of $\ell\omega^{-1}(\ell)$ under the natural map $1+p\bZ_p\rightarrow\cO\dBr{1+p\bZ_p}^\times=\Lambda^\times\rightarrow\cR^\times$. In particular, letting 
+%$\varepsilon_{\rm cyc}:G_\bQ\rightarrow\bZ_p^\times$ be the $p$-adic cyclotomic character and 
+$\langle\varepsilon_{\rm cyc}\rangle_\cR:G_\bQ\rightarrow\cR^\times$ be defined by $\langle\varepsilon_{\rm cyc}\rangle_{\cR}(\sigma)=\langle\varepsilon_{\rm cyc}(\sigma)\rangle_{\cR}$, it follows that $\rho_{\boldsymbol{f}}$ has determinant $\chi_\cR^{-1}\varepsilon_{\rm cyc}^{-1}$, where $\chi_\cR:G_\bQ\rightarrow\cR^\times$ is given by $\chi_\cR:=\sigma_\chi\langle\varepsilon_{\rm cyc}\rangle^{-2}\langle\varepsilon_{\rm cyc}\rangle_{\cR}$, with $\sigma_\chi$ the Galois character sending ${\rm Frob}_\ell\mapsto\chi(\ell)^{-1}$. Moreover, by \cite[Thm.~2.2.2]{wiles88} the restriction of $\rho_{\boldsymbol{f}}$ to $G_{\bQ_p}$ is given by
+\begin{equation}\label{eq:wiles}
+\rho_{\bff}\vert_{G_{\bQ_p}}\sim\left(\begin{array}{cc}\psi_\bff&*\\
+0&\psi_{\bff}^{-1}\chi_{\cR}^{-1}\varepsilon_{\rm cyc}^{-1}\end{array}\right)
+\end{equation}
+where $\psi_{\bff}:G_{\bQ_p}\rightarrow\cR^\times$ is the unramified character with $\psi_\bff({\rm Frob}_p)=a_p(\bff)$. 
+
+%Throughout the paper, the shall impose the following
+
+%\begin{hyp}[CR]
+%The residual representation $\overline{\rho}_{\bff}$ is absolutely irreducible and $p$-distinguished.
+%\end{hyp}
+
+%Under this hypothesis, following \cite{hida-modules} one can introduce the \emph{congruence number} $\eta_{\bff}\in\cR$, defined as a generator of the congruence ideal of $\bff$ (see \cite[\S{3.3}]{hsieh-triple}).
+
+
+\subsection{Triple product $p$-adic $L$-function}\label{subsec:tripleL}
+
+Let 
+\[
+(\bff,\bfg,\bfh)\in S^o(N_\bff,\chi_{\bff},\cR_\bff)\times S^o(N_\bfg,\chi_{\bfg},\cR_\bfg)\times S^o(N_\bfh,\chi_{\bfh},\cR_\bfh)
+\]
+be a triple of primitive Hida families. 
+%and assume the following hypotheses hold:
+%\begin{equation}\label{eq:hyp-ev}
+%\chi_{\bff}\chi_{\bfg}\chi_{\bfh}=\omega^{2a}\;\textrm{for some %$a\in\bZ$,}\tag{ev}
+%\end{equation}
+%\begin{equation}\label{eq:hyp-sq}
+%\textrm{${\rm gcd}(N_\bff,N_\bfg,N_\bfh)$ is square-free.}\tag{sq}
+%\end{equation}
+%
+Set 
+\[
+\mathcal{R}:=\cR_{\bff}\hat{\otimes}_{\cO}\cR_{\bfg}\hat{\otimes}_{\cO}\cR_{\bfh}, 
+\]
+which is a finite extension of the three-variable Iwasawa algebra $\mathcal{R}_0:=\Lambda\hat{\otimes}_\cO\Lambda\hat{\otimes}_\cO\Lambda$, 
+%\simeq\cO\dBr{T_1,T_2,T_3}$. 
+and define the weight space $\mathfrak{X}_{\mathcal{R}}^\bff$ for the triple $(\bff,\bfg,\bfh)$ in the \emph{$\bff$-dominated unbalanced range} by
+\begin{equation}\label{eq:bal}
+\mathfrak{X}_{\mathcal{R}}^\bff:=\left\{
+(x,y,z)\in\mathfrak{X}_{\cR_\bff}^+\times\mathfrak{X}_{\cR_\bfg}^{\rm cls}\times\mathfrak{X}_{\cR_\bfh}^{\rm cls}\;\colon\;k_x\geqslant k_y+k_z\;\textrm{and}\;k_x\equiv k_y+k_z\;({\rm mod}\;2)\right\},
+\end{equation}
+where $\mathfrak{X}_{\cR_{\bfg}}^{\rm cls}\supset\mathfrak{X}_{\cR_{\bfg}}^+$ (and similarly $\mathfrak{X}_{\cR_{\bfh}}^{\rm cls}$) is the set of locally algebraic points in ${\rm Spec}\;{\cR_\bfg}(\overline{\bQ}_p)$ for which $\bfg_x(q)$ is the $q$-expansion of a classical modular form.
+%The sets $\mathfrak{X}_{\mathcal{R}}^\bfg$ and $\mathfrak{X}_{\mathcal{R}}^\bfh$ are defined similarly, and we let the weight space in the \emph{balanced range} to be
+%the complement of $\mathfrak{X}_{\mathcal{R}}^\bff\sqcup\mathfrak{X}_{\mathcal{R}}^\bfg\sqcup\mathfrak{X}_{\mathcal{R}}^\bfh$ in $\mathfrak{X}_{\mathcal{R}}^+:=\mathfrak{X}_{\cR_{\bff}}^+\times\mathfrak{X}_{\cR_{\bfg}}^+\times\mathfrak{X}_{\cR_{\bfh}}^+$, i.e.:
+%\begin{align*}
+%\mathfrak{X}_{\mathcal{R}}^{\rm bal}:=\left\{
+%(x,y,z)\in\mathfrak{X}_{\cR_\bff}^+\times\mathfrak{X}_{\cR_\bfg}^{\rm cls}\times\mathfrak{X}_{\cR_\bfh}^{\rm cls}\;\colon\;k_x\geqslant k_y+k_z\;\textrm{and}\;k_x\equiv k_y+k_z\;({\rm mod}\;2)\right\}.
+%\end{align*} 
+
+For $\boldsymbol{\phi}\in\{\bff,\bfg,\bfh\}$ and a positive integer $N$ prime to $p$ and divisible by $N_{\boldsymbol{\phi}}$, define the space of \emph{$\Lambda$-adic test vectors} $S^o(N,\chi_{\boldsymbol{\phi}},\cR_{\boldsymbol{\phi}})[\boldsymbol{\phi}]$ to be the $\cR_{\boldsymbol{\phi}}$-submodule of $S^o(N,\chi_{\boldsymbol{\phi}},\cR_{\boldsymbol{\phi}})$ generated by $\{\boldsymbol{\phi}(q^d)\}$, as $d$ ranges over the positive divisors of $N/N_{\boldsymbol{\phi}}$.
+
+For the next result, set $N:={\rm lcm}(N_\bff,N_\bfg,N_\bfh)$, and consider the following hypothesis: 
+\begin{equation}\label{eq:hyp-sigma}
+\textrm{for some $(x,y,z)\in\mathfrak{X}_{\mathcal{R}}^\bff$, we have  $\eps_q(\bff_x^\circ,\bfg_y^\circ,\bfh_z^\circ)=+1$ for all $q\mid N$.}\tag{$\Sigma^-$}
+\end{equation}
+Here $\eps_q(\bff_x^\circ,\bfg_y^\circ,\bfh_z^\circ)$ denotes the local root number of the Kummer self-dual twist of the Galois representations attached to the newforms $\bff_x^\circ$, $\bfg_y^\circ$, and $\bfh_z^\circ$ corresponding to $\bff_x$, $\bfg_y$, and $\bfh_z$, respectively. 
+%It is known that if the condition in hypothesis ($\Sigma^-$) holds for some $(x,y,z)\in\mathfrak{X}_{\mathcal{R}}^\bff$ then it holds for all points in $\mathfrak{X}_{\mathcal{R}}^\bff$. 
+
+\begin{thm}\label{thm:triple-L}
+Assume that the residual representation $\bar{\rho}_{\bff}$ satisfies
+\begin{itemize}
+\item[{\rm (CR)}] $\bar\rho_{\bff}$ is absolutely irreducible and $p$-distinguished,
+\end{itemize}
+and that, in addition to $(\Sigma^-)$, the triple $(\bff,\bfg,\bfh)$ satisfies
+\begin{itemize}
+\item[{\rm (ev)}] $\chi_{\bff}\chi_{\bfg}\chi_{\bfh}=\omega^{2a}$ for some $a\in\bZ$,
+\item[{\rm (sq)}] ${\rm gcd}(N_\bff,N_\bfg,N_\bfh)$ is square-free.
+\end{itemize}
+Then there exist $\Lambda$-adic test vectors $(\breve{\bff}^\star,\breve{\bfg}^\star,\breve{\bfh}^\star)$ and an element 
+\[
+\mathscr{L}_p^f(\breve{\bff}^\star,\breve{\bfg}^\star,\breve{\bfh}^\star)\in\mathcal{R}
+\]
+such that for all $(x,y,z)\in\mathfrak{X}_{\mathcal{R}}^\bff$ of weight $(k,\ell,m)$:
+\[
+\nu_{(x,y,z)}(\mathscr{L}_p^f(\breve{\bff}^\star,\breve{\bfg}^\star,\breve{\bfh}^\star)^2)=\frac{\Gamma(k,\ell,m)}{2^{\alpha(k,\ell,m)}}\cdot\frac{\mathcal{E}(\bff_x,\bfg_y,\bfh_z)^2}{\mathcal{E}_0(\bff_x)^2\cdot\mathcal{E}_1(\bff_x)^2}\cdot\prod_{q\mid N}c_q\cdot\frac{L(\bff_x^\circ\ot \bfg_y^\circ\ot \bfh_z^\circ,c)}{\pi^{2(k-2)}\cdot\lVert\bff_x^\circ\rVert^2},
+\]
+where: 
+\begin{itemize}
+    \item $c=(k+\ell+m-2)/2$,
+	\item $\Gamma(k,\ell,m)=(c-1)!\cdot(c-m)!\cdot(c-\ell)!\cdot(c+1-\ell-m)!$,
+	%\item $\bff_x^\circ$ ,$\bfg_y^\circ$, $\bfh_z^\circ$ are the newforms corresponding to $\bff_x$, $\bfg_y$, $\bfh_z$, respectively,
+	\item $\alpha(k,\ell,m)\in\mathcal{R}$ is a linear form in the variables $k$, $\ell$, $m$,
+	\item $\mathcal{E}(\bff_x,\bfg_y,\bfh_z)=(1-\frac{\beta_{\bff_x}\alpha_{\bfg_y}\alpha_{\bfh_z}}{p^c})(1-\frac{\beta_{\bff_x}\beta_{\bfg_y}\alpha_{\bfh_z}}{p^c})(1-\frac{\beta_{\bff_x}\alpha_{\bfg_y}\beta_{\bfh_z}}{p^c})(1-\frac{\beta_{\bff_x}\beta_{\bfg_y}\beta_{\bfh_z}}{p^c})$,
+\item
+$\mathcal{E}_0(\bff_x)=(1-\frac{\beta_{\bff_x}}{\alpha_{\bff_x}})$, 
+$\mathcal{E}_1(\bff_x)=(1-\frac{\beta_{\bff_x}}{p\alpha_{\bff_x}})$,
+\end{itemize}
+and $\lVert\bff_x^\circ\rVert^2$ is the Petersson norm of $\bff^\circ_x$ on $\Gamma_0(N_\bff)$.
+\end{thm}
+
+\begin{proof}
+See \cite[Thm.~A]{hsieh-triple}. More specifically, the construction of $\mathscr{L}_p^f(\breve{\bff}^\star,\breve{\bfg}^\star,\breve{\bfh}^\star)$ under hypotheses (CR), (ev), and (sq) is given in \cite[\S{3.6}]{hsieh-triple} (where it is denoted $\mathscr{L}_{\boldsymbol{F}}^\bff$), and the proof of its interpolation property assuming ($\Sigma^-$) is contained in \cite[\S{7}]{hsieh-triple}. 
+\end{proof}
+
+\subsection{Triple tensor product of big Galois representations}
+\label{subsec:Gal}
+
+Let $(\bff,\bfg,\bfh)$ be a triple of primitive Hida families with $\chi_{\bff}\chi_{\bfg}\chi_{\bfh}=\omega^{2a}$ for some $a\in\bZ$. 
+For $\boldsymbol{\phi}\in\{\bff,\bfg,\bfh\}$, let $V_{\boldsymbol{\phi}}$ be the natural lattice in $({\rm Frac}\;\cR_{\boldsymbol{\phi}})^2$ realizing the Galois representation $\rho_{\boldsymbol{\phi}}$ in the \'etale cohomology of modular curves (see \cite{OhtaII}), and set
+\[
+\bV_{\bff\bfg\bfh}:=V_\bff\hat\otimes_{\cO}V_{\bfg}\hat\otimes_{\cO}V_{\bfh}.
+\]
+This has rank $8$ over $\mathcal{R}$, and by hypothesis its determinant can be written as $\det\bV_{\bff\bfg\bfh}=\mathcal{X}^2\varepsilon_{\rm cyc}$ for a $p$-ramified Galois character $\mathcal{X}$ taking the value $(-1)^a$ at complex conjugation. 
+Similarly as in \cite[Def.~2.1.3]{howard-invmath}, 
+we define the \emph{critical twist} %$\bV_{\bff\bfg\bfh}^\dagger$ by
+\begin{equation}\label{eq:crit}
+\bV_{\bff\bfg\bfh}^\dagger:=\bV_{\bff\bfg\bfh}\otimes\mathcal{X}^{-1}.\nonumber
+\end{equation}
+More generally, for any multiple $N$ of $N_{\boldsymbol{\phi}}$ one can define Galois modules $V_{\boldsymbol{\phi}}(N)$ by working in tame level $N$; these split non-canonically into a finite direct sum of the $\cR_{\boldsymbol{\phi}}$-adic representations $V_{\boldsymbol{\phi}}$ (see \cite[\S{1.5.3}]{DR2}), 
+and they define $\mathbb{V}_{\bff\bfg\bfh}^\dagger(N)$ for any $N$ divisible by ${\rm lcm}(N_{\bff},N_{\bfg},N_{\bfh})$. 
+
+If $f$ is a classical specialization of $\bff$ with associated $p$-adic Galois representation $V_f$, we let $\mathbb{V}_{f,\bfg\bfh}$ be the quotient of $\mathbb{V}_{\bff\bfg\bfh}$ given by
+\[
+\bV_{f,{\bfg\bfh}}:=V_f\otimes_{\cO}V_{\bfg}\hat{\otimes}_{\cR}V_{\bfh}.
+\]
+Denote by $\bV^\dagger_{f,{\bfg\bfh}}$ the corresponding quotient  of $\bV^\dagger_{\bff\bfg\bfh}$, and by $\bV^\dagger_{f,{\bfg\bfh}}(N)$ its level $N$ counterpart.
+
+
+%Let $I_p\subset G_{\bQ_p}$ be the inertia subgroup at $p$. 
+%Corresponding to $(\ref{eq:wiles})$, there is an exact sequence %$\cR_{\boldsymbol{\phi}}[G_{\bQ_p}]$-modules 
+%\begin{equation}\label{eq:fil-gh}
+%0\longrightarrow V_{\boldsymbol\phi}^+\longrightarrow V_{\boldsymbol\phi}\longrightarrow V_{\boldsymbol\phi}^-:=V_{\boldsymbol\phi}/V_{\boldsymbol\phi}^+\longrightarrow 0
+%\end{equation}
+%with $V_{\boldsymbol\phi}^+:=V_{\boldsymbol\phi}^{I_p}$ free of rank one over %$\cR_{\boldsymbol{\phi}}$ %, where $I_p\subset G_{\bQ_p}$ is the inertia subgroup 
+%(see \cite[Corollary, p.~558]{OhtaII}). 
+%and $V_{\boldsymbol\phi}^-:=V_{\boldsymbol\phi}/V_{\boldsymbol\phi}^+$. 
+%(The $G_{\bQ_p}$-action on $V_{\boldsymbol\phi}^+$ is thus given by the unramified character with  $\psi_{\boldsymbol{\phi}}({\rm Frob}_p)=a_p(\boldsymbol{\phi})$.)
+%The filtrations $(\ref{eq:fil-gh})$ induce a natural filtration on %$\bV_{\bff\bfg\bfh}$:
+%\begin{equation}\label{eq:fil}
+%0\subset\mathscr{F}^3\bV_{\bff\bfg\bfh}
+%\subset\mathscr{F}^2\bV_{\bff\bfg\bfh}
+%\subset\mathscr{F}^1\bV_{\bff\bfg\bfh}
+%\subset\bV_{\bff\bfg\bfh},
+%\end{equation}
+%where
+%\begin{align*}
+%\mathscr{F}^1\bV_{\bff\bfg\bfh}&:=V_{\bff}\hat\otimes_\cO V_{\bfg}\hat\otimes_\cO %V_{\bfh}^++V_{\bff}\hat\otimes_\cO V_{\bfg}^+\hat\otimes_\cO V_{\bfh}+V_{\bff}^+\hat\otimes_\cO V_{\bfg}\hat\otimes_\cO V_{\bfh},\\
+%\mathscr{F}^2\bV_{\bff\bfg\bfh}&:=V_{\bff}\hat\otimes_\cO V_{\bfg}^+\hat\otimes_\cO %V_{\bfh}^++V_{\bff}^+\hat\otimes_\cO V_{\bfg}\hat\otimes_\cO V_{\bfh}^++V_{\bff}^+\hat\otimes_\cO V_{\bfg}^+\hat\otimes_\cO V_{\bfh},\\
+%\mathscr{F}^3\bV_{\bff\bfg\bfh}&:=
+%V_{\bff}^+\hat\otimes_\cO V_{\bfg}^+\hat\otimes_\cO V_{\bfh}^+.
+%\end{align*}
+%This induces the natural filtration $\{\mathscr{F}^i\bV_{\bff\bfg\bfh}^\dagger:=\mathscr{F}^i\bV_{\bff\bfg\bfh}\otimes\mathcal{X}^{-1}\}_{i=1,2,3}$ on $\bV_{\bff\bfg\bfh}^\dagger$. Set 
+%Let $\bff$ be the primitive Hida family passing through a $p$-stabilized newform $f\in S_2(pN_f)$, and let $\bfg$ and $\bfh$ be primitive Hida families defined over $\cR$, with tame levels $N_\bfg=N_\bfh$ and branch characters $\chi:=\chi_{\bfg}=\chi_{\bfh}^{-1}$. 
+%We shall be interested in the quotient $\bV_{f,\underline{\bfg\bfh}}$ of $\bV_{\bff\bfg\bfh}$ given by
+%\[
+%\bV_{f,{\bfg\bfh}}:=T_f\otimes_{\cO}V_{\bfg}\hat{\otimes}_{\cR}V_{\bfh}
+%\]
+%and let $\bV^\dagger_{f,{\bfg\bfh}}$ denote the corresponding quotient of $\bV_{\bff\bfg\bfh}^\dagger$, with the induced filtration $\{\mathscr{F}^i\bV_{f,{\bfg\bfh}}^\dagger\}_{}$. We shall be interested in the direct summand
+%\begin{equation}\label{eq:fgh}
+%\begin{split}
+%\bV_{f,{\bfg\bfh}}^f&\simeq
+%T_{f}^-\otimes V_{\bfg}^+\hat\otimes_{\cR} V_{\bfh}^+\otimes\chi_{\cR}^{-1}\simeq\cR(\chi_{\cR}\eps_{\rm cyc}\psi_{f}\psi_{\bfg}^{-1}\psi_{\bfh}^{-1}).
+%\\
+%\bV_{f,\underline{\bfg\bfh}}^g&\simeq
+%T_{f}^+\otimes V_{\bfg}^-\hat\otimes_{\cR} V_{\bfh}^+\otimes\chi_{\cR}^{-1}\simeq\cR(\eps_{\rm cyc}\chi^{-1}\psi_{f}^{-1}\psi_{\bfg}\psi_{\bfh}^{-1}),\\
+%\bV_{f,\underline{\bfg\bfh}}^h&\simeq
+%T_{f}^+\otimes V_{\bfg}^+\hat\otimes_{\cR} V_{\bfh}^-\otimes\chi_{\cR}^{-1}\simeq\cR(\eps_{\rm cyc}\chi\psi_{f}^{-1}\psi_{\bfg}^{-1}\psi_{\bfh}).
+%\end{split}
+%\end{equation}
+%of the graded piece $\mathscr{F}^2\bV_{f,{\bfg\bfh}}^\da/\mathscr{F}^3\bV_{f,{\bfg\bfh}}^\da$, and its natural extension to level any $N$ divisible by ${\rm lcm}(N_{\bff},N_{\bfg},N_{\bfh})$, denoted $\bV_{f,{\bfg\bfh}}^f(N)$. %obtained by working with the corresponding modules $V_{\boldsymbol{\phi}}(N)$.
+%
+%Note that the pair $(\mathscr{F}^2\bV_{\mathbf{fgh}}^\dagger,\mathfrak{X}^{\rm bal})$ satisfies the Panchishkin condition, i.e., for all arithmetic points $(x,y,z)\in\mathfrak{X}^{\rm bal}$, the Hodge--Tate  numbers of $\mathscr{F}^2V_{\bff_x\bfg_y\bfh_z}^\dagger$ are all positive, while those of $V_{\bff_x\bfg_y\bfh_z}^\dagger/\mathscr{F}^2V_{\bff_x\bfg_y\bfh_z}^\dagger$ are all non-positive\footnote{Here we adopt the convention that $\bQ_p(1)$ has Hodge--Tate  number $+1$.}. 
+%
+
+\subsection{Theta elements and factorization} 
+\label{subsec:theta}
+
+We recall the factorization proven in \cite[\S{8}]{hsieh-triple}. Let $f\in S_2(pN_f)$ be a $p$-stabilized newform of tame level $N_f$ defined over $\cO$, let $f^\circ\in S_2(N_f)$ be the associated newform, and let $\alpha_p=\alpha_p(f)\in\cO^\times$ be the $U_p$-eigenvalue of $f$. Let $K$ be an imaginary quadratic field of discriminant $D_K$ prime to $N_f$. Write 
+\[
+N_f=N^+ N^-
+\] 
+with $N^+$ (resp. $N^-$) divisible only by primes which are split (resp. inert) in $K$, and choose an ideal $\mathfrak{N}^+\subset\cO_K$ with $\cO_K/\mathfrak{N}^+\iso\bZ/N^+\bZ$. 
+
+%Although Theorem~\ref{thm:BD-theta} below is also available without this condition, 
+We assume that $p\cO_K=\pp\overline{\pp}$ splits in $K$, with $\pp$ the prime of $K$ above $p$ induced by our fixed embedding $\iota_p:\overline{\bQ}\hookrightarrow\bC_p$. Let $\Gamma_\infty={\rm Gal}(K_\infty/K)$ be the Galois group of the anticyclotomic $\bZ_p$-extension of $K$, fix a topological generator $\gen\in\Gamma_\infty$, and identity $\cO\dBr{\Gamma_\infty}$ with the one-variable power series ring $\cO\dBr{T}$ via $\gen\mapsto 1+T$. For any prime-to-$p$ ideal $\mathfrak a$ of $K$, let $\sigma_{\mathfrak a}$ be the image of $\mathfrak a$ in the Galois group of the ray class field $K(p^\infty)/K$ of conductor $p^\infty$ under the geometrically normalized reciprocity law map.
+
+\begin{thm}\label{thm:BD-theta}
+Let $\chi$ be a ring class character of $K$ of conductor $c\cO_K$ with values in $\cO$, and
+assume that: 
+\begin{itemize}
+	\item[(i)] {} $(pN_f,cD_K)=1$,
+    \item[(ii)] {} $N^-$ is the square-free product of an odd number of primes,
+    \item[(iii)] {} $\bar{\rho}_f$ is absolutely irreducible and $p$-distinguished, 
+    \item[(iv)] if $q\vert N^-$ is a prime with $q\equiv 1\pmod{p}$, then $\bar{\rho}_f$ is ramified at $q$.
+\end{itemize}
+Then there exists a unique element $\Theta_{f/K,\chi}(T)\in\cO\pwseries{T}$ such that for every $p$-power root of unity $\zeta\in\overline{\bQ}_p$:
+\[
+\Theta^{}_{f/K,\chi}(\zeta-1)^2=\frac{p^n}{\alpha_p^{2n}}\cdot\mathcal{E}_p(f,\chi,\zeta)^{2}\cdot\frac{L(f^\circ/K\otimes\chi\epsilon_\zeta,1)}{(2\pi)^2\cdot\Omega_{f^\circ,N^-}}\cdot u_K^2\sqrt{D_K}\chi\epsilon_\zeta(\sigma_{\mathfrak{N}^+})\cdot\eps_p,
+\]	
+where:
+\begin{itemize}
+\item $n\geqslant 0$ is such that $\zeta$ has exact order $p^n$, 
+\item $\epsilon_\zeta:\Gamma_\infty\rightarrow\mu_{p^\infty}$ be the character defined by $\epsilon_\zeta(\gen)=\zeta$,
+\item 
+$\mathcal{E}_p(f,\chi,\zeta)=
+\left\{
+\begin{array}{ll}
+(1-\alpha_p^{-1}\chi(\pp))(1-\alpha_p\chi(\overline{\pp}))&
+\textrm{if $n=0$,}\\ [0.5 em]
+1&\textrm{if $n>0$,}
+\end{array}
+\right.$
+\item 
+$\Omega_{f^\circ,N^-}=4\cdot\lVert f^\circ\rVert_{\Gamma_0(N_{f^\circ})}^2\cdot\eta_{f^\circ,N^-}^{-1}$ is the Gross period of $f^\circ$,
+\item $\sigma_{\mathfrak{N}^+}\in\Gamma_\infty$ is the image of $\mathfrak{N}^+$ under the geometrically normalized Artin's reciprocity map, 
+\item $u_K=\vert\cO_K^\times\vert/2$, and
+$\eps_p\in\{\pm 1\}$ is the local root number of $f^\circ$ at $p$. 
+\end{itemize}
+%Moreover, letting $\iota:\cO\pwseries{T}\to\cO\pwseries{T}$ be the involution given by $T\mapsto\frac{1}{1+T}-1$, we have the functional equation
+%\[
+%\Theta_{f/K,\chi^{-1}}(T)^\iota=\eps_p\cdot\eps
+%\cdot\Theta_{f/K,\chi}(T)\cdot\sigma_{\mathfrak{N}^+}^{-1},
+%\]
+%where $\eps\in\{\pm{1}\}$ is the global root number of $f^\circ$. 
+\end{thm}
+
+\begin{proof}
+See \cite{BDmumford-tate} for the first construction, and  
+%(resp. Theorem~B) 
+\cite[Thm.~A]{ChHs1} for the stated interpolation property. 
+%(resp. functional equation). 
+\end{proof}
+
+When $\chi$ is the trivial character, we write $\Theta_{f/K,\chi}(T)$ simply as $\Theta_{f/K}(T)$. Suppose now that $f$  
+is the specialization of a primitive Hida family $\bff\in S^o(N_f,\cR)$ with branch character $\chi_{\bff}=\mathds{1}$ at an arithmetic point $x_1\in\mathfrak{X}_\cR^+$ of weight $2$.  
+%Let $\psi$ be a geometric $p$-adic character of $G_K$ of weight $(1,0)$ and conductor $\pp^\infty$, 
+Let $\ell\nmid pN_f$ be a prime split in $K$, and let $\chi$ be a ring class character of $K$ of conductor $\ell^m\cO_K$ for some even $m>0$. Set $C=D_K\ell^{2m}$ and let
+\[
+\bfg=\boldsymbol{\theta}_{\chi}(S_2)\in S^o(C,\omega^{-1}\eta_{K/\bQ},\cO\dBr{S_2}),\quad
+\bfh=\boldsymbol{\theta}_{\chi^{-1}}(S_3)\in S^o(C,\omega^{-1}\eta_{K/\bQ},\cO\dBr{S_3})
+\]  
+be the primitive CM Hida families constructed in \cite[\S{8.3}]{hsieh-triple}, where $\eta_{K/\bQ}$ is the quadratic character associated to $K$.  
+The $p$-adic triple product $L$-function of Theorem~\ref{thm:triple-L} for this triple $(\bff,\bfg,\bfh)$ is an element in $\mathcal{R}=\cR\dBr{S_2,S_3}$; in the following we let 
+\[
+\mathscr{L}_p^f(\breve{f}^\star,{\breve{\bfg}^\star\breve{\bfh}^\star})\in\cO\dBr{S}
+\] 
+denote the restriction to the ``line'' $S=S_2=S_3$ of its image under the specialization map at $x_1$. 
+
+Let $\mathbb{K}_\infty$ 
+be the $\Z_p^2$-extension of $K$, and let $K_{\pp^\infty}$ denote the $\pp$-ramified $\Z_p$-extension in $\mathbb{K}_\infty$, with Galois group $\Gamma_{\pp^\infty}={\rm Gal}(K_{\pp^\infty}/K)$. Let $\gamma_\pp\in\Gamma_{\pp^\infty}$ be a topological generator, and for the formal  variable $T$ let $\Psi_T:{\rm Gal}(\mathbb{K}_\infty/K)\rightarrow\cO\dBr{T}^\times$ be the universal character defined by
+\begin{equation}\label{eq:univ}
+\Psi_T(\sigma)=(1+T)^{l(\sigma)},\quad\textrm{where %$l(\sigma)\in\bZ_p$ is such that
+	$\sigma\vert_{K_{\pp^\infty}}=\gamma_\pp^{l(\sigma)}$}.
+\end{equation}
+Denoting by the superscript $c$ the action of the non-trivial automorphism of $K/\bQ$, the character $\Psi_T^{1-c}$ factors through $\Gamma_\infty$ and yields an identification $\cO\dBr{\Gamma_\infty}\iso\cO\dBr{T}$ corresponding to the topological generator $\gamma_\pp^{1-c}\in\Gamma_\infty$. Let $p^b$ be the order of the $p$-part of the class number of $K$. Hereafter, we shall fix $\mathbf v\in\Zbar_p^\times$ such that $\mathbf v^{p^b}=\varepsilon_{\rm cyc}(\gamma_\frakp^{p^b})\in 1+p\Zp$. %Then $\bfg$ has the Fourier expansion 
+%\[\bfg(q)=\sum_{(\fraka,\frakp\ell)=1}\chi(\sigma_\fraka)\Psi_{\mathbf v^{-1}(S+1)-1}(\sg_\fraka)^{-1}q^{\norm{\fraka}}.\]
+%Then 
+%\[\boldsymbol\theta_{\psi\chi}:=\sum_{\fraka\nmid \ell\frakp}\chi(\sigma_{\fraka})\Psi_S^{-1}(\sigma_{\fraka})q^{\norm{\fraka}}.\]
+Let $K(\chi,\al_p)/K$ (resp. $K(\chi)/K$) be the finite extension obtained by adjoining to $K$ the values of $\chi$ and $\al_p$ (resp. the values of $\chi$). 
+
+\begin{prop}\label{prop:factor}
+Set $T=\mathbf{v}^{-1}(1+S)-1$. Then 
+\[
+\mathscr{L}_p^f(\breve{f}^\star,{\breve{\bfg}^\star\breve{\bfh}^\star})=
+\pm \Psi_T^{c-1}(\sigma_{\mathfrak{N}^+})\cdot\Theta_{f/K}(T)\cdot C_{f,\chi}\cdot \sqrt{L^{\rm alg}(f/K\ot\chi^2,1)},
+\]
+where $C_{f,\chi}\in K(\chi,\al_p)^\x$and  \[L^{\rm alg}(f/K\ot\chi^2,1):=\frac{L(f/K\otimes\chi^2,1)}{\pi^2\Omega_{f^\circ,N^-}}\in K(\chi).\] %$\mathbf{w}$ is the unit in $\cO\dBr{T}]^\times$ given by
+%\[
+%\mathbf{w}:=u_K^2\sqrt{D_K}\ell^{m/2}\psi(\sigma_{\mathfrak{N}^+})\Psi_T(\sigma_{\mathfrak{N}^+}^{1-c}), 
+%\]
+%\[
+%C_{f,\chi}:=(1-\alpha_f^{-1}\chi^2(\pp))(1-\alpha_f\chi^{2}(\overline\pp))\cdot\frac{u_K^2\sqrt{D_K}\chi^2(\sigma_{\mathfrak{N}^+})\cdot\varepsilon_p(f^\circ)}{4(2\pi)^2\cdot\lVert f^\circ\rVert_{\Gamma_0(N_{})}^2}\cdot\eta_{f^\circ}
+%\]
+\end{prop}
+
+\begin{proof} 	
+This is the factorization formula of \cite[Prop.~8.1]{hsieh-triple} specialized to $S=S_2=S_3$, using the interpolation property %of Theorem~\ref{thm:BD-theta} 
+of $\Theta_{f/K,\chi^2}(T)$ at $\zeta=1$.	
+\end{proof}
+
+\begin{rem}
+The factorization of Proposition~\ref{prop:factor} reflects the decomposition of Galois representations
+\begin{equation}\label{eq:dec}
+\mathbb{V}_{f,\bfg\bfh}^\dagger=\bigl(V_f(1)\ot{\rm Ind}_K^\Q\Psi_T^{1-c}\bigr)\oplus
+\bigl(V_f(1)\ot{\rm Ind}_K^\Q\chi^2\bigr).
+\end{equation}
+\end{rem}
+
+%\subsection{$p$-adic families of diagonal cycles}\label{subsec:diag}
+
+%Let $\Gamma_\infty$ (resp. $\Gamma_{\pp^\infty}={\rm Gal}(K_{\pp^\infty}/K)$) be the Galois group of the unique $\bZ_p^2$-extension (resp. $\pp$-ramified $\bZ_p$-extension) of $K$. 
+
+%\subsection{Explicit reciprocity law}\label{subsec:ERL}
+\subsection{Euler system construction of theta elements}
+
+
+%Let $f\in S_2(N_f)$ be a $p$-ordinary newform of level $N_f$ and trivial nebentypus, and let $\bfg$, $\bfh$ be ordinary $\Lambda$-adic newforms of tame levels $N_g$, $N_h$ and tame characters $\chi$, $\chi^{-1}$, respectively. 
+
+%From now on, assume that the prime $p$ is such that:
+%\begin{itemize}
+%	\item $p\nmid 6N$, where $N:={\rm lcm}(N_f,N_{\bfg})$,
+%	\item the residual representations $\bar{\rho}_{f}$, $\bar{\rho}_{\bfg}$, %$\bar{\rho}_{\bfh}$ are irreducible and $p$-distinguished.
+%\end{itemize}
+%Then the quotients $V_{\boldsymbol{\phi}}^-$ are also free of rank one over $\cR_{\boldsymbol{\phi}}$. 
+
+For the rest of the paper, assume that $f$, $\bfg=\boldsymbol{\theta}_{\chi}(S)$, and $\bfh=\boldsymbol{\theta}_{\chi^{-1}}(S)$ are as in $\S\ref{subsec:theta}$, viewing the latter two in $S^o(C,\omega^{-1}\eta_{K/\bQ},\cO\dBr{S})$. Keeping the notations from $\S\ref{subsec:Gal}$, by \cite[\S{1}]{DR2.5} %(see esp. [\emph{loc.cit.}, Def.~1.15]) 
+there exists a class
+\begin{equation}\label{eq:1.15}
+\kappa(f,{\bfg\bfh})\in\rmH^1(\bQ,\bV^\da_{f,{\bfg\bfh}}(N))
+\end{equation}
+%with 
+%\begin{equation}\label{eq:p-fin}
+%{\rm res}_p(\kappa(f,{\bfg\bfh}))\in {\rm im}\left\{\rmH^1(\bQ_p,\mathscr{F}^2\bV^\da_{f,{\bfg\bfh}}(N))\rightarrow\rmH^1(\bQ_p,\bV^\da_{f,{\bfg\bfh}}(N))\right\} 
+%\end{equation}
+constructed from twisted diagonal cycles on the triple product of modular curves of tame level $N$ (we shall briefly recall the construction of this class in Theorem~\ref{thm:DR-erl} below), where we may take $N={\rm lcm}(N_f,C)$. 
+
+Every triple of test vectors $\breve{\boldsymbol{F}}=(\breve{f},\breve{\bfg},\breve{\bfh})$ defines a Galois-equivariant projection 
+\[
+{\rm pr}_{\breve{\boldsymbol{F}}}:\rmH^1(\Q,\bV^\dagger_{f,{\bfg\bfh}}(N))\to \rmH^1(\Q,\bV^\dagger_{f,{\bfg\bfh}})
+\] 
+and we let 
+\begin{equation}\label{eq:prF}
+\kappa(\breve{f},{\breve{\bfg}\breve{\bfh}}):={\rm pr}_{\breve{\boldsymbol{F}}}(\kappa(f,{\bfg\bfh}))\in\rmH^1(\Q,\bV^\dagger_{f,{\bfg\bfh}}).
+\end{equation} 
+%be the image of $(\ref{eq:1.15})$ under ${\rm pr}_{\breve{\boldsymbol{F}}}$. 
+Since $\Psi_T^{1-c}$ gives the universal character of $\Gamma_\infty={\rm Gal}(K_\infty/K)$, by $(\ref{eq:dec})$ and Shapiro's lemma we have the equalities 
+\begin{equation}\label{eq:dec-cohom}
+\begin{split}
+\rmH^1(\Q,\bV_{f,\bfg\bfh}^\dagger)&=\rmH^1(\Q,V_f(1)\ot{\rm Ind}_K^\Q\Psi_T^{1-c})\oplus\rmH^1(\Q,V_f(1)\ot\Ind_K^\Q\chi^2)\\
+&=\widehat{\rmH}^1(K_\infty,V_f(1))\oplus\rmH^1(K,V_f(1)\ot\chi^2).
+\end{split}
+\end{equation}
+Let $g$ and $h$ be the weight $1$ eigenform $\theta_\chi$ and $\theta_{\chi^{-1}}$, respectively, so that the specialization of $(\bfg,\bfh)$ at $T=0$ ($\Leftrightarrow S=\mathbf v-1$) is a $p$-stabilization of the pair $(g,h)$.
+
+\begin{lem}\label{lem:ERL}
+Assume that $L(f\ot g\ot h,1)=0$ and that $L(f/K\ot\chi^2,1)\neq 0$. Then for every choice of test vectors $\breve{\boldsymbol{F}}=(\breve{f},\breve{\bfg},\breve{\bfh})$ we have:
+\begin{enumerate}
+ \item $\kappa(\breve{f},\breve{\bfg}\breve{\bfh})\in \widehat{\rmH}^1(K_\infty,V_f(1))$.
+ \item $\loc_{\overline\pp}(\kappa(\breve{f},\breve{\bfg}\breve{\bfh}))=0\in\widehat{\rmH}^1(K_{\infty,\overline\pp},V_f(1))$.
+ \end{enumerate}
+\end{lem}
+
+\begin{proof} Let $\bfkappa=\kappa(\breve{f},\breve{\bfg}\breve{\bfh})$ and for every $?\in \stt{f,\bfg,\bfh}$, let $F^0V_?$ be the rank one subspace of $V_?$ fixed by the inertia group at $p$. By (\ref{eq:dec-cohom}), in order to prove $(1)$ it suffices to show that some specialization of $\bf\kappa$ has trivial image in $\rmH^1(K,V_f(1)\ot\chi^2)$. Let 
+\[
+\kappa_{\breve{f},\breve{g}\breve{h}}:=\bfkappa\vert_{S=\mathbf{v}-1}\in\rmH^1(\Q,V_{fgh})=\rmH^1(K,V_f(1))\oplus\rmH^1(K,V_f(1)\ot\chi^2),
+\]	
+where $V_{fgh}:=V_f(1)\ot V_g\ot V_h$. As noted in \cite[p.~634]{DR2}, the Selmer group ${\rm Sel}(\bQ,V_{fgh})\subset\rmH^1(\Q,V_{fgh})$ is given by 
+\[
+{\rm Sel}(\bQ,V_{fgh})={\rm ker}\biggl( \rmH^1(\bQ,V_{fgh})\overset{\partial_p\circ{\rm loc}_p}\rightarrow \rmH^1(\bQ_p,V_f^-(1)\otimes V_{g}\ot V_h)\biggr),
+\]
+where $\partial_p$ %:\rmH^1(\bQ_p,V_{fgh})\rightarrow\rmH^1(\bQ_p,V_f^-(1)\otimes V_g\ot V_h)$ 
+is the natural map induced by the projection $V_f\twoheadrightarrow V_f^-:=V_f/F^0V_f$, and so
+\begin{equation}\label{eq:Sel-dec}
+{\rm Sel}(\bQ,V_{fgh})={\rm Sel}(K,V_f(1))\oplus{\rm Sel}(K,V_f(1)\ot\chi^2).
+\end{equation}
+The implications 
+$L(f\ot g\ot h,1)=0\Rightarrow\kappa_{\breve{f},\breve{g}\breve{h}}\in{\rm Sel}(\bQ,V_{fgh})$ and $L(f/K\ot\chi^2,1)\neq 0\Rightarrow{\rm Sel}(K,V_f(1)\ot\chi^2)=0$, which follow from \cite[Thm.~C]{DR2} and %\cite[Cor.~4]{bdIMC} (see also 
+\cite[Thm.~1]{ChHs2}, respectively, thus yield assertion (1).
+
+We proceed to prove (2). We know that the local class $\loc_p(\bfkappa)$ belongs to $\rmH^1(\Qp,F^+\mathbb{V}_{f\bfg\bfh}^\dagger)$, where
+\begin{align*}
+&F^+\mathbb{V}_{f\bfg\bfh}^\dagger:=\left(F^0V_f(1)\ot F^0V_{\bfg}\ot V_{\bfh}+F^0V_f(1)\ot V_{\bfg}\ot F^0V_{\bfh}+V_f(1)\ot F^0V_{\bfg}\ot F^0V_{\bfh}\right)\ot\cX^{-1}\end{align*}
+is a rank four subspace of $\mathbb{V}_{f\bfg\bfh}^\dagger$ (see \cite[Cor.~2.3]{DR2}). In our case where $(\bfg,\bfh)=(\boldsymbol{\theta}_{\chi},\boldsymbol{\theta}_{\chi^{-1}})$, we have
+\[F^+\mathbb{V}_{f\bfg\bfh}^\dagger=V_f(1)\ot \Psi_T^{1-c}+F^0V_f(1)\ot(\chi^{2}\oplus\chi^{-2}),\]
+where $\Psi_T$ is viewed as a character of $G_{\Qp}$ via the embedding $K\hookto \Qp$ induced by $\frakp$. From part (1) of the lemma, it follows that 
+%For any $x\in\mathfrak{X}_{\cR}^+$ of weight $k_x\geqslant 2$, we have $\bfg_x=\theta_{\chi\psi_x^{-1}}$ and $\bfh_x=\theta_{\chi^{-1}\psi_x^{-1}}$, where $\psi_x:=\Psi_T|_{T=x}$ is a $p$-adic character satisfying $\psi_x(\rec_{K_p}(z_\frakp,z_{\bar\frakp}))=z_{\frakp}^{k_x}$ for $(z_\frakp,z_{\bar\frakp})\in \cO_{K_\frakp}^\times\oplus \cO_{K_{\bar\frakp}}^\times$. Then we have
+%\[F^0V_{\bfg_x}=\Qp \chi^c\psi_x^{-c};\quad F^0V_{\bfh_x}=\Qp\chi^{-c}\psi_x^{-c},\] and
+%\[
+%F^0\mathbb{V}_{f\bfg_x\bfh_x}^\dagger=V_f(1)\ot\psi_x^{1-c}+F^0V_f(1)\ot \chi^{1-c}+F^0V_f(1)\ot \chi^{1-c}. \]
+%Since as seen above we have $\kappa(\breve{f},\breve{\bfg}\breve{\bfh})_x\in \rmH^1(\Q,V_f(1)\ot\Ind_K^\Q\psi_x^{1-c})\oplus \rmH^1_{\rm fin}(K,V_f(1)\ot\chi^{1-c})$ with $\rmH^1_{\rm fin}(K,V_f(1)\ot\chi^{1-c})=\stt{0}$, setting and letting $x$ vary this implies that 
+\begin{align*}\loc_p(\bfkappa)&=(\loc_{\frakp}(\bfkappa),\loc_{\frakp}(\overline{\bfkappa}))\in \rmH^1(K_\frakp,V_f(1)\ot \Psi_T^{1-c})\oplus\stt{0}\\
+&\subset \rmH^1(K_\frakp,V_f(1)\ot \Psi_T^{1-c})\oplus  \rmH^1(K_\frakp,V_f(1)\ot\Psi_T^{c-1})=\rmH^1(\Qp,V_f(1)\ot\Ind_K^\Q\Psi_T^{1-c}).
+%&\stackrel{(1,\Ad(c))}\iso\wh\rmH^1(K_{\infty,\frakp},V_f(1))\oplus\wh\rmH^1(K_{\infty,\bar\frakp},V_f(1)), 
+\end{align*}
+We thus conclude that $\loc_{\frakp}(\ol{\bfkappa})=0$, and hence $\loc_{\ol{\frakp}}(\bfkappa)=0$. 
+\end{proof}
+
+
+%In particular, we have $a=-1$ in the notation of $\S\ref{subsec:Gal}$ and we consider the subquotient $\mathbb{V}_{f,\bfg\bfh}^f$ of the critical twist (\ref{eq:crit}), as well as its old variants $\mathbb{V}_{f,\bfg\bfh}^f(N)$, where we may take $N={\rm lcm}(N_f,C)$.
+
+%Every triple of test vectors $\breve{\boldsymbol{F}}=(\breve{f},\breve{\bfg},\breve{\bfh})$  
+%defines a Galois-equivariant projection
+%\[
+%\rmH^1(F,\bV^f_{f,{\bfg\bfh}}(N))\longrightarrow %\rmH^1(F,\bV^f_{f,{\bfg\bfh}})\iso\rmH^1(F,\cR(\psi_f\varepsilon_{\rm cyc}\chi_\cR\psi_{\bfg}^{-1}\psi_{\bfh}^{-1})).
+%\] 
+%Since by the construction of the CM Hida families $\bfg$, $\bfh$ in \cite[\S{8.3}]{hsieh-triple} we have $\chi_\cR\psi_{\bfg}^{-1}\psi_{\bfh}^{-1}=\kappa_\Lambda$, combined with Shapiro's lemma this yields an $\cR$-linear map
+%\[
+%{\rm %pr}_{\breve{\boldsymbol{F}}}:\rmH^1(F,\bV^f_{f,{\bfg\bfh}}(N))\longrightarrow\wideha%t\rmH^1(F_\infty,V_f^+).
+%\]
+
+%Letting $\mathcal{L}_{\breve{\boldsymbol{F}}}$ be the $\cR$-linear map defined by the composition of ${\rm pr}_{\breve{\boldsymbol{F}}}$ and the Coleman map
+%\[
+%\COL_{g}^\ep\colon \wh\rmH^1(F_\infty,V)\longto \bfD(V)\ot F\ot\sH_{1,\Qp}
+%\]
+%in $(\ref{eq:def-L})$, the result follows from Theorem~\ref{thm:kobayashi}.
+
+
+%\begin{thm}
+%For any choice of $\Lambda$-adic test vectors %$(\breve{\bff},\breve{\bfg},\breve{\bfh})$ the equality 
+%\[
+%\left\langle\mathcal{L}_{\bff}^{\bfg\bfh}(\kappa_p^f(\bff,\bfg,\bfh)),\eta_{\breve{\mathbf{f}}^*}\otimes\omega_{\breve{\mathbf{g}}^*}\otimes\omega_{\breve{\mathbf{h}}^*}\right\rangle=\mathscr{L}_p^f(\breve{\bff},\breve{\bfg},\breve{\bfh})
+%\]
+%holds in $\mathcal{Q}_{\bff,\bfg\bfh}$.
+%\end{thm}
+
+%\begin{proof}
+%This is \cite[Thm.~A]{BSV-diag} and \cite[Thm.~3.30]{DR3}.
+%\end{proof}
+
+From now on, assume that $f^\circ\in S_2(N_f)$ is the newform corresponding to an elliptic curve $E/\bQ$ with good ordinary reduction at $p$. In particular, $V_f(1)\iso V_pE$, and under the conditions in Lemma~\ref{lem:ERL}
+we have the class $\kappa(\breve{f},\breve{\bfg}\breve{\bfh})\in\widehat{\rmH}^1(K_\infty,V_pE\ot L)$. 
+
+%Recall that we assume $p=\pp\overline{\pp}$ splits in $K$ and let $F=H_{\mathfrak{P}}$ be the completion of the Hilbert class field of $K$ at a prime $\mathfrak{P}$ above $\pp$. 
+%If $p$ does not divide the class number of $K$, then $\pp$ is totally ramified in $K_\infty^-/K$, and by the discussion in $\S\ref{subsec:applic}$ the restriction
+%\[
+%\kappa_\pp(\breve{f},\breve{\bfg}\breve{\bfh}):={\rm res}_\pp(\kappa(\breve{f},\breve{\bfg}\breve{\bfh}))\in\widehat{\rmH}^1(F_\infty,V_pE)
+%\]
+%defines a class over the Lubin--Tate $\Z_p$-extension %$F_\infty/F=K_{\infty,\pp}^-/K_\pp$. 
+
+The following key theorem is a variant of the ``explicit reciprocity law'' of \cite[Thm.~5.3]{DR2} in our setting in terms of the Coleman map constructed in $\ref{subsec:Col}$.
+
+\begin{thm}[Darmon--Rotger]
+\label{thm:DR-erl}
+%There exists a class 
+%$\kappa(f,{\bfg\bfh})\in\rmH^1(\bQ,\bV^\da_{f,{\bfg\bfh}}(N))$ with 
+%\begin{equation}\label{eq:p-fin}
+%{\rm res}_p(\kappa(f,{\bfg\bfh}))\in {\rm im}\left\{\rmH^1(\bQ_p,\mathscr{F}^2\bV^\da_{f,{\bfg\bfh}}(N))\rightarrow\rmH^1(\bQ_p,\bV^\da_{f,{\bfg\bfh}}(N))\right\} 
+%\end{equation}
+%such that letting $\kappa_p^f(f,{\bfg\bfh})\in %\rmH^1(\bQ_p,\bV^f_{f,{\bfg\bfh}}(N))$ be the image of ${\rm res}_p(\kappa_p(f,{\bfg\bfh}))$ 
+%under the map induced by the projection $\mathscr{F}^2\bV_{f,{\bfg\bfh}}^\dagger(N)
+%\twoheadrightarrow\bV^{f}_{f,{\bfg\bfh}}(N)$ we have 
+%
+Assume that $L(f\ot g\ot h,1)=0$ and that $L(f/K\ot\chi^2,1)\neq 0$.  
+Then ${\rm loc}_{\overline\pp}(\kappa(\breve{f}^\star,\breve{\bfg}^\star\breve{\bfh}^\star))=0$ and
+\begin{equation}\label{eq:ERL}
+\mathscr{L}_p^f(\breve{f}^\star,{\breve{\bfg}^\star\breve{\bfh}^\star})
+=\alpha_p/2\cdot(1-\alpha_p^{-1}a_p(\bfg)a_p(\bfh)^{-1})\cdot
+\COL^\eta({\rm loc}_\pp(\kappa(\breve{f}^\star,\breve{\bfg}^\star\breve{\bfh}^\star))),
+\end{equation}
+where $\breve{\boldsymbol{F}}^\star=(\breve{f}^\star,\breve{\bfg}^\star,\breve{\bfh}^\star)$ is the triple of test vectors from Theorem~\ref{thm:triple-L}. 
+\end{thm}
+
+\begin{proof}
+The first claim is immediate from Lemma~\ref{lem:ERL}. For the proof of the second, we begin by briefly recalling from \cite[\S{1}]{DR2} 
+the construction of the class $\kappa(f,{\bfg\bfh})$ in $(\ref{eq:1.15})$. In the following, all references are to \cite{DR2} unless otherwise stated.
+
+Consider the triple product of modular curves over $\Q$: 
+\[
+W_{s,s}:=X_0(Np)\times X_s\times X_s,
+\]
+where $X_0(Np)$ and $X_s$ are the classical modular curves attached to the congruence subgroups $\Gamma_0(Np)$ and $\Gamma_1(Np^s)$, respectively, and the model for the latter is the one for which the cusp $\infty$ is defined over $\bQ$. The group $G_s^{(N)}:=(\Z/Np^s\Z)^\times$ %\cong(\Z/N\Z)^\times\times(\Z/p^s\Z)^\times$ 
+acts on $X_s$ by the diamond operators $\langle a;b\rangle$ ($a\in(\Z/N\Z)^\times$, $b\in(\Z/p^s\Z)^\times$), and we let 
+\[
+W_s:=W_{s,s}/D_s 
+\]
+be the quotient of $W_{s,s}$ by the action of the subgroup $D_s\subset G_{s}^{(N)}\times G_s^{(N)}$ consisting of elements of the form $(\langle a;b\rangle,\langle a;b^{-1}\rangle)$. Let $^{\flat}\Delta_{s,s}\in{\rm CH}^2(W_{s,s})(\bQ(\zeta_{s}))$ be the class in the Chow group defined by the ``twisted diagonal cycle'' defined in (41), and let $^{\flat}\Delta_{s}\in{\rm CH}^2(W_{s})(\bQ(\zeta_{s}))$ denote its natural image under the projection ${\rm pr}_s:W_{s,s}\rightarrow W_s$. By Proposition~1.4, after applying the correspondence $\varepsilon_{s,s}$ in (47) the cycle $\Delta_{s,s}$ becomes null-homologous, and so
+\[
+\Delta_s:=\varepsilon_{s,s}(^\flat\Delta_s)\in{\rm CH}^2(W_s)_0(\Q(\zeta_{s})),
+\]
+letting $\varepsilon_{s,s}$ still denote the linear endomorphism of ${\rm CH}^2(W_{s})$ defined by the above correspondence. Let $\varepsilon_s:G_\Q\rightarrow(\Z/p^s\Z)^\times$ be the mod $p^s$ cyclotomic character, and let $X_s^\dagger$ be the twist of $X_s$ by the cocycle $\sigma\in G_\Q\mapsto\langle 1;\epsilon_s(\sigma)\rangle$. By Proposition~1.6, we may alternatively view
+\[
+\Delta_s\in{\rm CH}^2(W_s^\dagger)_0(\bQ),
+\]
+where $W_{s}^\dagger$ the quotient of $W_{s,s}^\dagger:=X_0(Np)\times X_s\times X_s^\dagger$ be a diamond action defined as before. 
+
+Consider the $p$-adic \'etale Abel--Jacobi  map
+\[
+{\rm AJ}_{\rm et}:{\rm CH}^2(W_s^\dagger)_0(\bQ)\to\rmH^1(\bQ,\rmH^3_{\rm et}({{W}_s^\dagger}_{/\Qbar},\Z_p)(2)).
+\]
+Let $e_{\rm ord}=\lim_nU_p^{n!}$ be Hida's ordinary projector. Set
+\begin{equation}\label{eq:Vss}
+V_{s,s}^{\rm ord}:=\rmH^1_{\rm et}({{X}_0(Np)}_{/\Qbar},\bZ_p)\ot e_{\rm ord}(\rmH^1({{X}_s}_{/\Qbar},\bZ_p)(1))\ot e_{\rm ord}(\rmH^1({{X}^\dagger_s}_{/\Qbar},\Z_p)(1)),
+\end{equation}
+and let $V^{\rm ord}_s:=(V_{s,s}^{\rm ord})_{D_s}$ denote the $D_s$-coinvariants. Let $\varpi_2:X_{s+1}\mapsto X_s$ be the degeneracy map given by $\tau\mapsto p\tau$ on the complex upper half plane, which naturally defines
+\begin{equation}\label{eq:deg22}
+(\varpi_{2,2})_*=(1,\varpi_2,\varpi_2)_*:V_{s+1,s+1}^{\rm ord}\to V_{s,s}^{\rm ord}.
+\end{equation}
+Let $\tilde{\kappa}_s\in\rmH^1(\Q,V_s^{\rm ord})$ denote the image of ${\rm AJ}_{\rm et}(\Delta_s)$ under the composite map
+\begin{align*}
+%{\rm CH}^2(W_s^\dagger)_0(\bQ)\xrightarrow{{\rm AJ}_{\rm et}}
+\rmH^1(\bQ,\rmH^3_{\rm et}({{W}_s^\dagger}_{/\Qbar},\Z_p)(2))&
+\overset{\varepsilon_{s,s}{\rm pr}_{s,*}^{-1}\varepsilon_{s,s}}\rightarrow
+\rmH^1(\bQ,\rmH^3_{\rm et}({{W}_s^\dagger}_{/\Qbar},\Z_p)_{D_s}(2))\\
+&\overset{(1,e_{\rm ord},e_{\rm ord}){\rm pr}_{1,1,1}}\rightarrow\rmH^1(\Q,(V_{s,s}^{\rm ord})_{D_s})=\rmH^1(\Q,V_s^{\rm ord}),
+\end{align*}
+where the first arrow is defined by Lemma~1.8, and ${\rm pr}_{1,1,1}$ is the projection onto the $(1,1,1)$-component in the K\"unneth decomposition for $H^3_{\rm et}({{W}_s^\dagger}_{/\Qbar},\Z_p)$. By Proposition~1.9, we have $(\varpi_{2,2})_*(\tilde{\kappa}_{s+1})=(1,U_p,1)(\tilde{\kappa}_s)$, 
+and hence we obtain the compatible family
+\[
+\kappa_\infty:=\varprojlim_s(1,U_p,1)^{-s}(\tilde{\kappa}_s)\in\rm H^1(\Q,\mathbb{V}_\infty^{\rm ord}),\quad\textrm{where}\;\mathbb{V}_\infty^{\rm ord}:=\varprojlim_{s}V_s^{\rm ord},
+\]
+with limit with respect to the maps induced by $(\ref{eq:deg22})$. The triple $(f,\bfg,\bfh)$ defines a natural projection $\varpi_{f,\bfg,\bfh}:\mathbb{V}_\infty^{\rm ord}\rightarrow\mathbb{V}_{f,\bfg\bfh}^\dagger(N)$, and following Definition~1.15 one sets
+\[
+\kappa(f,\bfg\bfh):=\varpi_{f,\bfg\bfh}(\kappa_\infty)\in \rmH^1(\Q,\mathbb{V}_{f,\bfg\bfh}^\dagger(N)); 
+\]
+%The proof that its restriction at $p$ satisfies $(\ref{eq:p-fin})$ in the theorem is given in Corollary~2.3.
+this is the class in $(\ref{eq:1.15})$. Now, to prove the equality (\ref{eq:ERL}) in the theorem, it suffices to show that both sides agree at infinitely many points. Let $x\in\mathfrak{X}_\cR^+$ have weight $2$ with $\zeta:=\epsilon_x(1+p)\in\mu_{p^\infty}$ a primitive $p^s$-th root of unity, and set
+\[
+\kappa(f,\bfg_x\bfh_x):=\kappa(f,\bfg\bfh)\vert_{T=\zeta\mathbf{v}-1}.
+\]  
+Directly from the definitions (\emph{cf.} Proposition~2.5), we have
+\begin{equation}\label{eq:control}
+\kappa(f,\bfg_x\bfh_x)=a_p(\bfg_x)^{-s}\cdot\varpi_{f,\bfg_x,\bfh_x}({\rm AJ}_{\rm et}(\Delta_s))\in\rmH^1(\bQ,V_{f\bfg_x\bfh_x}(N)),
+\end{equation}
+where $V_{f\bfg_x\bfh_x}(N)$ is the $(f,\bfg_x,\bfh_x)$-isotypic component of $(\ref{eq:Vss})$, and $\varpi_{f,\bfg_x,\bfh_x}$ is the projection to that component. By Corollary~2.3 and (77), the image of $\kappa(f,\bfg_x\bfh_x)$ in the local cohomology group $\rmH^1(\bQ_p(\zeta),V_{f\bfg_x\bfh_x}(N))$ lands in the Bloch--Kato finite subspace $\rmH_{\rm fin}^1(\bQ_p(\zeta),V_{f\bfg_x\bfh_x}(N))\subset\rmH^1(\bQ,V_{f\bfg_x\bfh_x}(N))$, and so we may consider the image $\log_p(\kappa(f,\bfg_x\bfh_x))$ of this restriction under the Bloch--Kato logarithm map
+\[
+\log_p:\rmH_{\rm fin}^1(\bQ_p(\zeta),V_{f\bfg_x\bfh_x}(N))\to({\rm Fil}^0D_{f\bfg_x\bfh_x}(N))^\vee,
+\]
+where $D_{f\bfg_x\bfh_x}(N):=(B_{\rm cris}\otimes V_{f\bfg_x\bfh_x}(N))^{G_{\bQ_p(\zeta)}}$, and the dual is with respect to the de Rham pairing $\langle\;,\;\rangle_{\rm dR}$. By the de Rham comparison isomorphism, %\cite{faltings-st}, 
+we have
+\[
+D_{f\bfg_x\bfh_x}(N)\iso\rmH^1_{\rm dR}(X_0(Np)_{/\Q_p(\zeta)})[f]\times
+\rmH^1_{\rm dR}({X_s}_{/\Q_p(\zeta)})(1)[\bfg_x]\times\rmH^1_{\rm dR}({X_s}_{/\Q_p(\zeta)})(1)[\bfh_x].
+\]
+As in p.~639, attached to the test vectors $(\breve{f},\breve{\bfg}_x,\breve{\bfh}_x)$ one
+has the de Rham classes $(\eta_{\breve{f}^*}^\circ, \omega_{\breve{\bfg}_x}^\circ,\omega_{\breve{\bfh}_x}^\circ)$, 
+%which define a class $\eta_{\breve{f}^*}^\circ\otimes\omega_{\breve{\bfg}_x}^\circ\otimes\omega_{\breve{\bfh}_x}^\circ\in\rmH^1_{\rm dR}({W_{s,s}^\dagger}_{/\bQ_p(\zeta)})=\rmH^1_{\rm dR}({W_{s,s}^\dagger}_{/\bQ_p(\zeta)})$ descending to $\eta_{\breve{f}^*}^\circ\otimes\omega_{\breve{\bfg}_x}^\circ\omega_{\breve{\bfh}_x}^\circ\in\rmH^1_{\rm dR}({W_{s}}_{/\bQ_p(\zeta)})$
+and comparing Proposition~2.10 and Corollary~2.11 we deduce from $(\ref{eq:control})$ that 
+\begin{equation}\label{eq:4.14}
+\begin{split}
+\langle\log_p(\kappa(f,\bfg_x\bfh_x)),\eta_{\breve{f}^*}^\circ\otimes\omega_{\breve{\bfg}_x}^\circ\omega_{\breve{\bfh}_x}^\circ\rangle_{\rm dR}
+&=a_p(\bfg_x)^{-s}\langle{\rm AJ}_p(\Delta_s),\eta_{\breve{f}^*}^\circ\otimes\omega_{\breve{\bfg}_x}^\circ\omega_{\breve{\bfh}_x}^\circ\rangle_{\rm dR}\\
+&=\mathcal{E}(f,\bfg_x,\bfh_x)
+\cdot\mathfrak{g}(\epsilon_x)\cdot\alpha_p^{s-1}a_p({\bfg_x})^{-s}a_p(\bfh_x)^{-s}\cdot\breve{f}^*(\breve{\bfg}_x\breve{H}^\iota_x),\nonumber
+\end{split}
+\end{equation}
+where $\breve{H}_x^\iota=d^{-1}\breve{\bfh}_x^\iota$ is the primitive of $\breve{\bfh}_x^\iota$ given by part (3) of Corollary~4.5, and $\mathcal{E}(f,\bfg_x,\bfh_x)=-2(1-\alpha_p^{-1}a_p(\bfg_x)a_p(\bfh_x)^{-1})^{-1}$. Consider the formal $q$-expansion
+\[
+\breve{\boldsymbol{H}}^\iota(q):=\sum_{p\nmid n}\langle n^{-1}\rangle a_n(\breve{\bfh})q^n.
+\]
+Taking $(\breve{f},\breve{\bfg},\breve{\bfh})$ to be the test vectors $\breve{\boldsymbol{F}}^\star$ from Theorem~\ref{thm:triple-L} above, the construction in \cite[\S{3.6}]{hsieh-triple} yields $\mathscr{L}_p^f(\breve{f},\breve{\bfg}\breve{\bfh})=\breve{f}^*(\breve{\bfg}\breve{\boldsymbol{H}}^\iota)$. Since by construction $\breve{\boldsymbol{H}}^\iota$ specializes at $x$ to $\breve{H}_x^\iota$, we thus see as in the proof of Theorem~4.16 that
+\begin{equation}\label{eq:an}
+\langle\log_p(\kappa(f,\bfg_x\bfh_x)),\eta_{\breve{f}^*}^\circ\otimes\omega_{\breve{\bfg}_x}^\circ\omega_{\breve{\bfh}_x}^\circ\rangle_{\rm dR}
+=\mathcal{E}(f,\bfg_x,\bfh_x)
+\cdot\mathfrak{g}(\epsilon_x)\cdot\alpha_p^{s-1}a_p(\bfg_x)^{-s}a_p(\bfh_x)^{-s}\cdot\mathscr{L}_p^f(\breve{f},\breve{\bfg}\breve{\bfh})(x).
+\end{equation}
+
+On the other hand, letting $\psi_x:=\Psi_T|_{T=\zeta\mathbf v-1}$, we obtain that $(\bfg_x,\bfh_x)$ is a pair of theta series attached to the characters $(\chi\psi^{-1}_x,\chi^{-1}\psi_x^{-1})$ of $G_K$ with $a_p(\bfg_x)=\chi\psi^{-1}_x(\sigma_{\ol{\frakp}})$ and $a_p(\bfh_x)=\chi^{-1}\psi^{-1}_x(\sigma_{\ol{\frakp}})$.  Moreover, we have 
+\[\ep_x|_{G_{\Qp}}=\psi_x^{1+c}|_{G_{K_\frakp}}\cdot \varepsilon_{\rm cyc}^{-1};\quad 
+\psi_x^{c-1}=\phi_x\breve\varepsilon_\cF^{-1}
+\] 
+for some finite order character $\phi_x$ of ${\rm Gal}(F_\infty/\Qp)$, viewing the character in the left-hand side of this equality as character on ${\rm Gal}(F_\infty/F)$ by composition with ${\rm Gal}(F_\infty/F)
+\subset{\rm Gal}(F_\infty/\Q_p)\twoheadrightarrow{\rm Gal}(K_{\infty,\pp}/K_\pp)\subset\Gamma_\infty$. 
+Setting $\eta=\eta_{\breve{f}^*}^\circ\ot t^{-1}$ and  $\mathbf{z}_x=\loc_\pp(\kappa(\breve{f}^\star,\breve{\bfg}^\star\breve{\bfh}^\star))_x$, we thus see that 
+\begin{equation}\label{eq:al}
+\begin{split}
+\langle\log_p(\kappa(f,\bfg_x\bfh_x)),\eta_{\breve{f}^*}^\circ\otimes\omega_{\breve{\bfg}_x}^\circ\omega_{\breve{\bfh}_x}^\circ\rangle_{\rm dR}
+&=\langle\log_p(\mathbf{z}_{x})\otimes t,\eta\rangle_{\rm dR}\\
+&=\mathfrak{g}(\epsilon_x)\cdot\alpha_p^sa_p(\bfg_x)^{-s}a_p(\bfh_x)^{-s}\cdot{\rm Col}^\eta(\mathbf{z}_x)(\psi_x^{c-1}),
+\end{split}
+\end{equation}
+using Theorem~\ref{thm:kobayashi} with $j=-1$ for the last equality. Comparing $(\ref{eq:an})$ with $(\ref{eq:al})$ and letting $s$ vary, the result follows.
+\end{proof}
+
+%\begin{rem}
+%In recent work, Darmon--Rotger \cite{DR3} and Bertolini--Seveso--Venerucci \cite{BSV-diag} have obtained a three-variable extension of the results of Theorem~\ref{thm:DR-erl}, relating a three-variable cohomology class $\kappa(\bff,\bfg,\bfh)$ attached to a triple of Hida families to the three-variable 
+%$p$-adic triple product  $L$-function constructed in \cite{hsieh-triple}. However,  
+%the one-variable results of \cite{DR2} will suffice for our purposes in this paper. 
+%\end{rem}
+
+%$\mathbf{z}_{\breve{\boldsymbol{F}}}$:
+%The following theorem gives a Euler system construction of $\Theta_{f/K}(T)$ %%\in\cO\dBr{T}$ of Theorem~\ref{thm:BD-theta} 
+%from a $p$-adic family of diagonal cycles.
+
+We can now immediately deduce the following key cohomological construction of $\Theta_{f/K}$:
+
+\begin{thm}\label{thm:theta-Euler}
+	With notations and assumptions as in Theorem~\ref{thm:DR-erl}, we have
+	\[
+\COL^\eta({\rm loc}_\pp(\kappa(\breve{f}^\star,\breve{\bfg}^\star\breve{\bfh}^\star)))=\pm \Psi_T^{c-1}(\sigma_{\mathfrak{N}^+})\cdot\Theta_{f/K}(T)\cdot \sqrt{L^{\rm alg}(E/K\otimes\chi^2,1)}\cdot \frac{2C_{f,\chi}}{\al_p(1-\al_p^{-1}\chi(\ol{\frakp})^2)},
+	\]
+	where $C_{f,\chi}\in K(\chi,\al_p)^\x$ is the non-zero algebraic number as in Proposition~\ref{prop:factor}. 
+\end{thm}
+\begin{proof}Note that $a_p(\bfg)a_p(\bfh)^{-1}=\chi(\ol{\frakp})^2$. The theorem thus follows immediately from Proposition~\ref{prop:factor} and Theorem~\ref{thm:DR-erl}. 
+%Let $\mathcal{E}(f,\bfg,\bfh):=\alpha_f/2\cdot(1-\alpha_f^{-1}a_p(\bfg)a_p(\bfh)^{-1})$. 
+\end{proof}
+%the non-vanishing result of \cite[Thm.~D]{ChHs1}.
+
+\subsection{Generalized Kato classes}
+
+Set $\alpha=\chi(\overline{\pp})$, %$\beta:=\chi(\pp)$, 
+and denote by $(g_\alpha, h_{\alpha^{-1}})$ the
+weight $1$ forms obtained by specializing the Hida families $(\bfg, \bfh)$ at $S=\mathbf{v}-1$. Thus $g_\alpha$ (resp. $h_{\alpha^{-1}}$) is the $p$-stabilization of the theta series $g=\theta_\chi$ (resp. $h=\theta_{\chi^{-1}}$) having   $U_p$-eigenvalue $\alpha$ (resp. $\alpha^{-1}$). 
+%Since $\mathbb{V}_{f,\bfg\bfh}^\dagger(N)$ has coefficients in $\cR=\cO\dBr{S}$, 
+By specialization, the $\cO\dBr{S}$-adic class in $(\ref{eq:prF})$ yields the class
+\begin{equation}\label{eq:aa}
+\kappa(f,g_\alpha,h_{\alpha^{-1}}):=\kappa(\breve{f},{\breve{\bfg}\breve{\bfh}})\vert_{S=\mathbf{v}-1}\in \rmH^1(\bQ,V_{fgh}),\nonumber
+\end{equation}
+where $V_{fgh}:=V_f\otimes V_g\otimes V_h$. Setting $\beta=\chi(\pp)$ and alternatively changing the roles of $\pp$ and $\overline{\pp}$ in the construction $\bfg$ and $\bfh$ we thus obtain the four %(a priori distint) 
+\emph{generalized Kato classes} %of Darmon--Rotger:
+\begin{equation}\label{eq:gen-Kato}
+\kappa(f,g_\alpha,h_{\alpha^{-1}}),\;\kappa(f,g_\alpha,h_{\beta^{-1}}),\;
+\kappa(f,g_\beta,h_{\alpha^{-1}}),\;\kappa(f,g_\beta,h_{\beta^{-1}})\in\rmH^1(\bQ,V_{fgh}).
+\end{equation}
+
+%As explained in \cite[p.~634]{DR2}, 
+From now on, we assume that $\alpha\neq\pm{1}$, so that the four classes $(\ref{eq:gen-Kato})$ are \emph{a priori} distinct. 
+%The action of a Frobenius element at $p$ then gives the eigenspace decompositions $V_g=V_g^{\alpha}\oplus V_{g}^\beta$ and $V_h=V_h^{\alpha^{-1}}\oplus V_h^{\beta^{-1}}$, yielding the decomposition
+%\[
+%V_{gh}:=V_g\otimes V_h=V_{gh}^{\alpha\alpha^{-1}}\oplus %V_{gh}^{\alpha\beta^{-1}}\oplus V_{gh}^{\beta\alpha^{-1}}\oplus %V_{gh}^{\beta\beta^{-1}}.
+%\]
+%of $V_{gh}:=V_g\otimes V_h$. 
+%
+%Assume now 
+Recall that $f$ is the $p$-stabilization of the newform associated to an elliptic curve $E/\bQ$, 
+so that %$L(f,s)=L(E,s)$ and 
+$V_f(1)\simeq V_pE$, and %as in the Introduction 
+let $\kappa_{\alpha,\alpha^{-1}}, \kappa_{\alpha,\beta^{-1}}, \kappa_{\beta,\alpha^{-1}}, \kappa_{\beta,\beta^{-1}}\in
+%\rmH^1(\bQ,{\rm Ind}_{K}^\Q\mathds{1}(Np))\cong
+\rmH^1(K,V_pE\otimes L)$ be the image of the classes $(\ref{eq:gen-Kato})$ under the map $\rmH^1(\bQ,V_{fgh})\rightarrow\rmH^1(K,V_pE\otimes L)$ induced by $(\ref{eq:triple})$. % (with $V_f$ in place of $V_pE$).
+
+\begin{cor}\label{cor:DR-erl}
+Assume that $L(E/K,1)=0$ and that $L(f/K\ot\chi^2,1)\neq 0$. Then:
+\begin{enumerate} 
+\item $\kappa_{\alpha,\alpha^{-1}}, \kappa_{\beta,\beta^{-1}}\in\Sel(K,V_pE\ot L)$. 
+\item $\kappa_{\alpha,\beta^{-1}}=\kappa_{\beta,\alpha^{-1}}=0$.
+\end{enumerate}
+\end{cor}
+
+\begin{proof}
+By the factorization $(\ref{eq:factorL})$, the inclusions in part $(1)$ follow from the proof of Lemma~\ref{lem:ERL}. To see part $(2)$, we make use of the $3$-variable generalized Kato class 
+\[
+\bfkappa:=\bfkappa(\bff,\bfg,\bfh')(S_1,S_2,S_2) \in\rmH^1(\bQ,\mathbb{V}_{\bff\bfg\bfh'}^\dagger)
+\]
+defined in \cite[\S 3.7 (119)]{DR3} attached to the triple $\bff=\bff(S_1)$, $\bfg=\boldsymbol{\theta}_{\chi}(S_2)$ and $\bfh'=\boldsymbol{\theta}_{\chi}(S_3)$. Thus $\kappa(f,g_\alpha,h_{\beta^{-1}})$ is the specialization $\bfkappa((1+p)^2-1,\mathbf{v}-1,\mathbf{v}-1)$. Let \[\bfkappa':=\bfkappa((1+p)^2-1,\mathbf v(1+T)-1,\mathbf v(1+T)^{-1}-1)\in\rmH^1(\Q,\mathbb V_{f\bfg\bfh'}^\dagger),\] 
+where $\mathbb V_{f\bfg\bfh'}^\dagger\iso V_pE\ot\bigl(\Ind_K^\Q\chi^2\oplus \Ind_K^\Q\Psi_T^{1-c}\bigr)$. 
+%Similarly 
+As in Lemma~\ref{lem:ERL}, by \cite[Prop.~3.28]{DR3} the class $\loc_p(\bfkappa')$ belongs to $\rmH^1(\Q_p,F^+\mathbb{V}_{f\bfg\bfh'}^\dagger)$, where
+\[ 
+F^+\mathbb{V}_{f\bfg\bfh'}^\dagger=V_pE\ot\chi^{-2} + F^0V_pE\ot(\Psi^{1-c}_{T}\oplus \Psi^{1-c}_{T}).
+\]
+It follows that the projection $\bfkappa'_V$ of $\bfkappa'$ into $\wh{\rmH}^1(K_\infty,V_pE)$ is crystalline at $p$, and hence $\bfkappa'_V$ is a Selmer class for $V_pE$ over the anticyclotomic $\bZ_p$-extension $K_\infty/K$. Since the space of such universal norms is trivial by Cornut--Vatsal \cite{CV-doc} (the sign of $E/K$ is $+1$ in our case), this shows that  $\bfkappa'_V=0$ and therefore $\kappa(f,g_\alpha,h_{\beta^{-1}})=\kappa_{\alpha,\beta^{-1}}=0$. The vanishing of $\kappa_{\beta,\alpha^{-1}}$ is shown in the same manner.
+\end{proof}
+
+%\subsection{Darmon--Rotger's conjecture: special case}
+
+%Let 
+%\[
+%\alpha_g=\psi(\pp),\; \beta_g=\psi(\overline{\pp}),
+%\; \alpha_h=\psi^{-1}(\pp), \;\beta_h=\psi^{-1}(\overline{\pp})
+%\] 
+%be the roots for the $p$-th Hecke polynomials of $g$ and $h$, %respectively. 
+
+%\begin{prop}\label{prop:ab}
+%Assume that $L(E^K,1)\neq 0$ and that $L(E/K,\psi^2,1)\neq 0$. 
+%Then the classes 
+%$\kappa_p(f,g_\alpha,h_\beta)$ and $\kappa_p(f,g_\beta,h_\alpha)$ both %land in the kernel of the $p$-adic logarithm map
+%\[
+%\log_p:(E(H_p)\otimes V_{gh})^{G_{\bQ_p}}\longrightarrow
+%(H_p\otimes V_{gh})^{G_{\bQ_p}},
+%\] 
+%where $V_{gh}:=V_g\otimes V_h$.
+%\end{prop}
+
+%\begin{proof}
+%Clearly, it suffices to show the result for %$\kappa_p(f,g_\alpha,h_\beta)$. 
+%Since $\psi^2\neq\mathds{1}$, the action of ${\rm Fr}_p$ induces canonical decompositions $V_g=V_g^{\alpha_g}\oplus V_{g}^{\beta_g}$ and $V_h=V_h^{\alpha_h}\oplus V_{h}^{\beta_h}$, and so 
+%\begin{equation}\label{eq:decomp-gh}
+%V_{g}\otimes V_{h}=V_{gh}^{\alpha\alpha}
+%\oplus V_{gh}^{\alpha\beta}
+%\oplus V_{gh}^{\beta\alpha}
+%\oplus V_{gh}^{\beta\beta},
+%\end{equation}
+%where $V_{gh}^{\alpha\alpha}=V_g^{\alpha_g}\otimes V_h^{\alpha_h}$, etc. %%for the ease of notation. 
+%Let $(v_{gh}^{\alpha\alpha}, v_{gh}^{\alpha\beta}, v_{gh}^{\beta\alpha}, v_{gh}^{\beta\beta})$ be a $\bQ_p$-basis for $V_{g}\otimes V_{h}$ compatible with the decomposition $(\ref{eq:decomp-gh})$, and write $\kappa_p(f,g_{\alpha},h_{\beta})$ 
+%%\in (E(H_p)\otimes V_{gh})^{{\rm Gal}(H_p/\bQ_p)}$ 
+%in the form
+%\[
+%\kappa_p(f,g_{\alpha},h_{\beta})=R_{\alpha\alpha}\otimes v_{gh}^{\beta\beta}+R_{\alpha\beta}\otimes v_{gh}^{\beta\alpha}
+%+R_{\beta\alpha}\otimes v_{gh}^{\alpha\beta}
+%+R_{\beta\beta}\otimes v_{gh}^{\alpha\alpha}
+%\]
+%with $R_{\alpha\alpha}\in E(H_p)^{{\rm Fr}_p=\alpha_g\alpha_h}$, etc. Similarly, write  
+%\[
+%\kappa_p(f,g_{\alpha},h_{\alpha})=R'_{\alpha\alpha}\otimes %v_{gh}^{\beta\beta}+R'_{\alpha\beta}\otimes v_{gh}^{\beta\alpha}
+%+R'_{\beta\alpha}\otimes v_{gh}^{\alpha\beta}
+%+R'_{\beta\beta}\otimes v_{gh}^{\alpha\alpha}
+%\]
+%with $R'_{\alpha\alpha}\in E(H_p)^{{\rm Fr}_p=\alpha_g\alpha_h}$, etc. Since $\beta_g\alpha_h=\psi^2(\overline{\pp})\neq 1$, our nonvanishing hypotheses imply that $R_{\alpha\beta}=R_{\beta\alpha}=R_{\alpha\beta}'=R_{\beta\alpha}'=0$. On the other hand, letting $\sim$ denote equality up to an element in $H_p^\times$, by \cite[Thm.~6.13]{DR2} (and [\emph{loc.cit.}, (9)] for the middle equality)  we have 
+%\[
+%\log_p(R_{\alpha\alpha})\sim
+%\mathscr{L}_p^{g_\alpha}(\breve{f},\breve{g}_\alpha^*,\breve{h}_\beta)=\mathscr{L}_p^{g_\alpha}(\breve{f},\breve{g}_\alpha^*,\breve{h}_\alpha)\sim\log_p(R'_{\alpha\beta}),
+%\] 
+%and hence $\log_p(R_{\alpha\alpha})=0$. Similarly, using the vanishing of the $v_{gh}^{\alpha\beta}$-component of $\kappa_p(f,g_\beta,h_\beta)$, we see that $\log_p(R_{\beta\beta})=0$, and the result follows.
+%\end{proof}
+
+%\begin{rem}
+%In contrast to what we have just shown in the proof of Proposition~\ref{prop:ab}, it seems that the results of \cite{DR2} do not directly imply the vanishing of the images of the other two generalized Kato classes, i.e., $\kappa_p(f,g_\alpha,h_\alpha)$ and $\kappa_p(f,g_\beta,h_\beta)$, under $\log_p$. However, this will be a consequence of our main result. 
+%\end{rem}
+
+%\section{Generalised Kato classes}
+
+%\subsection{The elliptic Stark conjecture}
+
+%to the extent where we can see that $\log_p(\kappa)=0$ amounts to the predicted equality $0=0$ in the relevant rank $(2,0)$ case of Conjecture ES. 
+
+%\subsection{A conjecture of Darmon--Rotger}

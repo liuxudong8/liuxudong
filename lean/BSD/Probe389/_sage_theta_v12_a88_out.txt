@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/sage/arith/misc.py", line 2099, in inverse_mod
+    return a.inverse_mod(m)
+AttributeError: 'int' object has no attribute 'inverse_mod'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/proj2/BSD/Probe389/_sage_theta_v12_fvalue.sage.py", line 123, in <module>
+    alpha_inv_n1 = pow(inverse_mod(alpha, mod121), _sage_const_3 , mod121)
+  File "/usr/lib/python3/dist-packages/sage/arith/misc.py", line 2101, in inverse_mod
+    return Integer(a).inverse_mod(m)
+  File "sage/rings/integer.pyx", line 6693, in sage.rings.integer.Integer.inverse_mod (build/cythonized/sage/rings/integer.c:41629)
+ZeroDivisionError: inverse of Mod(88, 121) does not exist

@@ -1,0 +1,17 @@
+M(0) = 0 | distinct r121: 110 | distinct r11: 10 | dups consistent: True
+pari_other keys: 22
+
+--- 分布恒等式检查 (389a1, p=11, a_11=-4) ---
+r=1/121: a_p·f = 0 | Σ_m f((r+m)/11) = -1 | + f(pr) = 1 | 总和 = 0 | 成立: True
+r=1/11: a_p·f = -4 | Σ_m f((r+m)/11) = -4 | + f(pr) = 0 | 总和 = -4 | 成立: True
+
+--- L_11(T) series(11) ---
+0 + 0T^1 + 9T^2 + 9T^3 + 9T^4
+T^0: c = 0 mod 11^4 | mod 11 = 0 | 估值 v_11 ≥ 4
+T^1: c = 0 mod 11^1 | mod 11 = 0 | 估值 v_11 ≥ 1
+T^2: c = 9 mod 11^1 | mod 11 = 9 | 估值 v_11 ≥ 1
+T^3: c = 9 mod 11^1 | mod 11 = 9 | 估值 v_11 ≥ 1
+T^4: c = 9 mod 11^1 | mod 11 = 9 | 估值 v_11 ≥ 1
+
+ord_T 判定: T0 ≡ 0 mod 11^4: True | T1 ≡ 0 mod 11: True | T2 ≢ 0 mod 11: True
+结论: ord_T = 2

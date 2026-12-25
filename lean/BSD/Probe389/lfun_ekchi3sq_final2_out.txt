@@ -1,0 +1,15 @@
+  ***   Warning: new maximum stack size = 4000002048 (3814.699 Mbytes).
+  *** concat: Warning: increasing stack size to 16000000.
+  *** concat: Warning: increasing stack size to 32000000.
+  *** concat: Warning: increasing stack size to 64000000.
+  *** concat: Warning: increasing stack size to 128000000.
+#an = 120000
+checkfeq(120000)=-6
+L1(120000)=13.218154474334161867842864540066872104
+  *** lfun: Warning: #an = 60000 < 60062, results may be imprecise.
+  *** lfun: Warning: #an = 60000 < 60062, results may be imprecise.
+L1(60000)=13.218154474334161867842864540066872104
+  *** lfun: Warning: #an = 5000 < 60062, results may be imprecise.
+  *** lfun: Warning: #an = 5000 < 60062, results may be imprecise.
+L1(5000)=13.218154474334707059905796957593067856
+checkfeq eps=-1=1

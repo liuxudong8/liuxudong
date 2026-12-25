@@ -1,0 +1,369 @@
+% !TEX root = Kato.tex
+\def\rmH{{\rm H}}
+
+\subsection{Motivating question}\label{sec:motiv}
+
+Let $E$ be an elliptic curve over $\bQ$ (hence modular by \cite{BCDT}), and let $L(E,s)$ be its Hasse--Weil $L$-series. A major advance towards the Birch and Swinnerton-Dyer conjecture was the proof by Gross--Zagier \cite{GZ} and Kolyvagin \cite{kol88} of the implication 
+\begin{equation}\label{eq:BSD01}
+{\rm ord}_{s=1}L(E,s)=1\quad\Longrightarrow\quad {\rm ord}_{s=1}L(E,s)={\rm rank}_\bZ E(\bQ)
+\end{equation}
+The proof of $(\ref{eq:BSD01})$ resorts to choosing an imaginary quadratic field $K$ for which the construction of Heegner points on $E$ (over ring class extensions of $K$) becomes available and such that ${\rm ord}_{s=1}L(E/K,s)=1$. By the Gross--Zagier formula, 
+%the nonvanishing of $L'(E/K,1)$ ensures that a 
+the basic Heegner point $y_K\in E(K)$ is then non-torsion, which by Kolyvagin's work implies that $E(K)$ has rank $1$. 
+%(and $\Sha(E/K)$ is finite). 
+Since $y_K$ descends to $E(\bQ)$ precisely when $L(E,s)$ vanishes to odd order at $s=1$, the above implication follows.
+
+A more recent major advance is Skinner's converse \cite{skinner} to the theorem of Gross--Zagier and Kolyvagin, taking the form of the implication 
+\begin{equation}\label{eq:skinner}
+\textrm{${\rm rank}_{\bZ}E(\bQ)=1$ and $\#\Sha(E/\bQ)[p^\infty]<\infty$}\quad\Longrightarrow\quad{\rm ord}_{s=1}L(E,s)=1
+\end{equation}
+for certain primes $p$ of good ordinary reduction for $E$. 
+The proof of $(\ref{eq:skinner})$ uses progress \cite{wanIMC} towards an Iwasawa main conjecture over an auxiliary imaginary quadratic field $K$ as before, which under the hypotheses of $(\ref{eq:skinner})$ implies  $y_K\notin E(\bQ)_{\rm tors}$ by the $p$-adic Gross--Zagier formula of \cite{bdp1}, yielding the conclusion by the classical Gross--Zagier formula.
+
+It is natural to wonder about the extension of these results for elliptic curves $E/\bQ$ of rank $2$. Since a stumbling block in this setting is the lack of a systematic construction of algebraic points on $E$ playing the role of Heegner points, a most urgent question to ask might be the following:
+
+\begin{question}\label{motive}
+Let $E$ be an elliptic curve over $\bQ$ of rank $2$, and choose an imaginary quadratic field $K$ with 
+\begin{equation}\label{eq:ran-K}
+{\rm ord}_{s=1}L(E/K,s)={\rm ord}_{s=1}L(E,s)=2. 
+\end{equation}
+%Can one use $K$ to produce canonical non-torsion points in $E(\bQ)$? Or at least, 
+Can one use $K$ to produce explicit \emph{nonzero} classes in the $p$-adic Selmer group ${\rm Sel}(\bQ,V_pE)$ for suitable primes $p$?	
+\end{question}
+
+Here ${\rm Sel}(\Q,V_pE)$ denotes the inverse limit under the multiplication-by-$p$ maps of the usual $p^n$-descent Selmer groups ${\rm Sel}_{p^n}(E/\bQ)\subset{\rm H}^1(\bQ,E[p^n])$ tensored with $\bQ_p$, thus sitting in the exact sequence
+\[
+0\rightarrow E(\bQ)\otimes_{\bZ}\bQ_p\rightarrow {\rm Sel}(\Q,V_pE)\rightarrow T_p\Sha(E/\Q)\otimes_{\bZ_p}\bQ_p\rightarrow 0,
+\]
+where $T_p\Sha(E/\bQ)$ %(the $p$-adic Tate module of $\Sha(E/\bQ)$) 
+should be trivial, since $\Sha(E/\bQ)$ is expected to be finite. 
+
+In this paper, for good ordinary primes $p$, we provide an affirmative answer to Question~\ref{motive}, with condition $(\ref{eq:ran-K})$ replaced by an algebraic counterpart: 
+\begin{equation}\label{eq:ralg-K}
+{\rm rank}_{\bZ}E(K)={\rm rank}_{\bZ}E(\bQ)=2\quad\textrm{and}\quad\textrm{$\#\Sha(E/\bQ)[p^\infty]<\infty$}.\nonumber
+\end{equation}
+Moreover, we prove analogues of the implications
+\[
+y_K\notin E(\bQ)_{\rm tors}\quad\Longrightarrow\quad{\rm dim}_{\bQ_p}{\rm Sel}(\bQ,V_pE)=1
+\]
+and 
+\[
+{\rm rank}_{\bZ}E(\bQ)=1\quad\textrm{and}\quad\textrm{$\#\Sha(E/\bQ)[p^\infty]<\infty$}\quad\Longrightarrow\quad y_K\notin E(\bQ)_{\rm tors}
+\]
+appearing in the course of $(\ref{eq:BSD01})$ and $(\ref{eq:skinner})$, respectively, in the rank $2$ setting, with $y_K$ replaced by certain generalized Kato classes in ${\rm Sel}(\bQ,V_pE)$. 
+%We achieve this by establishing (under mild hypotheses) the relevant cases of a recent conjecture by Darmon--Rotger.
+
+\subsection{A conjecture of Darmon--Rotger for rank $2$ elliptic curves}
+\label{subsec:DR-conj}
+
+Following their spectacular  
+work \cite{DR2} on the Birch and Swinnerton-Dyer conjecture for elliptic curves twisted by certain degree four Artin representations, Darmon--Rotger formulated in \cite{DR2.5} 
+a non-vanishing criterion for the generalized Kato classes introduced in \cite{DR2}. In this paper, we consider the special case of their conjectures concerned with elliptic curves of rank $2$.
+
+%In \cite{DR2}, Darmon--Rotger introduced the so-called \emph{generalized Kato classes}. By computing their $p$-adic logarithms, and relating them to special values of $p$-adic $L$-functions, they obtained groundbreaking results on the Selmer groups attached to elliptic curves $E/\bQ$ twisted by certain  
+
+%As above, 
+Let $E/\bQ$ be an elliptic curve of conductor $N$, and let $K$ be an imaginary quadratic field of discriminant prime to $N$. Fix a prime $p>2$ of good ordinary reduction for $E$, and assume that $p=\pp\overline{\pp}$ splits in $K$. Let 
+$\chi:G_K={\rm Gal}(\overline{\bQ}/K)\rightarrow\bC^\times$ be a ring class character of conductor prime to $Np$ with $\chi(\overline\pp)\neq\pm{1}$, and set %valued in a number field $L$. 
+%and let $\hat L$ denote the completion of the image of $L$ under a fixed embedding $\overline{\bQ}\hookrightarrow\overline{\bQ}_p$. 
+$\alpha:=\chi(\overline{\pp})$, $\beta:=\chi(\pp)$.
+
+Let $f\in S_2(\Gamma_0(N))$ be the newform associated with $E$ by modularity,  
+%by modularity \cite{Fermat-Wiles,TW,BCDT}, 
+so that $L(E,s)=L(f,s)$, 
+and let $g$ and $h$ be the weight $1$ theta series of $\chi$ and $\chi^{-1}$, respectively. 
+%and set 
+%\[
+%V_1={\rm Ind}_K^\bQ\;\chi,\quad V_2={\rm Ind}_K^\bQ\;\chi^{-1}.
+%\]
+As explained in \cite{DR2.5} (in which $g$ and $h$ can be more general weight $1$ eigenforms), attached to the triple $(f,g,h)$ and the prime $p$ one has four %(\emph{a priori} distinct) 
+\emph{generalized Kato classes}
+%\footnote{The terminology is motivated by
+%	the fact that the classes considered by Kato \cite{Kato295} can be seen as a special case of
+%	this construction when both $g$ and $h$ are taken to be Eisenstein series.}
+\begin{equation}\label{eq:4kato}
+\kappa(f,g_{\alpha},h_{\alpha^{-1}}),\;\kappa(f,g_{\alpha},h_{\beta^{-1}}),\;\kappa(f,g_{\beta},h_{\alpha^{-1}}),
+\;\kappa(f,g_{\beta},h_{\beta^{-1}})\;\in\rmH^1(\bQ,V_{fgh}),
+%\quad(V_{fgh}:=V_f\otimes V_g\otimes V_h)
+\end{equation}
+where  
+%$V_g\simeq V_1\otimes_L\hat{L}$ (resp. $V_h\simeq V_2\otimes_L\hat{L}$), for $\hat L$ the completion of the image of $L$ under a fixed embedding $\overline{\bQ}\hookrightarrow\overline{\bQ}_p$, is 
+$V_{fgh}\iso V_pE\otimes V_g\otimes V_h$ is the tensor product of the $p$-adic representations associated to $f$, $g$, and $h$. The class $\kappa(f,g_{\alpha},h_{\alpha^{-1}})$ arises as the $p$-adic limit
+\begin{equation}\label{eq:limit}
+\kappa(f,g_{\alpha},h_{\alpha^{-1}})=\lim_{\ell\to 1}\k(f,\bfg_\ell,\bfh_\ell)\nonumber
+\end{equation}
+as $(\bfg_\ell,\bfh_\ell)$ runs over the classical weight $\ell\geqslant 2$ specializations of
+Hida families $\bfg$ and $\bfh$ passing through the $p$-stabilizations %$g_{\alpha}$ and $h_{\alpha^{-1}}$ in weight $1$, where
+\[
+g_\alpha:=g(q)-\beta g(q^p),\quad h_{\alpha^{-1}}:=h(q)-\beta^{-1}h(q^p),
+\]
+in weight $1$,
+%have $U_p$-eigenvalues $\alpha$, $\alpha^{-1}$, respectively, 
+and where $\k(f,\bfg_\ell,\bfh_\ell)$ is obtained from the $p$-adic \'etale Abel--Jacobi image of certain
+higher-dimensional 
+%generalization %(for $k>2$) 
+%of the 
+%generalized 
+Gross--Kudla--Schoen diagonal
+cycles \cite{gross-kudla,gross-schoen}
+on triple products of modular curves. 
+
+One of the main results of \cite{DR2} is an explicit reciprocity law  (just stated for $\kappa(f,g_{\alpha},h_{\alpha^{-1}}$) here) of the form
+\begin{equation}\label{eq:DR-ERL}
+{\rm exp}^*({\rm res}_p(\kappa(f,g_\alpha,h_{\alpha^{-1}})))=(\textrm{nonzero constant})\cdot L(f\otimes g\otimes h,1),
+\end{equation}
+whereby the classes $(\ref{eq:4kato})$ land in the Bloch--Kato Selmer group
+${\rm Sel}(\bQ,V_{fgh})\subset\rmH^1(\bQ,V_{fgh})$ precisely when the triple product $L$-series $L(f\otimes g\otimes h,s)$ vanishes at $s=1$; the main conjecture of \cite{DR2.5} went further to predict that these %$4$ 
+classes span a \emph{non-trivial} subspace of ${\rm Sel}(\bQ,V_{fgh})$ precisely when $L(f\otimes g\otimes h,s)$ vanishes to order exactly $2$ at $s=1$. 
+
+Since for our specific $g$ and $h$ we have the factorization
+\begin{align}\label{eq:factorL}
+L(f\otimes g\otimes h,s)=L(E,s)\cdot L(E^{K},s)\cdot L(E/K,\chi^2,s),
+\end{align}
+where $E^{K}$ is the $K$-quadratic twist of $E$, arising from the decomposition
+\begin{equation}\label{eq:triple}
+V_{fgh}\iso\bigl(V_pE\otimes{\rm Ind}_K^\bQ\mathds{1}\bigr)
+\oplus\bigl(V_pE\otimes{\rm Ind}_K^\bQ\chi^2\bigr),
+\end{equation}
+the cases of the main conjecture of Darmon--Rotger concerned with elliptic curves of rank $2$  
+may be stated as follows, where we let 
+\begin{equation}\label{eq:E-kato}
+\kappa_{\alpha,\alpha^{-1}},\;\kappa_{\alpha,\beta^{-1}},\; \kappa_{\beta,\alpha^{-1}},\;\kappa_{\beta,\beta^{-1}}\in \rmH^1(\bQ,V_pE)
+\end{equation}
+be the natural image of the classes $(\ref{eq:4kato})$ under the projection $\rmH^1(\bQ,V_{fgh})\rightarrow\rmH^1(\bQ,V_pE)$. 
+%Note also that the following conjecture may be thought of as a rank $2$ analogue of Perrin-Riou's conjecture \cite{PR43} for Beilinson--Kato elements.
+
+\begin{conj}[Darmon--Rotger]\label{conj:DR-conj}
+Assume that $L(E^{K},1)$ and $L(E/K,\chi^2,1)$ are both non-zero. Then the following are equivalent:
+	\begin{itemize}
+	\item[(1)] The classes $(\ref{eq:E-kato})$ span a non-trivial subspace of ${\rm Sel}(\Q,V_pE)$.
+     \item[(2)] $\dim_{\bQ_p}{\rm Sel}(\bQ,V_pE)=2$.
+	\item[(3)] ${\rm rank}_{\bZ}E(\bQ)=2$. %and $\Sha(E/\bQ)[p^\infty]$ is finite. 
+	\item[(4)] ${\rm ord}_{s=1}L(E,s)=2$.		
+		%\item[(iii)] The classes $(\ref{eq:E-kato})$ span a non-trivial subspace of ${\rm Sel}(\bQ,V_pE)$. 
+	\end{itemize}
+%	Moreover, in that case, up to $\bQ_p^\times$:
+%	\begin{equation}\label{eq:reg}
+%	\begin{aligned}
+%	\kappa_{\alpha_g,\alpha_h}&=\log_p(Q)\cdot P-\log_p(P)\cdot Q,
+%	&&\kappa_{\alpha_g,\beta_h}=0,\\
+%	\kappa_{\beta_g,\alpha_h}&=0,
+%	&&\kappa_{\beta_g,\beta_h}=\log_p(Q)\cdot P-\log_p(P)\cdot Q,
+%	\end{aligned}
+%	\end{equation}
+%	where $(P,Q)$ is a $\bQ_p$-basis of ${\rm Sel}(\bQ,V_pE)$, and  $\log_p:{\rm Sel}(\mathbf{Q},V_pE)\rightarrow\bQ_p$ is the composition of the restriction map ${\rm res}_p:{\rm Sel}(\bQ,V_pE)\rightarrow E(\bQ_p)\otimes\bQ_p$ with the formal group logarithm $E(\bQ_p)\otimes\bQ_p\rightarrow\bQ_p$.
+\end{conj}
+
+\begin{rem}
+Of course, the equivalence of $(2)\Leftrightarrow(3)$ amounts to the finiteness of $\Sha(E/\bQ)[p^\infty]$, and the equivalence $(3)\Leftrightarrow(4)$ is the rank $2$ case of the Birch--Swinnerton-Dyer conjecture. 
+\end{rem}
+
+%The novelty of Conjecture~\ref{conj:DR-conj} is the prediction that the classes $(\ref{eq:E-kato})$ should have a bearing on the arithmetic of elliptic curves $E/\bQ$ of rank $2$. 
+
+Conjecture~\ref{conj:DR-conj} is a special case of \cite[Conj.~3.2]{DR2.5} and testing the predicted non-vanishing criterion for $(\ref{eq:E-kato})$ experimentally presented an ``interesting challenge'' at the time of its formulation (see [\emph{loc.cit.}, $\S{4.5.3}$]). As an application of the main results of this paper,  
+numerical examples supporting this conjecture will be presented in \secref{S:example}. 
+%\end{enumerate} 
+%\end{rem}
+
+%\theoremstyle{plain}
+%\newtheorem*{hypCR}{Hypothesis D}
+
+\subsection{Main results}
+
+%We keep the setting introduced in $\S\ref{subsec:DR-conj}$, and 
+Let $\bar{\rho}_{E,p}:G_\Q={\rm Gal}(\overline{\bQ}/\bQ)\rightarrow{\rm Aut}_{\mathbf{F}_p}(E[p])$ be the residual Galois representation associated to $E$, and write
+\[
+N=N^+N^-
+\] 
+with $N^+$ (resp. $N^-$) divisible only by primes which are split (resp. inert) in $K$. Consider the \emph{strict} Selmer group defined by 
+\[
+\Sel_{\rm str}(\bQ,V_pE):={\rm ker}\biggl(\Sel(\bQ,V_pE)\stackrel{{\rm log}_p}
+\rightarrow\Qp\biggr),
+\] 
+where $\log_p$
+%{\rm Sel}(\mathbf{Q},T_pE)\rightarrow\bQ_p$ denote 
+denotes the composition of the restriction map ${\rm loc}_p:{\rm Sel}(\bQ,V_pE)\rightarrow E(\bQ_p)\widehat{\otimes}\bQ_p$ with the formal group logarithm $E(\bQ_p)\widehat\otimes\bQ_p\rightarrow\bQ_p$.
+%It is obvious that $\dim_{\Qp}\Sel_{\rm str}(\bQ,V_p)\geq \dim_{\Qp}\Sel(\bQ,V_p)-1$. We certainly expect the equality to hold, but it seems a difficult problem to show $\log_p$ is a non-zero map.
+
+\begin{mainthmA}\label{thm:main}
+%Let $E/\bQ$ be an elliptic curve of conductor $N$ with ${\rm rank}_{\bZ}E(\bQ)=2$, let $p>2$ be a prime of good ordinary reduction for $E$, and let $K$ be an imaginary quadratic field of discriminant prime to $N$ in which $p$ splits. Assume that $L(E^{K},1)$ and $L(E/K,\psi,1)$ are both nonzero, that $\Sha(E/\bQ)[p^\infty]$ is finite, and that $\bar{\rho}_{E,p}$ is ramified at every prime $\ell\mid N^-$. Then the generalized Kato classes $(\ref{eq:E-kato})$ generate a non-trivial subspace of ${\rm Sel}(\bQ,V_pE)$. 	
+Assume that $L(E^{K},1)$ and $L(E/K,\chi^2,1)$ are both nonzero, and that 
+\begin{itemize}
+	\item $\bar{\rho}_{E,p}$ is irreducible,
+	\item $N^-$ is square-free,
+    \item $\bar{\rho}_{E,p}$ is ramified at every prime $q\vert N^-$.
+\end{itemize}  
+Then $\kappa_{\al,\beta^{-1}}=\kappa_{\beta,\al^{-1}}=0$ and the following statements are equivalent:
+\begin{itemize}
+	\item[(i)] The class $\kappa_{\al,\al^{-1}}$ is a non-trivial element in $\Sel(\bQ,V_pE)$.
+	\item[(ii)] ${\rm dim}_{\bQ_p}{\rm Sel}_{\rm str}(\bQ,V_pE)=1$.
+%	\item[(iii)] ${\rm dim}_{\bQ_p}{\rm Sel}(\bQ,V_pE)=2$ and $\log_p\neq 0$.
+\end{itemize}
+\end{mainthmA}	
+
+%\begin{rem}
+%The hypotheses in Theorem~A imply that $E/\bQ$ has root number $+1$, 
+%By the $p$-parity
+ %
+%The proof of Theorem~A indeed yields the following expressions for the generalized Kato classes mod $\bQ_p^\times$:
+%		\begin{equation}\label{eq:reg}
+%		\begin{aligned}
+%		\kappa_{\al,\al^{-1}}&=\log_p(Q)\cdot P-\log_p(P)\cdot Q,
+%		&&\kappa_{\alpha,\beta^{-1}}=0,\\
+%		\kappa_{\beta,\alpha^{-1}}&=0,
+%		&&\kappa_{\beta,\beta^{-1}}=\log_p(Q)\cdot P-\log_p(P)\cdot Q,
+%		\end{aligned}\nonumber
+%		\end{equation} 
+%		where $(P,Q)$ is any $\bQ_p$-basis of ${\rm Sel}(\bQ,V_pE)$.
+%		In other words, under the hypotheses of Theorem~A the classes $(\ref{eq:E-kato})$ generate 
+%		the strict Selmer group ${\rm Sel}_{\rm str}(\Q,V_pE)$, confirming a prediction made by Darmon--Rotger (see \cite[\S{4.5.3}]{DR2.5}). Moreover, we can also show that, up to algebraic multiples, the classes $\kappa_{\alpha,\alpha^{-1}}$ and $\kappa_{\beta,\beta^{-1}}$ are independent of the auxiliary choice of ring class character $\chi$.
+%\end{rem}
+
+\begin{rem}
+The hypotheses in Theorem~A imply in particular that $E$ has root number $+1$, 
+%and $N^-$ is the product of an \emph{odd} number of primes. Either of
+and either of the statements (i) or (ii) implies that $L(E,1)=0$ 
+by %\eqref{eq:DR-ERL} or 
+\cite{Kato295}. Thus the elliptic curves in Theorem~A all satisfy 
+\begin{equation}\label{eq:ran2}
+{\rm ord}_{s=1}L(E,s)\geqslant 2.
+\end{equation}
+%(and conjecturally ${\rm ord}_{s=1}L(E,s)=2$ by  Birch--Swinnerton-Dyer). 
+On the other hand, if the root number of $E$ is $+1$ and $\bar{\rho}_{E,p}$ is irreducible and ramified at some prime $q$, by \cite{bfh90} and \cite{vatsal-special} there exist infinitely many imaginary quadratic fields $K$ and ring class characters $\chi$ of prime-power conductor such that the following hold:
+\begin{itemize}
+	\item $q$ is inert in $K$,
+	\item every prime factor of $N/q$ splits in $K$,
+	\item $L(E^K,1)\neq 0$ and $L(E/K,\chi^2,1)\neq 0$.
+\end{itemize}
+Therefore, by Theorem~A the generalized Kato classes $(\ref{eq:E-kato})$ provide an explicit construction of non-trivial Selmer classes for rank $2$  elliptic curves %having a flavor similar to the Heegner 
+analogous to the construction of Heegner classes for rank $1$ elliptic curves. The tables of \secref{S:example} exhibit numerical examples satisfying the rank part of the BSD conjecture and the hypotheses of Theorem~A, yielding the first instances of non-trivial generalized Kato classes for rank $2$ elliptic curves. 
+\end{rem}
+
+\begin{rem}
+Another construction  
+of non-trivial classes in ${\rm Sel}(\bQ,V_pE)$ for elliptic curves $E/\bQ$ satisfying $(\ref{eq:ran2})$ will appear in forthcoming work by Skinner--Urban (see \cite{SU-ICM,urban-tifr}).    
+	%If $\bar{\rho}_{E,p}$ is irreducible and $\bar\rho_{E,p}$ is ramified at some prime $q$, then we can always find infinitely many $K$ and ring class characters $\chi$ of prime power conductors such that all of the hypotheses in 
+%Theorem~\ref{thm:main} are satisfied thanks to \cite{bfh90} and \cite{vatsal-special}. Therefore, 
+%By Theorem~1 the generalized Kato classes $(\ref{eq:E-kato})$ of Darmon--Rotger  provide a new construction of non-trivial Selmer classes for elliptic curves $E/\Q$ of rank $2$, and 
+Their construction of Selmer classes %not so explicit and 
+is completely different from that of generalized Kato classes, and it would be very interesting to compare the two constructions.
+\end{rem}
+ We obtain immediately from Theorem~A the following result towards Conjecture~\ref{conj:DR-conj}.\begin{mainthmB}
+Let the hypotheses be as in Theorem~A. If ${\rm rank}_{\bZ}E(\bQ)=2$ and $\Sha(E/\bQ)[p^\infty]$ is finite, then the generalized Kato classes $\kappa_{\al,\al^{-1}}$ and $\kappa_{\beta,\beta^{-1}}$ are both non-zero and generate the strict Selmer group ${\rm Sel}_{\rm str}(\bQ,V_pE)$. 
+\end{mainthmB}
+
+The above corollary has the flavor of a rank $2$ analogue of Skinner's converse to Kolyvagin's theorem \cite{skinner}. In the opposite direction, Theorem~A 
+%combined with the $p$-parity conjecture for Selmer groups \cite{nekovarII} 
+also yields the following rank $2$ analogue of Kolyvagin's theorem in terms of generalized Kato classes. 
+
+\begin{mainthmC}Let the hypotheses be as in Theorem~A. Then the implication 
+\[\kappa_{\al,\al^{-1}}\neq 0\implies\dim_{\Qp}{\rm Sel}(\bQ,V_pE)=2\]
+holds.
+\end{mainthmC}
+
+
+
+\subsection{Outline of the proofs}
+We conclude the Introduction with a sketch of the proof of the implication ${\rm (ii)}\Rightarrow{\rm (i)}$ in Theorem~A, establishing the non-vanishing of 
+\[
+\kappa_{E,K}:=\kappa_{\alpha,\alpha^{-1}}\in\rmH^1(\bQ,V_pE).
+\] 
+%which will serve as an illustration of the main innovations of this paper. 
+%(Changing the roles of $\pp$ and $\overline{\pp}$ yields the analogous result for $\kappa_{\beta,\beta^{-1}}$.) 
+%The proof is based on a new formula for $\kappa_{E,K}$ in terms of the \emph{leading coefficient} of the anticyclotomic $p$-adic $L$-function attached to $E$ over $K$, the derived $p$-adic height of $\kappa_{E,K}$, and the enhanced $p$-adic regulator (as introduced in \cite[Def.~3.10]{DR2.5}) of $E$.
+
+\begin{itemize}
+	\item{}\emph{Step 1: Euler system construction of Bertolini--Darmon theta elements.}
+\end{itemize}
+
+Denote by $\Gamma_\infty$ the Galois group of the anticyclotomic $\bZ_p$-extension of $K$. Building on %various 
+generalizations of Gross' explicit form of Waldspurger's special value formula \cite{walds,gross7}, one can construct a $p$-adic $L$-function $\Theta_{f/K}\in\bZ_p\dBr{\Gamma_\infty}$ interpolating ``square-roots'' of the central critical values $L(E/K,\phi,1)$, as $\phi$ runs over finite order characters of $\Gamma_\infty$ (see \cite{BDmumford-tate,ChHs1}). 
+%
+%Let $I:={\rm ker}(\bZ_p[[\Gamma^\ac]]\rightarrow\bZ_p)$ be the augmentation ideal, and for every nonzero $\theta\in\bZ_p[[\Gamma^\ac]]$ define the \emph{order of vanishing} of $\theta$ at the trivial character by
+%\[
+%{\rm ord}_{\chi=\mathds{1}}\theta:=\max\{r\in\bZ_{\geqslant 0}\;:\;\theta\in I^r\}. 
+%\]
+%
+The element $\Theta_{f/K}$ 
+%is known to be nonzero by work of Vatsal \cite{vatsal-special} (and its generalization in \cite{ChHs2}), 
+has been widely studied in the literature, 
+%(see \cite{vatsal-special,bdIMC,pollack-weston}, etc.),   
+%for a sample), %of references relevant for this paper), 
+but its place in Perrin-Riou's vision \cite{PR:Lp,LZ2}, %Colmez-PR,LZ2},   
+whereby $p$-adic $L$-functions ought to arise as the image of %$p$-adic
+families of special cohomology classes under generalized Coleman power series maps, remained mysterious.  
+
+Letting $\kappa(f,\bfg\bfh)=\{\kappa(f,\bfg_\ell,\bfh_\ell)\}_\ell$ be the $p$-adic family of diagonal cycle classes giving rise to $\kappa(f,g_{\alpha},h_{\alpha^{-1}})$ in the limit at $\ell\to 1$, in $\S\ref{sec:GKC}$ we prove that   
+%taking the form of an equality
+\begin{equation}\label{eq:big-ERL}
+{\rm Col}^\eta({\rm loc}_p(\kappa(f,\bfg\bfh))=\Theta_{f/K}\cdot(\textrm{nonzero constant}),
+\end{equation}
+where ${\rm Col}^\eta$ is a generalized Coleman power series map defined in terms of an anticyclotomic variant of Perrin-Riou's big exponential map. %\cite{PR115}. 
+The proof of $(\ref{eq:big-ERL})$ combines a refinement of the explicit reciprocity law of Darmon--Rotger \cite{DR2} with a factorization of the $p$-adic triple product $L$-function \cite{hsieh-triple}. 
+%resembling $(\ref{eq:factorL})$.
+
+\begin{itemize}
+	\item{}\emph{Step 2: Leading coefficient formula and derived $p$-adic heights.} %Kolyvagin's theorem in higher rank.}
+\end{itemize}
+
+%In light of the construction of $\kappa_{E,K}$ and the interpolation properties satisfied by ${\rm Col}^\eta$ and $\Theta_{f/K}$, the
+Viewing $(\ref{eq:big-ERL})$ as an identity in the power series ring $\bZ_p\dBr{T}\iso\bZ_p\dBr{\Gamma_\infty}$, its value at $T=0$ recovers the implication  
+\[
+L(E,1)=0\quad\Longrightarrow\quad\kappa_{E,K}\in{\rm Sel}(\bQ,V_pE).
+\]
+%In other words, viewing it as an equality in the power series ring $\Z_p\dBr{T}$, the above implication is all what can be drawn from $(\ref{eq:big-ERL})$ evaluated at $T=0$. %(where it reduces to $``0=0$'').  
+To further 
+%, thinking of $(\ref{eq:big-ERL})$ as an equality in the power series ring $\Z_p[[T]]$, to d
+deduce %from $(\ref{eq:big-ERL})$ 
+the non-vanishing of $\kappa_{E,K}$ we %are led to 
+consider the leading coefficient of $(\ref{eq:big-ERL})$ at $T=0$. To that end, let 
+\begin{equation}\label{eq:intro-fil}
+{\rm Sel}(K,V_pE)=S^{(1)}\supset S^{(2)}\supset\cdots\supset S^{(r)}\supset\cdots\supset S^{(\infty)}
+\end{equation}
+be the filtration defined by Bertolini--Darmon \cite{bd-117} and Howard \cite{howard-derived}, and the associated derived anticyclotomic $p$-adic height pairings 
+\[
+h^{(r)}\colon S^{(r)}\times S^{(r)}\rightarrow\Qp.
+\] 
+%be the $r$-th derived anticyclotomic $p$-adic height pairing of \cite{bd-117,howard-derived}.   
+%The work of Cornut--Vatsal implies that $S^{(\infty)}=\{0\}$. 
+From the standard properties of $h^{(r)}$, one can easily see that if
+\[
+{\rm Sel}(\Q,V_pE)={\rm Sel}(K,V_pE)\quad\textrm{and}\quad\dim_{\Qp}{\rm Sel}(\Q,V_pE)=2,
+\] 
+as we have under the hypotheses of Theorem~A, the filtration $(\ref{eq:intro-fil})$ reduces to
+\[
+{\rm Sel}(\Q,V_pE)=S^{(1)}=S^{(2)}\cdots =S^{(r)}\quad\textrm{and}\quad S^{(r+1)}=S^{(r+2)}=\cdots =S^{(\infty)}=\stt{0}
+\] 
+for some %(even) 
+$r\geqslant 2$. 
+%From \cite[Corollary~4.3]{howard-derived} and the one-sided divisibility in the Iwasawa main conjecture for anticyclotomic $\Zp$-extension by Skinner--Urban \cite{SU}, we conclude that
+%\[
+%r\geqslant \Ord_{T=0}\theta_p^{\tt BD}(f/K,T).
+%\]
+Setting 
+\[
+\rho:=\Ord_{T=0}\Theta_{f/K}(T),
+\] 
+one can deduce that $r\geqslant\rho$ from the work of Skinner--Urban \cite{SU}; in particular, ${\rm Sel}(\Q,V_pE)=S^{(\rho)}$. 
+Based on the explicit Rubin-style formula for derived $p$-adic heights %\cite{rubin-ht, howard-derived} that we 
+established in $\S{3}$, we prove that 
+%\[
+%h^{(\rho)}(\kappa_{E,K},x)=
+%\frac{1-\beta_p^{-1}}{1-\al_p^{-1}}\cdot 
+%\left(\frac{d}{dT}\right)^\rho\Theta_{f/K}(T)|_{T=0}\cdot\log_p(x)\cdot(\textrm{explicit nonzero constant in $\overline{\Q}$}),
+%\]
+%for all $x\in S^{(\rho)}=E(\Q)\otimes_\Z\Q_p$. 
+for any basis $(P,Q)$ of ${\rm Sel}(\bQ,V_pE)$, the $\rho$-th derived $p$-adic height $h^{(\rho)}(P,Q)$ is non-zero, and 
+\[\kappa_{E,K}=\frac{\bar\theta_{f/K}}{h^{(\rho)}(P,Q)}\cdot\left(P\otimes \log_pQ-Q\otimes \log_pP\right)\cdot(\textrm{explicit nonzero constant in $\overline{\Q}$}),\]
+where $\bar\theta_{f/K}:=\left(\frac{d}{dT}\right)^\rho\Theta_{f/K}(T)|_{T=0}$ is the leading coefficient of $\Theta_{f/K}$ (see \corref{C:51.M} for the precise statement).
+%where $\log_\pp:{\rm Sel}(K,V_pE)\rightarrow\bQ_p$ is the composition of the restriction map ${\rm res}_\pp:{\rm Sel}(K,V_pE)\rightarrow E(K_\pp)\otimes_{\bZ}\bQ_p$ with the formal group logarithm $E(K_\pp)\otimes_{\bZ}\bQ_p\rightarrow\bQ_p$. 
+%Since our assumptions immediately imply that the  map $\log_p$ is nonzero, 
+This in particular implies the non-vanishing of $\kappa_{E,K}$. 
+%The same argument shows that the class $\kappa_{\beta,\beta^{-1}}$ is also nonzero
+
+%On the other hand, the proof of Theorem~B similarly builds on properties of the filtration $(\ref{eq:intro-fil})$ and the leading term formula from $\S{3}$, with a key input from \cite{bdIMC}, and a more careful use of the same arguments yields the proof of Corollary~C.
+\sk
+
+{\bf Acknowledgements.} We would like to thank John Coates, Dick Gross, and Barry Mazur for their comments on earlier drafts of this paper.
+
+

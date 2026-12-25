@@ -1,0 +1,9 @@
+# Lake 构建产物（绝不入库，本地 lake build 生成）
+/.lake/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# Office 锁文件
+~$*

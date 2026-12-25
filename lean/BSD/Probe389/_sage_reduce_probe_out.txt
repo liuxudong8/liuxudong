@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/mnt/c/proj2/BSD/Probe389/_sage_reduce_probe.sage.py", line 15, in <module>
+    r = I.reduce()
+TypeError: Ideal_generic.reduce() missing 1 required positional argument: 'f'

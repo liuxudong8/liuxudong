@@ -1,0 +1,9 @@
+QQ(1/2) % pk = 80526 <class 'sage.rings.integer.Integer'>
+QQ(1/4) % pk = 40263 <class 'sage.rings.integer.Integer'>
+QQ(1/2) + 1 = 3/2 <class 'sage.rings.rational.Rational'>
+(QQ(1/2)+1) % pk = 80527 <class 'sage.rings.integer.Integer'>
+rat_mod(1/2) = 80526
+u = 60481
+W1 == W2: True
+W1[0]: [[80526, 30241], [6637, 80526]]
+W2[0]: [[80526, 30241], [6637, 80526]]

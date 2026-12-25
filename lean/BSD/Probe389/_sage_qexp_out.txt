@@ -1,0 +1,9 @@
+Σ f[k]·θ_k: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+Traceback (most recent call last):
+  File "/mnt/c/proj2/BSD/Probe389/_sage_qexp.sage.py", line 33, in <module>
+    print("E q-expansion a_n (n=0..29):", [E.ap(n) if n > _sage_const_1  else (_sage_const_0  if n == _sage_const_0  else _sage_const_1 ) for n in range(PREC)])
+  File "/mnt/c/proj2/BSD/Probe389/_sage_qexp.sage.py", line 33, in <listcomp>
+    print("E q-expansion a_n (n=0..29):", [E.ap(n) if n > _sage_const_1  else (_sage_const_0  if n == _sage_const_0  else _sage_const_1 ) for n in range(PREC)])
+  File "/usr/lib/python3/dist-packages/sage/schemes/elliptic_curves/ell_rational_field.py", line 2955, in ap
+    raise ArithmeticError("p must be prime")
+ArithmeticError: p must be prime
