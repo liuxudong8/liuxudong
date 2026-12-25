@@ -17,7 +17,8 @@ defaultTargets = ["orderpreservingbijection"]
 name = "mathlib"
 scope = "leanprover-community"
 # 与 lean-toolchain（v4.34.0-rc2）对齐的 Mathlib 发布 tag。
-# 断网期间按 Mathlib 发布约定填写；联网后用 lake update 核验精确 rev，推送前再确认。
+# 本地离线构建时通过 .lake 目录联接复用同级独立工程已构建好的 Mathlib；
+# CI/其他机器按此标准 git 依赖拉取。
 rev = "v4.34.0-rc2"
 
 [[lean_lib]]
@@ -49,6 +50,10 @@ name = "QRH"
 
 [[lean_lib]]
 name = "A5CharQ5"
+
+# Fibonacci 自复制：全 1 连分数替换自映射与不动点
+[[lean_lib]]
+name = "FibSelfMap"
 
 [[lean_exe]]
 name = "orderpreservingbijection"
