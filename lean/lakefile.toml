@@ -55,6 +55,10 @@ name = "A5CharQ5"
 [[lean_lib]]
 name = "FibSelfMap"
 
+# SU(2) 自旋标号、可容许性与重耦合（群论方向）
+[[lean_lib]]
+name = "SU2"
+
 [[lean_exe]]
 name = "orderpreservingbijection"
 root = "Main"
