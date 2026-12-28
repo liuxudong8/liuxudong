@@ -1,0 +1,13 @@
+M7a-5 local 120-cell / 600-cell dual gate
+600-cell: V=120, E=720, tetrahedra=600
+120-cell: V=600, E=1200, pentagons=720, cells=120
+local cell: 20 vertices, 30 original edges, 12 pentagons
+Robinson unique triangles: G=1440, T=720, total=2160
+local area-vector closure / total area = 1.436e-15
+3D cell dihedral = 2.034443935795704; expected = 2.034443935795703; error = 8.882e-16
+3D original-edge deficit = 2pi-3*angle3 = 0.179853499792475 rad
+3D Regge sum / edge length = 1200*deficit = 215.824199750970536
+4D cell dihedral = 2.513274122871835; expected = 2.513274122871834; error = 4.441e-16
+4D exterior bending = pi-angle4 = 0.628318530717958; pi/5 = 0.628318530717959
+4D corner sum / pentagon area = 720*(pi/5) = 452.389342116929868
+face area (local normalization) = 0.125507134928892
