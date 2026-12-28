@@ -1,0 +1,12 @@
+M7a-7b two-pentagon shared-edge gluing
+face A=(17, 19, 7, 15, 5); face B=(5, 9, 8, 1, 17); shared edge=(5, 17); leaf positions=(4, 4)
+distinct edges after identification=9 (5+5-1)
+shared spin j=1 and shared magnetic index identified exactly
+global glued dimension=36 = 6*6
+global basis orthonormality error=1.110e-15
+25 fan-pair choices common-span error=1.943e-16
+two-face F unitarity error=1.110e-15
+[F_A,F_B] error=0.000e+00
+unordered face-pair geometric stabilizer size=2
+all 25 fan/fusion-tree choices preserve the same glued global subspace
+no area Perron eigenvalue, Regge stationary point, Hessian, or G result is claimed
