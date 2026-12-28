@@ -1,0 +1,14 @@
+M7a-7a dodecahedral H3 / classical-SU(2) F-move interface
+proper dodecahedral rotations=60; oriented faces=12
+five spin-1 legs: total-singlet dimension=6; fan/fusion bases=5
+basis orthonormality error=6.661e-16
+common singlet-span error=1.665e-16
+F/R unitarity error=1.332e-15
+five-F closure error=1.332e-15
+C5^5 identity error=3.331e-15
+max [C5,F] error=5.551e-16
+effective unitary F self-map spectral radius=1.000000000000000
+area ratio b/a=1.618033988749895; phi=1.618033988749895
+all five fan areas=2a+b; F and C5 preserve the area functional exactly
+Fibonacci phi is used only as a scalar area ratio, not as an SU(2) representation dimension
+no Perron inflation, unique physical measure, Regge stationary point, Hessian, or G result is claimed
