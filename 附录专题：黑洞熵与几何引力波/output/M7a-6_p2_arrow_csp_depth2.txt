@@ -1,0 +1,7 @@
+M7a-6 calibrated P2 Robinson-arrow CSP; depth=2; cell=-1
+status=UNSAT
+nodes=0
+elapsed=0.000998s
+internally valid states=0/40: []
+pentagon internal reasons={'same-edge-arrow-mismatch': 40}
+vertex-star solution counts=[]
