@@ -91,9 +91,27 @@ def main():
     print("  结论：单位根只能给 O(1) 的量；按 spin foam 的读法把 omega 当 Lambda 的")
     print("        共轭，本框架给出的是灾变值本身，不是灾变的解决。")
     print()
+    # ---- E. 面积记账 vs 体积记账：122 到底数的是什么 ----
+    print("---- E. 122 数的是面积，183 数的是体积 ----")
+    area = (lLam / lP) ** 2                     # 视界面积 / l_P^2
+    print("  (l_Lam/l_P)^2        = %.4e   (= 1/(Lam l_P^2), 同一个量的两种写法)" % area)
+    print("  1/(Lam l_P^2)        = %.4e" % (1 / LAM_LP2))
+    print("  dS 视界熵 S = pi*area = %.4e" % (pi * area))
+    print("  体积计数 (l_Lam/l_P)^3 = %.4e" % ((lLam / lP) ** 3))
+    print("  两者之比 sqrt(area)   = %.4e ,  log10 = %.2f"
+          % (sqrt(area), log10(sqrt(area))))
+    print("  rho/M_P^4 = 1/(8pi*area) = %.4e   （核对：%.4e）"
+          % (1 / (8 * pi * area), rho / (EP**4 / (hbar * c)**3)))
+    print()
+    print("  => 真空灾变的 10^122 不是'胞数'，它是 dS 视界面积 / l_P^2（即视界熵）。")
+    print("     我们的 10^183 是体积计数。差 60.77 个量级 = 一个 (l_Lam/l_P)。")
+    print("     精确读法：rho_Lam = M_P^4 / (8pi * 面积)，即'每个普朗克面积 1/(8pi) 个量子'，")
+    print("     而不是'每个普朗克体积一个量子'。")
+    print()
     print("=" * 78)
-    print("判决：真空灾变 <=> theta=1/2，与 Lambda~H^2 是同一个恒等式的两种写法；")
-    print("      故它不构成'尺寸上的进展'。要算进展，须给出一个不是 l_P、l_Lam 幂次的量。")
+    print("判决（修正）：两侧不是同一个东西。真空灾变是度规账（两个实测尺寸之比）；")
+    print("      我们是计数账（纯数）。数值对上不是胜利也不是巧合，而是'数面积还是数体积'")
+    print("      的二选一：面积给 122（= dS 熵，有 A/4 独立支撑），体积给 183（我们的胞记账）。")
 
 
 if __name__ == "__main__":
