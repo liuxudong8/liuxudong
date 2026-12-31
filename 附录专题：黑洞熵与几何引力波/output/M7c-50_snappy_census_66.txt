@@ -1,0 +1,83 @@
+====================================================================================
+M7c-50  240 张 H1(|K|)=0 的表：SnapPy 通路一次判死
+====================================================================================
+
+[A] 恒等式与 Newton 失败诊断
+    z=0.500000+0.866025j: (z·z'·z'')^2 = 1.000000000000-0.000000000000j  （恒为 1）
+    z=0.230000+1.700000j: (z·z'·z'')^2 = 1.000000000000+0.000000000000j  （恒为 1）
+    ⟹ eq2 ≡ 1/eq1，T=2 边方程只有一条独立；M7c-50_probe_shape.py 里 Newton 在 m003/m004 上
+      给 0 根正是 Jacobian 恒奇异，不是无解。形状必须靠 cusp 方程才定得住。
+
+[B] 反例：我提的「价数-分散禁则 6+0」被正控打死
+    m003: 价数=[6, 6]  分散=[(3, 3), (3, 3)]  ⟹ 不是 6+0；本条定理作废（α,β,γ 各取一次即 π，3+3=2π 合法）
+    m004: 价数=[6, 6]  分散=[(3, 3), (3, 3)]  ⟹ 不是 6+0；本条定理作废（α,β,γ 各取一次即 π，3+3=2π 合法）
+    真禁则只有价数 2（M7c-49 §6）。
+
+[C] 通路标定
+    m003: 无装饰 isosig=cPcbbbdxm  参考=cPcbbbdxm
+        vol=2.0298832128  sol=all tetrahedra positively oriented  H1=Z/5 + Z  shapes=[0.50000000000 + 0.86602540378*I, 0.5000000000 + 0.8660254038*I]
+    m004: 无装饰 isosig=cPcbbbiht  参考=cPcbbbiht
+        vol=2.0298832128  sol=all tetrahedra positively oriented  H1=Z  shapes=[0.5000000000 + 0.8660254038*I, 0.50000000000 + 0.86602540378*I]
+
+[D] 分片扫描（volume / solution_type / H1 / 分散型）
+    分片标记 TAG=66 PAR=-1（Tk 菜单上限约 225 次建空三角剖分，故必须切片）
+    #   1 val=(6, 6) ori=1 mi= 52 sp=((3, 3), (3, 3)) sig=cPcbbbdxm cusp=1 vol=2.0298832128 H1=Z/5 + Z sol=all tetrahedra positively oriented
+    #   2 val=(6, 6) ori=1 mi= 52 sp=((3, 3), (3, 3)) sig=cPcbbbdxm cusp=1 vol=2.0298832128 H1=Z/5 + Z sol=all tetrahedra positively oriented
+    #   3 val=(6, 6) ori=1 mi= 52 sp=((3, 3), (3, 3)) sig=cPcbbbdxm cusp=1 vol=2.0298832128 H1=Z/5 + Z sol=all tetrahedra positively oriented
+    #   4 val=(6, 6) ori=1 mi= 52 sp=((3, 3), (3, 3)) sig=cPcbbbdxm cusp=1 vol=2.0298832128 H1=Z/5 + Z sol=all tetrahedra positively oriented
+    #   5 val=(6, 6) ori=1 mi= 52 sp=((3, 3), (3, 3)) sig=cPcbbbdxm cusp=1 vol=2.0298832128 H1=Z/5 + Z sol=all tetrahedra positively oriented
+    #   6 val=(6, 6) ori=1 mi= 52 sp=((3, 3), (3, 3)) sig=cPcbbbdxm cusp=1 vol=2.0298832128 H1=Z/5 + Z sol=all tetrahedra positively oriented
+    #   7 val=(6, 6) ori=1 mi= 59 sp=((3, 3), (3, 3)) sig=cPcbbbiht cusp=1 vol=2.0298832128 H1=Z sol=all tetrahedra positively oriented
+    #   8 val=(6, 6) ori=1 mi= 59 sp=((3, 3), (3, 3)) sig=cPcbbbiht cusp=1 vol=2.0298832128 H1=Z sol=all tetrahedra positively oriented
+    #   9 val=(6, 6) ori=1 mi= 59 sp=((3, 3), (3, 3)) sig=cPcbbbiht cusp=1 vol=2.0298832128 H1=Z sol=all tetrahedra positively oriented
+    #  10 val=(6, 6) ori=1 mi= 59 sp=((3, 3), (3, 3)) sig=cPcbbbiht cusp=1 vol=2.0298832128 H1=Z sol=all tetrahedra positively oriented
+    #  11 val=(6, 6) ori=1 mi= 59 sp=((3, 3), (3, 3)) sig=cPcbbbiht cusp=1 vol=2.0298832128 H1=Z sol=all tetrahedra positively oriented
+    #  12 val=(6, 6) ori=1 mi= 59 sp=((3, 3), (3, 3)) sig=cPcbbbiht cusp=1 vol=2.0298832128 H1=Z sol=all tetrahedra positively oriented
+    #  13 val=(6, 6) ori=1 mi= 68 sp=((3, 3), (3, 3)) sig=cPcbbbiht cusp=1 vol=2.0298832128 H1=Z sol=all tetrahedra positively oriented
+    #  14 val=(6, 6) ori=1 mi= 68 sp=((3, 3), (3, 3)) sig=cPcbbbiht cusp=1 vol=2.0298832128 H1=Z sol=all tetrahedra positively oriented
+    #  15 val=(6, 6) ori=1 mi= 68 sp=((3, 3), (3, 3)) sig=cPcbbbiht cusp=1 vol=2.0298832128 H1=Z sol=all tetrahedra positively oriented
+    #  16 val=(6, 6) ori=1 mi= 68 sp=((3, 3), (3, 3)) sig=cPcbbbiht cusp=1 vol=2.0298832128 H1=Z sol=all tetrahedra positively oriented
+    #  17 val=(6, 6) ori=1 mi= 68 sp=((3, 3), (3, 3)) sig=cPcbbbiht cusp=1 vol=2.0298832128 H1=Z sol=all tetrahedra positively oriented
+    #  18 val=(6, 6) ori=1 mi= 68 sp=((3, 3), (3, 3)) sig=cPcbbbiht cusp=1 vol=2.0298832128 H1=Z sol=all tetrahedra positively oriented
+    #  19 val=(6, 6) ori=1 mi= 71 sp=((3, 3), (3, 3)) sig=cPcbbbdxm cusp=1 vol=2.0298832128 H1=Z/5 + Z sol=all tetrahedra positively oriented
+    #  20 val=(6, 6) ori=1 mi= 71 sp=((3, 3), (3, 3)) sig=cPcbbbdxm cusp=1 vol=2.0298832128 H1=Z/5 + Z sol=all tetrahedra positively oriented
+    #  21 val=(6, 6) ori=1 mi= 71 sp=((3, 3), (3, 3)) sig=cPcbbbdxm cusp=1 vol=2.0298832128 H1=Z/5 + Z sol=all tetrahedra positively oriented
+    #  22 val=(6, 6) ori=1 mi= 71 sp=((3, 3), (3, 3)) sig=cPcbbbdxm cusp=1 vol=2.0298832128 H1=Z/5 + Z sol=all tetrahedra positively oriented
+    #  23 val=(6, 6) ori=1 mi= 71 sp=((3, 3), (3, 3)) sig=cPcbbbdxm cusp=1 vol=2.0298832128 H1=Z/5 + Z sol=all tetrahedra positively oriented
+    #  24 val=(6, 6) ori=1 mi= 71 sp=((3, 3), (3, 3)) sig=cPcbbbdxm cusp=1 vol=2.0298832128 H1=Z/5 + Z sol=all tetrahedra positively oriented
+    #  25 val=(6, 6) ori=1 mi= 85 sp=((3, 3), (3, 3)) sig=cPcbbbiht cusp=1 vol=2.0298832128 H1=Z sol=all tetrahedra positively oriented
+    #  26 val=(6, 6) ori=1 mi= 85 sp=((3, 3), (3, 3)) sig=cPcbbbiht cusp=1 vol=2.0298832128 H1=Z sol=all tetrahedra positively oriented
+    #  27 val=(6, 6) ori=1 mi= 85 sp=((3, 3), (3, 3)) sig=cPcbbbiht cusp=1 vol=2.0298832128 H1=Z sol=all tetrahedra positively oriented
+    #  28 val=(6, 6) ori=1 mi= 85 sp=((3, 3), (3, 3)) sig=cPcbbbiht cusp=1 vol=2.0298832128 H1=Z sol=all tetrahedra positively oriented
+    #  29 val=(6, 6) ori=1 mi= 85 sp=((3, 3), (3, 3)) sig=cPcbbbiht cusp=1 vol=2.0298832128 H1=Z sol=all tetrahedra positively oriented
+    #  30 val=(6, 6) ori=1 mi= 85 sp=((3, 3), (3, 3)) sig=cPcbbbiht cusp=1 vol=2.0298832128 H1=Z sol=all tetrahedra positively oriented
+    #  31 val=(6, 6) ori=1 mi= 88 sp=((3, 3), (3, 3)) sig=cPcbbbdxm cusp=1 vol=2.0298832128 H1=Z/5 + Z sol=all tetrahedra positively oriented
+    #  32 val=(6, 6) ori=1 mi= 88 sp=((3, 3), (3, 3)) sig=cPcbbbdxm cusp=1 vol=2.0298832128 H1=Z/5 + Z sol=all tetrahedra positively oriented
+    #  33 val=(6, 6) ori=1 mi= 88 sp=((3, 3), (3, 3)) sig=cPcbbbdxm cusp=1 vol=2.0298832128 H1=Z/5 + Z sol=all tetrahedra positively oriented
+    #  34 val=(6, 6) ori=1 mi= 88 sp=((3, 3), (3, 3)) sig=cPcbbbdxm cusp=1 vol=2.0298832128 H1=Z/5 + Z sol=all tetrahedra positively oriented
+    #  35 val=(6, 6) ori=1 mi= 88 sp=((3, 3), (3, 3)) sig=cPcbbbdxm cusp=1 vol=2.0298832128 H1=Z/5 + Z sol=all tetrahedra positively oriented
+    #  36 val=(6, 6) ori=1 mi= 88 sp=((3, 3), (3, 3)) sig=cPcbbbdxm cusp=1 vol=2.0298832128 H1=Z/5 + Z sol=all tetrahedra positively oriented
+    #  37 val=(6, 6) ori=1 mi= 97 sp=((3, 3), (3, 3)) sig=cPcbbbdxm cusp=1 vol=2.0298832128 H1=Z/5 + Z sol=all tetrahedra positively oriented
+    #  38 val=(6, 6) ori=1 mi= 97 sp=((3, 3), (3, 3)) sig=cPcbbbdxm cusp=1 vol=2.0298832128 H1=Z/5 + Z sol=all tetrahedra positively oriented
+    #  39 val=(6, 6) ori=1 mi= 97 sp=((3, 3), (3, 3)) sig=cPcbbbdxm cusp=1 vol=2.0298832128 H1=Z/5 + Z sol=all tetrahedra positively oriented
+    #  40 val=(6, 6) ori=1 mi= 97 sp=((3, 3), (3, 3)) sig=cPcbbbdxm cusp=1 vol=2.0298832128 H1=Z/5 + Z sol=all tetrahedra positively oriented
+    #  41 val=(6, 6) ori=1 mi= 97 sp=((3, 3), (3, 3)) sig=cPcbbbdxm cusp=1 vol=2.0298832128 H1=Z/5 + Z sol=all tetrahedra positively oriented
+    #  42 val=(6, 6) ori=1 mi= 97 sp=((3, 3), (3, 3)) sig=cPcbbbdxm cusp=1 vol=2.0298832128 H1=Z/5 + Z sol=all tetrahedra positively oriented
+    #  43 val=(6, 6) ori=1 mi=104 sp=((3, 3), (3, 3)) sig=cPcbbbiht cusp=1 vol=2.0298832128 H1=Z sol=all tetrahedra positively oriented
+    #  44 val=(6, 6) ori=1 mi=104 sp=((3, 3), (3, 3)) sig=cPcbbbiht cusp=1 vol=2.0298832128 H1=Z sol=all tetrahedra positively oriented
+    #  45 val=(6, 6) ori=1 mi=104 sp=((3, 3), (3, 3)) sig=cPcbbbiht cusp=1 vol=2.0298832128 H1=Z sol=all tetrahedra positively oriented
+    #  46 val=(6, 6) ori=1 mi=104 sp=((3, 3), (3, 3)) sig=cPcbbbiht cusp=1 vol=2.0298832128 H1=Z sol=all tetrahedra positively oriented
+    #  47 val=(6, 6) ori=1 mi=104 sp=((3, 3), (3, 3)) sig=cPcbbbiht cusp=1 vol=2.0298832128 H1=Z sol=all tetrahedra positively oriented
+    #  48 val=(6, 6) ori=1 mi=104 sp=((3, 3), (3, 3)) sig=cPcbbbiht cusp=1 vol=2.0298832128 H1=Z sol=all tetrahedra positively oriented
+
+[E] 耗时 13.2s，本片处理 48 张（该价数共 48 张）
+
+[F] 本片汇总
+    几何（全正定向且体积>0）：48 张   其中可定向 48 张
+        cPcbbbdxm    x 24 ori=[1] cusp=[1] vol=2.0298832128 H1=['Z/5 + Z']
+        cPcbbbiht    x 24 ori=[1] cusp=[1] vol=2.0298832128 H1=['Z']
+
+    非几何者的原因分布（价数 × 可定向 × 原因）：
+
+    按价数 × 可定向的几何判定：
+        (6, 6)   ori=1   48 张，几何  48 张，体积取值 {2.029883: 48}

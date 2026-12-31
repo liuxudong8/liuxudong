@@ -1,0 +1,181 @@
+====================================================================================
+M7c-50  240 张 H1(|K|)=0 的表：SnapPy 通路一次判死
+====================================================================================
+
+[A] 恒等式与 Newton 失败诊断
+    z=0.500000+0.866025j: (z·z'·z'')^2 = 1.000000000000-0.000000000000j  （恒为 1）
+    z=0.230000+1.700000j: (z·z'·z'')^2 = 1.000000000000+0.000000000000j  （恒为 1）
+    ⟹ eq2 ≡ 1/eq1，T=2 边方程只有一条独立；M7c-50_probe_shape.py 里 Newton 在 m003/m004 上
+      给 0 根正是 Jacobian 恒奇异，不是无解。形状必须靠 cusp 方程才定得住。
+
+[B] 反例：我提的「价数-分散禁则 6+0」被正控打死
+    m003: 价数=[6, 6]  分散=[(3, 3), (3, 3)]  ⟹ 不是 6+0；本条定理作废（α,β,γ 各取一次即 π，3+3=2π 合法）
+    m004: 价数=[6, 6]  分散=[(3, 3), (3, 3)]  ⟹ 不是 6+0；本条定理作废（α,β,γ 各取一次即 π，3+3=2π 合法）
+    真禁则只有价数 2（M7c-49 §6）。
+
+[C] 通路标定
+    m003: 无装饰 isosig=cPcbbbdxm  参考=cPcbbbdxm
+        vol=2.0298832128  sol=all tetrahedra positively oriented  H1=Z/5 + Z  shapes=[0.50000000000 + 0.86602540378*I, 0.5000000000 + 0.8660254038*I]
+    m004: 无装饰 isosig=cPcbbbiht  参考=cPcbbbiht
+        vol=2.0298832128  sol=all tetrahedra positively oriented  H1=Z  shapes=[0.5000000000 + 0.8660254038*I, 0.50000000000 + 0.86602540378*I]
+
+[D] 分片扫描（volume / solution_type / H1 / 分散型）
+    分片标记 TAG=48 PAR=1（Tk 菜单上限约 225 次建空三角剖分，故必须切片）
+    #   1 val=(4, 8) ori=0 mi=  3 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #   3 val=(4, 8) ori=0 mi=  3 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #   5 val=(4, 8) ori=0 mi=  5 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #   7 val=(4, 8) ori=0 mi=  5 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #   9 val=(4, 8) ori=0 mi=  6 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  11 val=(4, 8) ori=0 mi=  6 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  13 val=(4, 8) ori=0 mi=  7 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  15 val=(4, 8) ori=0 mi=  7 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  17 val=(4, 8) ori=0 mi= 10 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  19 val=(4, 8) ori=0 mi= 10 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  21 val=(4, 8) ori=0 mi= 11 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  23 val=(4, 8) ori=0 mi= 11 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  25 val=(4, 8) ori=0 mi= 12 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  27 val=(4, 8) ori=0 mi= 12 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  29 val=(4, 8) ori=0 mi= 14 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  31 val=(4, 8) ori=0 mi= 14 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  33 val=(4, 8) ori=0 mi= 33 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  35 val=(4, 8) ori=0 mi= 33 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  37 val=(4, 8) ori=0 mi= 35 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  39 val=(4, 8) ori=0 mi= 35 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  41 val=(4, 8) ori=0 mi= 36 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  43 val=(4, 8) ori=0 mi= 36 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  45 val=(4, 8) ori=0 mi= 37 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  47 val=(4, 8) ori=0 mi= 37 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  49 val=(4, 8) ori=0 mi= 40 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  51 val=(4, 8) ori=0 mi= 40 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  53 val=(4, 8) ori=0 mi= 41 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  55 val=(4, 8) ori=0 mi= 41 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  57 val=(4, 8) ori=0 mi= 42 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  59 val=(4, 8) ori=0 mi= 42 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  61 val=(4, 8) ori=0 mi= 44 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  63 val=(4, 8) ori=0 mi= 44 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  65 val=(4, 8) ori=0 mi= 45 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  67 val=(4, 8) ori=0 mi= 45 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  69 val=(4, 8) ori=0 mi= 47 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  71 val=(4, 8) ori=0 mi= 47 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  73 val=(4, 8) ori=0 mi= 51 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  75 val=(4, 8) ori=0 mi= 51 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  77 val=(4, 8) ori=1 mi= 52 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000002151 H1=Z sol=contains degenerate tetrahedra
+    #  79 val=(4, 8) ori=1 mi= 52 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000002151 H1=Z sol=contains degenerate tetrahedra
+    #  81 val=(4, 8) ori=1 mi= 52 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  83 val=(4, 8) ori=1 mi= 52 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  85 val=(4, 8) ori=1 mi= 52 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  87 val=(4, 8) ori=1 mi= 52 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000001141 H1=Z sol=contains degenerate tetrahedra
+    #  89 val=(4, 8) ori=1 mi= 52 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000001251 H1=Z sol=contains degenerate tetrahedra
+    #  91 val=(4, 8) ori=1 mi= 52 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  93 val=(4, 8) ori=1 mi= 52 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  95 val=(4, 8) ori=1 mi= 52 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    #  97 val=(4, 8) ori=1 mi= 52 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000001230 H1=Z sol=contains degenerate tetrahedra
+    #  99 val=(4, 8) ori=1 mi= 52 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 101 val=(4, 8) ori=0 mi= 53 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 103 val=(4, 8) ori=0 mi= 53 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 105 val=(4, 8) ori=0 mi= 55 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 107 val=(4, 8) ori=0 mi= 55 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 109 val=(4, 8) ori=0 mi= 56 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 111 val=(4, 8) ori=0 mi= 56 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 113 val=(4, 8) ori=0 mi= 57 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 115 val=(4, 8) ori=0 mi= 57 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 117 val=(4, 8) ori=0 mi= 58 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 119 val=(4, 8) ori=0 mi= 58 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 121 val=(4, 8) ori=0 mi= 60 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 123 val=(4, 8) ori=0 mi= 60 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 125 val=(4, 8) ori=0 mi= 61 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 127 val=(4, 8) ori=0 mi= 61 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 129 val=(4, 8) ori=0 mi= 66 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 131 val=(4, 8) ori=0 mi= 66 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 133 val=(4, 8) ori=0 mi= 67 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 135 val=(4, 8) ori=0 mi= 67 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 137 val=(4, 8) ori=0 mi= 69 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 139 val=(4, 8) ori=0 mi= 69 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 141 val=(4, 8) ori=0 mi= 70 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 143 val=(4, 8) ori=0 mi= 70 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 145 val=(4, 8) ori=1 mi= 71 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 147 val=(4, 8) ori=1 mi= 71 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 149 val=(4, 8) ori=1 mi= 71 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 151 val=(4, 8) ori=1 mi= 71 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000001230 H1=Z sol=contains degenerate tetrahedra
+    # 153 val=(4, 8) ori=1 mi= 71 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 155 val=(4, 8) ori=1 mi= 71 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 157 val=(4, 8) ori=1 mi= 71 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000002151 H1=Z sol=contains degenerate tetrahedra
+    # 159 val=(4, 8) ori=1 mi= 71 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000002151 H1=Z sol=contains degenerate tetrahedra
+    # 161 val=(4, 8) ori=1 mi= 71 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 163 val=(4, 8) ori=1 mi= 71 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000001230 H1=Z sol=contains degenerate tetrahedra
+    # 165 val=(4, 8) ori=1 mi= 71 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 167 val=(4, 8) ori=1 mi= 71 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000001141 H1=Z sol=contains degenerate tetrahedra
+    # 169 val=(4, 8) ori=0 mi= 73 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 171 val=(4, 8) ori=0 mi= 73 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 173 val=(4, 8) ori=0 mi= 74 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 175 val=(4, 8) ori=0 mi= 74 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 177 val=(4, 8) ori=0 mi= 76 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 179 val=(4, 8) ori=0 mi= 76 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 181 val=(4, 8) ori=0 mi= 77 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 183 val=(4, 8) ori=0 mi= 77 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 185 val=(4, 8) ori=0 mi= 82 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 187 val=(4, 8) ori=0 mi= 82 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 189 val=(4, 8) ori=0 mi= 83 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 191 val=(4, 8) ori=0 mi= 83 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 193 val=(4, 8) ori=0 mi= 84 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 195 val=(4, 8) ori=0 mi= 84 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 197 val=(4, 8) ori=0 mi= 86 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 199 val=(4, 8) ori=0 mi= 86 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 201 val=(4, 8) ori=0 mi= 87 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 203 val=(4, 8) ori=0 mi= 87 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 205 val=(4, 8) ori=1 mi= 88 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000001141 H1=Z sol=contains degenerate tetrahedra
+    # 207 val=(4, 8) ori=1 mi= 88 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 209 val=(4, 8) ori=1 mi= 88 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000001230 H1=Z sol=contains degenerate tetrahedra
+    # 211 val=(4, 8) ori=1 mi= 88 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 213 val=(4, 8) ori=1 mi= 88 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000001230 H1=Z sol=contains degenerate tetrahedra
+    # 215 val=(4, 8) ori=1 mi= 88 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 217 val=(4, 8) ori=1 mi= 88 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 219 val=(4, 8) ori=1 mi= 88 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 221 val=(4, 8) ori=1 mi= 88 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000002151 H1=Z sol=contains degenerate tetrahedra
+    # 223 val=(4, 8) ori=1 mi= 88 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000002151 H1=Z sol=contains degenerate tetrahedra
+    # 225 val=(4, 8) ori=1 mi= 88 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 227 val=(4, 8) ori=1 mi= 88 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 229 val=(4, 8) ori=0 mi= 89 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 231 val=(4, 8) ori=0 mi= 89 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 233 val=(4, 8) ori=0 mi= 90 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 235 val=(4, 8) ori=0 mi= 90 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 237 val=(4, 8) ori=0 mi= 92 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 239 val=(4, 8) ori=0 mi= 92 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 241 val=(4, 8) ori=0 mi= 96 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 243 val=(4, 8) ori=0 mi= 96 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 245 val=(4, 8) ori=1 mi= 97 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 247 val=(4, 8) ori=1 mi= 97 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000002151 H1=Z sol=contains degenerate tetrahedra
+    # 249 val=(4, 8) ori=1 mi= 97 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 251 val=(4, 8) ori=1 mi= 97 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 253 val=(4, 8) ori=1 mi= 97 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000001141 H1=Z sol=contains degenerate tetrahedra
+    # 255 val=(4, 8) ori=1 mi= 97 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000001251 H1=Z sol=contains degenerate tetrahedra
+    # 257 val=(4, 8) ori=1 mi= 97 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000001141 H1=Z sol=contains degenerate tetrahedra
+    # 259 val=(4, 8) ori=1 mi= 97 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 261 val=(4, 8) ori=1 mi= 97 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000001230 H1=Z sol=contains degenerate tetrahedra
+    # 263 val=(4, 8) ori=1 mi= 97 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 265 val=(4, 8) ori=1 mi= 97 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 267 val=(4, 8) ori=1 mi= 97 sp=((2, 2), (4, 4)) sig=cPcbbbdei cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 269 val=(4, 8) ori=0 mi= 98 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 271 val=(4, 8) ori=0 mi= 98 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 273 val=(4, 8) ori=0 mi=100 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 275 val=(4, 8) ori=0 mi=100 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 277 val=(4, 8) ori=0 mi=101 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 279 val=(4, 8) ori=0 mi=101 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 281 val=(4, 8) ori=0 mi=102 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 283 val=(4, 8) ori=0 mi=102 sp=((2, 2), (4, 4)) sig=cMcabbile cusp=1 vol=0.0000000000 H1=Z sol=contains degenerate tetrahedra
+    # 285 val=(4, 8) ori=0 mi=103 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+    # 287 val=(4, 8) ori=0 mi=103 sp=((2, 2), (4, 4)) sig=cPcbbbchn cusp=1 vol=1.8319311884 H1=Z/2 + Z sol=all tetrahedra positively oriented
+
+[E] 耗时 38.5s，本片处理 144 张（该价数共 288 张）
+
+[F] 本片汇总
+    几何（全正定向且体积>0）：32 张   其中可定向 0 张
+        cPcbbbchn    x 32 ori=[0] cusp=[1] vol=1.8319311884 H1=['Z/2 + Z']
+
+    非几何者的原因分布（价数 × 可定向 × 原因）：
+        (4, 8)   ori=0  contains degenerate tetrahedra         64
+        (4, 8)   ori=1  contains degenerate tetrahedra         48
+
+    按价数 × 可定向的几何判定：
+        (4, 8)   ori=1   48 张，几何   0 张，体积取值 {0.0: 48}
+        (4, 8)   ori=0   96 张，几何  32 张，体积取值 {0.0: 64, 1.831931: 32}

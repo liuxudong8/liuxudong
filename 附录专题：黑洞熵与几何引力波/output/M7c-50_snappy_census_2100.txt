@@ -1,0 +1,204 @@
+====================================================================================
+M7c-50  240 张 H1(|K|)=0 的表：SnapPy 通路一次判死
+====================================================================================
+
+[A] 恒等式与 Newton 失败诊断
+    z=0.500000+0.866025j: (z·z'·z'')^2 = 1.000000000000-0.000000000000j  （恒为 1）
+    z=0.230000+1.700000j: (z·z'·z'')^2 = 1.000000000000+0.000000000000j  （恒为 1）
+    ⟹ eq2 ≡ 1/eq1，T=2 边方程只有一条独立；M7c-50_probe_shape.py 里 Newton 在 m003/m004 上
+      给 0 根正是 Jacobian 恒奇异，不是无解。形状必须靠 cusp 方程才定得住。
+
+[B] 反例：我提的「价数-分散禁则 6+0」被正控打死
+    m003: 价数=[6, 6]  分散=[(3, 3), (3, 3)]  ⟹ 不是 6+0；本条定理作废（α,β,γ 各取一次即 π，3+3=2π 合法）
+    m004: 价数=[6, 6]  分散=[(3, 3), (3, 3)]  ⟹ 不是 6+0；本条定理作废（α,β,γ 各取一次即 π，3+3=2π 合法）
+    真禁则只有价数 2（M7c-49 §6）。
+
+[C] 通路标定
+    m003: 无装饰 isosig=cPcbbbdxm  参考=cPcbbbdxm
+        vol=2.0298832128  sol=all tetrahedra positively oriented  H1=Z/5 + Z  shapes=[0.50000000000 + 0.86602540378*I, 0.5000000000 + 0.8660254038*I]
+    m004: 无装饰 isosig=cPcbbbiht  参考=cPcbbbiht
+        vol=2.0298832128  sol=all tetrahedra positively oriented  H1=Z  shapes=[0.5000000000 + 0.8660254038*I, 0.50000000000 + 0.86602540378*I]
+
+[D] 分片扫描（volume / solution_type / H1 / 分散型）
+    分片标记 TAG=210 PAR=0（Tk 菜单上限约 225 次建空三角剖分，故必须切片）
+    #   2 val=(2, 10) ori=1 mi= 52 sp=((1, 1), (5, 5)) sig=cPcbbbadu cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #   4 val=(2, 10) ori=1 mi= 52 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #   6 val=(2, 10) ori=1 mi= 52 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #   8 val=(2, 10) ori=1 mi= 52 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  10 val=(2, 10) ori=1 mi= 52 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  12 val=(2, 10) ori=1 mi= 52 sp=((1, 1), (5, 5)) sig=cPcbbbadu cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  14 val=(2, 10) ori=1 mi= 52 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  16 val=(2, 10) ori=1 mi= 52 sp=((1, 1), (5, 5)) sig=cPcbbbadu cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  18 val=(2, 10) ori=1 mi= 52 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  20 val=(2, 10) ori=1 mi= 52 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  22 val=(2, 10) ori=1 mi= 52 sp=((1, 1), (5, 5)) sig=cPcbbbadu cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  24 val=(2, 10) ori=1 mi= 52 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  26 val=(2, 10) ori=1 mi= 52 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  28 val=(2, 10) ori=1 mi= 52 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  30 val=(2, 10) ori=1 mi= 52 sp=((1, 1), (5, 5)) sig=cPcbbbadu cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  32 val=(2, 10) ori=1 mi= 52 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  34 val=(2, 10) ori=1 mi= 52 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  36 val=(2, 10) ori=1 mi= 52 sp=((1, 1), (5, 5)) sig=cPcbbbadu cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  38 val=(2, 10) ori=0 mi= 53 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  40 val=(2, 10) ori=0 mi= 53 sp=((1, 1), (5, 5)) sig=cPcbbbajk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  42 val=(2, 10) ori=0 mi= 53 sp=((1, 1), (5, 5)) sig=cPcbbbajk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  44 val=(2, 10) ori=0 mi= 55 sp=((1, 1), (5, 5)) sig=cPcbbbajk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  46 val=(2, 10) ori=0 mi= 55 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  48 val=(2, 10) ori=0 mi= 55 sp=((1, 1), (5, 5)) sig=cPcbbbajk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  50 val=(2, 10) ori=0 mi= 56 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  52 val=(2, 10) ori=0 mi= 56 sp=((1, 1), (5, 5)) sig=cPcbbbajk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  54 val=(2, 10) ori=0 mi= 56 sp=((1, 1), (5, 5)) sig=cPcbbbajk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  56 val=(2, 10) ori=0 mi= 58 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  58 val=(2, 10) ori=0 mi= 58 sp=((1, 1), (5, 5)) sig=cPcbbbajk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  60 val=(2, 10) ori=0 mi= 58 sp=((1, 1), (5, 5)) sig=cPcbbbajk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  62 val=(2, 10) ori=1 mi= 59 sp=((1, 1), (5, 5)) sig=cPcbbbalm cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    #  64 val=(2, 10) ori=1 mi= 59 sp=((1, 1), (5, 5)) sig=cPcbbbali cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    #  66 val=(2, 10) ori=1 mi= 59 sp=((1, 1), (5, 5)) sig=cPcbbbalm cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    #  68 val=(2, 10) ori=1 mi= 59 sp=((1, 1), (5, 5)) sig=cPcbbbali cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    #  70 val=(2, 10) ori=1 mi= 59 sp=((1, 1), (5, 5)) sig=cPcbbbalm cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    #  72 val=(2, 10) ori=1 mi= 59 sp=((1, 1), (5, 5)) sig=cPcbbbali cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    #  74 val=(2, 10) ori=1 mi= 59 sp=((1, 1), (5, 5)) sig=cPcbbbalm cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    #  76 val=(2, 10) ori=1 mi= 59 sp=((1, 1), (5, 5)) sig=cPcbbbali cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    #  78 val=(2, 10) ori=1 mi= 59 sp=((1, 1), (5, 5)) sig=cPcbbbali cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    #  80 val=(2, 10) ori=1 mi= 59 sp=((1, 1), (5, 5)) sig=cPcbbbalm cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    #  82 val=(2, 10) ori=1 mi= 59 sp=((1, 1), (5, 5)) sig=cPcbbbalm cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    #  84 val=(2, 10) ori=1 mi= 59 sp=((1, 1), (5, 5)) sig=cPcbbbali cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    #  86 val=(2, 10) ori=0 mi= 67 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  88 val=(2, 10) ori=0 mi= 67 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  90 val=(2, 10) ori=0 mi= 67 sp=((1, 1), (5, 5)) sig=cPcbbbajk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    #  92 val=(2, 10) ori=1 mi= 68 sp=((1, 1), (5, 5)) sig=cPcbbbalm cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    #  94 val=(2, 10) ori=1 mi= 68 sp=((1, 1), (5, 5)) sig=cPcbbbali cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    #  96 val=(2, 10) ori=1 mi= 68 sp=((1, 1), (5, 5)) sig=cPcbbbali cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    #  98 val=(2, 10) ori=1 mi= 68 sp=((1, 1), (5, 5)) sig=cPcbbbali cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 100 val=(2, 10) ori=1 mi= 68 sp=((1, 1), (5, 5)) sig=cPcbbbalm cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 102 val=(2, 10) ori=1 mi= 68 sp=((1, 1), (5, 5)) sig=cPcbbbalm cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 104 val=(2, 10) ori=1 mi= 68 sp=((1, 1), (5, 5)) sig=cPcbbbalm cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 106 val=(2, 10) ori=1 mi= 68 sp=((1, 1), (5, 5)) sig=cPcbbbalm cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 108 val=(2, 10) ori=1 mi= 68 sp=((1, 1), (5, 5)) sig=cPcbbbalm cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 110 val=(2, 10) ori=1 mi= 68 sp=((1, 1), (5, 5)) sig=cPcbbbali cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 112 val=(2, 10) ori=1 mi= 68 sp=((1, 1), (5, 5)) sig=cPcbbbali cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 114 val=(2, 10) ori=1 mi= 68 sp=((1, 1), (5, 5)) sig=cPcbbbali cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 116 val=(2, 10) ori=0 mi= 70 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 118 val=(2, 10) ori=0 mi= 70 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 120 val=(2, 10) ori=0 mi= 70 sp=((1, 1), (5, 5)) sig=cPcbbbajk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 122 val=(2, 10) ori=1 mi= 71 sp=((1, 1), (5, 5)) sig=cPcbbbadu cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 124 val=(2, 10) ori=1 mi= 71 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 126 val=(2, 10) ori=1 mi= 71 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 128 val=(2, 10) ori=1 mi= 71 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 130 val=(2, 10) ori=1 mi= 71 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 132 val=(2, 10) ori=1 mi= 71 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 134 val=(2, 10) ori=1 mi= 71 sp=((1, 1), (5, 5)) sig=cPcbbbadu cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 136 val=(2, 10) ori=1 mi= 71 sp=((1, 1), (5, 5)) sig=cPcbbbadu cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 138 val=(2, 10) ori=1 mi= 71 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 140 val=(2, 10) ori=1 mi= 71 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 142 val=(2, 10) ori=1 mi= 71 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 144 val=(2, 10) ori=1 mi= 71 sp=((1, 1), (5, 5)) sig=cPcbbbadu cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 146 val=(2, 10) ori=1 mi= 71 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 148 val=(2, 10) ori=1 mi= 71 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 150 val=(2, 10) ori=1 mi= 71 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 152 val=(2, 10) ori=1 mi= 71 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 154 val=(2, 10) ori=1 mi= 71 sp=((1, 1), (5, 5)) sig=cPcbbbadu cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 156 val=(2, 10) ori=1 mi= 71 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 158 val=(2, 10) ori=0 mi= 73 sp=((1, 1), (5, 5)) sig=cPcbbbajk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 160 val=(2, 10) ori=0 mi= 73 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 162 val=(2, 10) ori=0 mi= 73 sp=((1, 1), (5, 5)) sig=cPcbbbajk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 164 val=(2, 10) ori=0 mi= 74 sp=((1, 1), (5, 5)) sig=cPcbbbajk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 166 val=(2, 10) ori=0 mi= 74 sp=((1, 1), (5, 5)) sig=cPcbbbajk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 168 val=(2, 10) ori=0 mi= 74 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 170 val=(2, 10) ori=0 mi= 82 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 172 val=(2, 10) ori=0 mi= 82 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 174 val=(2, 10) ori=0 mi= 82 sp=((1, 1), (5, 5)) sig=cPcbbbajk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 176 val=(2, 10) ori=0 mi= 83 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 178 val=(2, 10) ori=0 mi= 83 sp=((1, 1), (5, 5)) sig=cPcbbbajk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 180 val=(2, 10) ori=0 mi= 83 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 182 val=(2, 10) ori=1 mi= 85 sp=((1, 1), (5, 5)) sig=cPcbbbalm cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 184 val=(2, 10) ori=1 mi= 85 sp=((1, 1), (5, 5)) sig=cPcbbbali cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 186 val=(2, 10) ori=1 mi= 85 sp=((1, 1), (5, 5)) sig=cPcbbbalm cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 188 val=(2, 10) ori=1 mi= 85 sp=((1, 1), (5, 5)) sig=cPcbbbali cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 190 val=(2, 10) ori=1 mi= 85 sp=((1, 1), (5, 5)) sig=cPcbbbalm cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 192 val=(2, 10) ori=1 mi= 85 sp=((1, 1), (5, 5)) sig=cPcbbbali cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 194 val=(2, 10) ori=1 mi= 85 sp=((1, 1), (5, 5)) sig=cPcbbbalm cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 196 val=(2, 10) ori=1 mi= 85 sp=((1, 1), (5, 5)) sig=cPcbbbalm cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 198 val=(2, 10) ori=1 mi= 85 sp=((1, 1), (5, 5)) sig=cPcbbbali cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 200 val=(2, 10) ori=1 mi= 85 sp=((1, 1), (5, 5)) sig=cPcbbbali cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 202 val=(2, 10) ori=1 mi= 85 sp=((1, 1), (5, 5)) sig=cPcbbbalm cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 204 val=(2, 10) ori=1 mi= 85 sp=((1, 1), (5, 5)) sig=cPcbbbali cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 206 val=(2, 10) ori=0 mi= 86 sp=((1, 1), (5, 5)) sig=cPcbbbajk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 208 val=(2, 10) ori=0 mi= 86 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 210 val=(2, 10) ori=0 mi= 86 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 212 val=(2, 10) ori=1 mi= 88 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 214 val=(2, 10) ori=1 mi= 88 sp=((1, 1), (5, 5)) sig=cPcbbbadu cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 216 val=(2, 10) ori=1 mi= 88 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 218 val=(2, 10) ori=1 mi= 88 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 220 val=(2, 10) ori=1 mi= 88 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 222 val=(2, 10) ori=1 mi= 88 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 224 val=(2, 10) ori=1 mi= 88 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 226 val=(2, 10) ori=1 mi= 88 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 228 val=(2, 10) ori=1 mi= 88 sp=((1, 1), (5, 5)) sig=cPcbbbadu cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 230 val=(2, 10) ori=1 mi= 88 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 232 val=(2, 10) ori=1 mi= 88 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 234 val=(2, 10) ori=1 mi= 88 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 236 val=(2, 10) ori=1 mi= 88 sp=((1, 1), (5, 5)) sig=cPcbbbadu cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 238 val=(2, 10) ori=1 mi= 88 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 240 val=(2, 10) ori=1 mi= 88 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 242 val=(2, 10) ori=1 mi= 88 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 244 val=(2, 10) ori=1 mi= 88 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 246 val=(2, 10) ori=1 mi= 88 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 248 val=(2, 10) ori=0 mi= 89 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 250 val=(2, 10) ori=0 mi= 89 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 252 val=(2, 10) ori=0 mi= 89 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 254 val=(2, 10) ori=1 mi= 97 sp=((1, 1), (5, 5)) sig=cPcbbbadu cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 256 val=(2, 10) ori=1 mi= 97 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 258 val=(2, 10) ori=1 mi= 97 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 260 val=(2, 10) ori=1 mi= 97 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 262 val=(2, 10) ori=1 mi= 97 sp=((1, 1), (5, 5)) sig=cPcbbbadu cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 264 val=(2, 10) ori=1 mi= 97 sp=((1, 1), (5, 5)) sig=cPcbbbadu cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 266 val=(2, 10) ori=1 mi= 97 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 268 val=(2, 10) ori=1 mi= 97 sp=((1, 1), (5, 5)) sig=cPcbbbadu cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 270 val=(2, 10) ori=1 mi= 97 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 272 val=(2, 10) ori=1 mi= 97 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 274 val=(2, 10) ori=1 mi= 97 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 276 val=(2, 10) ori=1 mi= 97 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 278 val=(2, 10) ori=1 mi= 97 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 280 val=(2, 10) ori=1 mi= 97 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 282 val=(2, 10) ori=1 mi= 97 sp=((1, 1), (5, 5)) sig=cPcbbbadu cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 284 val=(2, 10) ori=1 mi= 97 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 286 val=(2, 10) ori=1 mi= 97 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 288 val=(2, 10) ori=1 mi= 97 sp=((1, 1), (5, 5)) sig=cPcbbbadh cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 290 val=(2, 10) ori=0 mi= 98 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 292 val=(2, 10) ori=0 mi= 98 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 294 val=(2, 10) ori=0 mi= 98 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 296 val=(2, 10) ori=0 mi=100 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 298 val=(2, 10) ori=0 mi=100 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 300 val=(2, 10) ori=0 mi=100 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 302 val=(2, 10) ori=0 mi=101 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 304 val=(2, 10) ori=0 mi=101 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 306 val=(2, 10) ori=0 mi=101 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 308 val=(2, 10) ori=0 mi=103 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 310 val=(2, 10) ori=0 mi=103 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 312 val=(2, 10) ori=0 mi=103 sp=((1, 1), (5, 5)) sig=cPcbbbabk cusp=1 vol=0.0000000000 H1=Z sol=contains flat tetrahedra
+    # 314 val=(2, 10) ori=1 mi=104 sp=((1, 1), (5, 5)) sig=cPcbbbalm cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 316 val=(2, 10) ori=1 mi=104 sp=((1, 1), (5, 5)) sig=cPcbbbali cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 318 val=(2, 10) ori=1 mi=104 sp=((1, 1), (5, 5)) sig=cPcbbbalm cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 320 val=(2, 10) ori=1 mi=104 sp=((1, 1), (5, 5)) sig=cPcbbbali cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 322 val=(2, 10) ori=1 mi=104 sp=((1, 1), (5, 5)) sig=cPcbbbalm cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 324 val=(2, 10) ori=1 mi=104 sp=((1, 1), (5, 5)) sig=cPcbbbali cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 326 val=(2, 10) ori=1 mi=104 sp=((1, 1), (5, 5)) sig=cPcbbbalm cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 328 val=(2, 10) ori=1 mi=104 sp=((1, 1), (5, 5)) sig=cPcbbbali cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 330 val=(2, 10) ori=1 mi=104 sp=((1, 1), (5, 5)) sig=cPcbbbali cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 332 val=(2, 10) ori=1 mi=104 sp=((1, 1), (5, 5)) sig=cPcbbbalm cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 334 val=(2, 10) ori=1 mi=104 sp=((1, 1), (5, 5)) sig=cPcbbbalm cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+    # 336 val=(2, 10) ori=1 mi=104 sp=((1, 1), (5, 5)) sig=cPcbbbali cusp=1 vol=0.0000000000 H1=Z/3 + Z sol=contains flat tetrahedra
+
+[E] 耗时 44.5s，本片处理 168 张（该价数共 336 张）
+
+[F] 本片汇总
+    几何（全正定向且体积>0）：0 张   其中可定向 0 张
+
+    非几何者的原因分布（价数 × 可定向 × 原因）：
+        (2, 10)  ori=0  contains flat tetrahedra               48
+        (2, 10)  ori=1  contains flat tetrahedra              120
+
+    按价数 × 可定向的几何判定：
+        (2, 10)  ori=1  120 张，几何   0 张，体积取值 {0.0: 120}
+        (2, 10)  ori=0   48 张，几何   0 张，体积取值 {0.0: 48}
