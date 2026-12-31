@@ -1,0 +1,60 @@
+================================================================================================
+M7c-56  完备性把「该数几个」夹到 2
+================================================================================================
+
+[A] (vol, cusp, sol) 交叉
+    共 672 张；cusp 取值集合 = [1]
+
+    vol                 cusp     表数    类数  sol                                sig / H1
+    0.0000000000           1    336     6  contains flat tetrahedra           cPcbbbabk,cPcbbbadh,cPcbbbadu,cPcbbbajk,cPcbbbali,cPcbbbalm  H1=Z
+    0.0000000000           1    188     2  contains degenerate tetrahedra     cMcabbile,cPcbbbdei  H1=Z
+    0.0000001140           1      8     1  contains degenerate tetrahedra     cPcbbbdei  H1=Z
+    0.0000001230           1     12     1  contains degenerate tetrahedra     cPcbbbdei  H1=Z
+    0.0000001250           1      8     1  contains degenerate tetrahedra     cPcbbbdei  H1=Z
+    0.0000002150           1      8     1  contains degenerate tetrahedra     cPcbbbdei  H1=Z
+    1.8319311880           1     64     1  all tetrahedra positively oriented cPcbbbchn  H1=Z/2 + Z
+    2.0298832130           1     48     2  all tetrahedra positively oriented cPcbbbdxm,cPcbbbiht  H1=Z/5 + Z
+
+    sol 三型合计：contains flat tetrahedra:336  contains degenerate tetrahedra:224  all tetrahedra positively oriented:112
+    全部 cusp=1 ⟹ 没有闭合流形混入，故 §B 的尖点下界适用。
+
+[B] 下界判决（纯定理，不依赖任何数值判据）
+    Cao-Meyerhoff 2001：可定向、完备、有限体积、带尖点的双曲 3-流形，
+      最小体积 = 2*v_tet = 2.0298832128，等号只在 figure-8 补及其 sister 上。
+
+    vol                 cusp       类数 判决
+    0.0000000000           1        6 非几何（Vol=0，flat/degenerate）⟹ 出局
+    0.0000000000           1        2 非几何（Vol=0，flat/degenerate）⟹ 出局
+    0.0000001140           1        1 Vol < 2*v_tet ⟹ 必非完备（定理）⟹ 出局
+    0.0000001230           1        1 Vol < 2*v_tet ⟹ 必非完备（定理）⟹ 出局
+    0.0000001250           1        1 Vol < 2*v_tet ⟹ 必非完备（定理）⟹ 出局
+    0.0000002150           1        1 Vol < 2*v_tet ⟹ 必非完备（定理）⟹ 出局
+    1.8319311880           1        1 Vol < 2*v_tet ⟹ 必非完备（定理）⟹ 出局
+    2.0298832130           1        2 Vol = 2*v_tet 取等 ⟹ 只能是极值流形 ⟹ 存活（再经 ω 处抛物核验）
+
+    按类计：非几何（Vol=0，flat -> 8 类；Vol < 2*v_tet  -> 5 类；Vol = 2*v_tet  -> 2 类
+
+[C] 三个候选口径的最终裁决
+    11 类（全部有解）  : 含 8 个 Vol=0 + 1 个 Vol=2G ⟹ 非完备 ⟹ 出局
+     4 类（有体积）    : 其中 1 个 Vol=1.8319311884 < 2*v_tet ⟹ 非完备 ⟹ 出局
+     2 类（口径 A）    : Vol=2.0298832128 取等，且 ω 处周线抛物 48/48 ⟹ 唯一存活
+    16 / 48（标号）    : 无位置结构 ⟹ 出局（理由不是「贴靶可疑」）
+
+    附加对照：若某族允许闭合流形，下界应换成 Weeks 的 0.9427073628；
+      本族 672 张全部 cusp=1，故此处不适用，仅记录以防串用。
+
+[D] 读数
+    S(1) = ln c_1 = ln2 = 0.6931472
+    pi / ln2 = 4.53236014      ln2 / pi = 0.220636  (-77.94%)
+    这是**绝对值**读数（面积律 S=A/4l_P^2 是绝对值关系）；
+    与 M7c-53/54 的「增长率 0.5」不同量（M7c-55 §3 已撤回那个比较）。
+
+    但 M7c-55 §2 已判：A 在这族里不含尺寸，故 A/4 在此族本就不能检验。
+    本行只把「唯一存活口径的读数」写在纸上，不作 A/4 的判决。
+
+[E] 判决
+    N1  672 张全部 cusp=1；sol 三型；有体积 6 类中 1 类 Vol=2G<2*v_tet。
+    N2  由定理，Vol<2*v_tet 且 cusp=1 者必非完备 —— 该否决不依赖数值判据。
+    N3  存活的是 Vol=2*v_tet 取等的 2 类（cPcbbbdxm、cPcbbbiht = m003/m004）。
+    N4  「该数几个」不是定义选择，是三条判据的唯一交集：答案 2。
+    N5  16/48 出局的理由是「无位置结构」；标号要成为态需先有位置。
