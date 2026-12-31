@@ -1,0 +1,62 @@
+====================================================================================================
+M7c-61  4-单形复形粒度 → SnapPy census 编号：离散化冗余度表
+====================================================================================================
+
+[0] 读入 672 行，分片计数：2100:168  2101:168  480:144  481:144  66:48
+    合计核对：672（M7c-50 应为 672）
+
+[A] 按 (vol, sig, sol) 分箱：4-单形复形粒度下的原始分布
+    vol              sig              张数   H1类  sol                                            价数
+    2.0298832130     cPcbbbdxm        24     1  all tetrahedra positively oriented             6-6
+    2.0298832130     cPcbbbiht        24     1  all tetrahedra positively oriented             6-6
+    1.8319311880     cPcbbbchn        64     1  all tetrahedra positively oriented             4-8
+    0.0000002150     cPcbbbdei         8     1  contains degenerate tetrahedra                 4-8
+    0.0000001250     cPcbbbdei         8     1  contains degenerate tetrahedra                 4-8
+    0.0000001230     cPcbbbdei        12     1  contains degenerate tetrahedra                 4-8
+    0.0000001140     cPcbbbdei         8     1  contains degenerate tetrahedra                 4-8
+    0.0000000000     cMcabbile       128     1  contains degenerate tetrahedra                 4-8
+    0.0000000000     cPcbbbabk        64     1  contains flat tetrahedra                       2-10
+    0.0000000000     cPcbbbadh        96     1  contains flat tetrahedra                       2-10
+    0.0000000000     cPcbbbadu        48     1  contains flat tetrahedra                       2-10
+    0.0000000000     cPcbbbajk        32     1  contains flat tetrahedra                       2-10
+    0.0000000000     cPcbbbali        48     1  contains flat tetrahedra                       2-10
+    0.0000000000     cPcbbbalm        48     1  contains flat tetrahedra                       2-10
+    0.0000000000     cPcbbbdei        60     1  contains degenerate tetrahedra                 4-8
+
+    不同 sig 总数 = 11（这就是 identify 需要跑的次数的上界）
+    不同 (vol, sig) 组合 = 15
+
+[B] 体积分层（census 只能装双曲流形，故先分层）
+    V0       Vol=0（flat/degenerate，非双曲）               张数  524   sig 8 个
+    2G       Vol=2G=1.8319311880（非 census 极值）         张数    0   sig 0 个
+    2vtet    Vol=2*v_tet=2.0298832128（极小流形）           张数   48   sig 2 个
+    other    其他体积                                     张数  100   sig 2 个
+
+    ⟹ 能被 census 装下的只有 Vol>0 的 148 张；其余 524 张在双曲 census 里根本不存在，
+      它们的冗余度只能在组合层（同构类）上算，不能对 census。
+
+[C] 对 Vol>0 的每个不同 sig 调一次 census.identify()
+    待 identify 的 sig：4 个
+    sig            张数         census.identify        tetrahedral.identify   vol
+    cPcbbbchn      64         False                  False                  1.8319311884
+    cPcbbbdei      36         False                  False                  0.0000001230
+    cPcbbbdxm      24         m003(0,0)              otet02_00000(0,0)      2.0298832128
+    cPcbbbiht      24         m004(0,0)              otet02_00001(0,0)      2.0298832128
+
+[D] 冗余度：每个 census 编号在「4-单形复形粒度」下有几个原像
+    census 编号                    张数    sig 数 冗余度 = 张数/sig数
+    False                       100        2 50.000
+    m003(0,0)                    24        1 24.000
+    m004(0,0)                    24        1 24.000
+    合计                          148        4
+
+[E] Vol=0 那层（不能进 census）：按 (val, sol) 的同构类做冗余度
+    价数           sol                                                张数   sig 数
+    2-10         contains flat tetrahedra                          336       6
+    4-8          contains degenerate tetrahedra                    188       2
+
+[F] 判决
+    F1  672 张里 Vol>0 的只有 148 张（22.02%）；Vol=0 的 524 张在双曲 census 里无对应物。
+    F2  Vol>0 的不同 sig 只有 4 个 ⟹ 4-单形复形粒度相对 SnapPy 三角剖分是高度冗余的。
+    F3  冗余度的分母（sig）不是 1，说明这一步不能省：一个 sig 对应多个 4-单形复形。
+    F4  对 census 的对照只在 F2 这几个 sig 上成立；其余只能报「无对应物」。
