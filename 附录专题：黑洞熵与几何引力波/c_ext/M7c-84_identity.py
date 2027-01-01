@@ -16,11 +16,12 @@ def get_sig(M):
 
 groups = {2:["m003","m004"],
           4:["m202","m203","m204","m205","m206","m207"],
-          5:["m410","m412"]}
+          5:["m410","m412"],
+          6:["s955","s956","s957","s958","s959","s960","s961"]}
 
-print("="*118)
-print(f"{'T':>2s} {'成员':>7s} {'体积':>15s} {'m':>6s} {'尖点':>3s} {'H1':>16s} {'isosig':>16s}  识别")
-print("="*118)
+print("="*124)
+print(f"{'T':>2s} {'成员':>7s} {'体积':>15s} {'m':>8s} {'尖点':>3s} {'H1':>22s} {'isosig':>28s}  识别")
+print("="*124)
 rows = []
 for T, names in groups.items():
     for nm in names:
@@ -30,21 +31,35 @@ for T, names in groups.items():
         try: ident = str(M.identify())
         except Exception as e: ident = f"(err:{type(e).__name__})"
         rows.append((T, nm, v, m, cusps, str(h1), sig, ident))
-        print(f"{T:>2d} {nm:>7s} {v:>15.13f} {mp.nstr(m,6):>6s} {cusps:>3d} {str(h1):>16s} {sig:>16s}  {ident}")
-print("="*118)
+        print(f"{T:>2d} {nm:>7s} {v:>15.13f} {mp.nstr(m,8):>8s} {cusps:>3d} {str(h1):>22s} {sig:>28s}  {ident}")
+print("="*124)
 print()
-print("[判读]")
-print(f"  成员数 = {len(rows)}")
+print("[统计]")
+print(f"  成员总数 = {len(rows)}")
 sig_ = {}
 for T,nm,v,m,c,h,sig,ident in rows:
-    sig_.setdefault(sig, []).append((T,nm,ident))
+    sig_.setdefault(sig, []).append(nm)
 print(f"  不同 isosig 数 = {len(sig_)}")
 for sig, lst in sig_.items():
-    print(f"    {sig:>16s}: {[x[1] for x in lst]}  ->  {lst[0][2]}")
+    if len(lst) > 1:
+        print(f"    重复! {sig}: {lst}")
+print(f"  无重复" if len(sig_)==len(rows) else "  有重复")
 print()
-print("[体积是否重复]")
-vmap = {}
+print("[按 T 的尖点分布]")
+for T in sorted(groups):
+    sub = [r for r in rows if r[0]==T]
+    c1 = sum(1 for r in sub if r[4]==1); c2 = sum(1 for r in sub if r[4]==2); co = len(sub)-c1-c2
+    print(f"  T={T}: 共 {len(sub)} 个；单尖点 {c1}，双尖点 {c2}，其他 {co}")
+print()
+print("[按 T 的体积是否唯一]")
+for T in sorted(groups):
+    sub = [r for r in rows if r[0]==T]
+    vs = set(round(r[2],10) for r in sub)
+    print(f"  T={T}: 体积值 {len(vs)} 种  {sorted(vs)}")
+print()
+print("[H1 分组（同型不同流形提示）]")
+h1map = {}
 for T,nm,v,m,c,h,sig,ident in rows:
-    vmap.setdefault(round(v,10), []).append(nm)
-for v, lst in sorted(vmap.items()):
-    print(f"  V={v:.10f}  成员 {lst}")
+    h1map.setdefault(h, []).append(nm)
+for h, lst in sorted(h1map.items(), key=lambda x:-len(x[1])):
+    print(f"  {h:>22s}  x{len(lst)}  {lst}")
