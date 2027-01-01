@@ -1,0 +1,39 @@
+[A] 目标 6 个的 cusp 拓扑与 edge_valences
+  m202: T=4 cusps=2 ev={6: 4} cusp_topology=['torus cusp', 'torus cusp']
+       shape_is_omega=[True, True, True, True]
+  m203: T=4 cusps=2 ev={6: 4} cusp_topology=['torus cusp', 'torus cusp']
+       shape_is_omega=[True, True, True, True]
+  m204: T=4 cusps=2 ev={6: 4} cusp_topology=['Klein bottle cusp', 'Klein bottle cusp']
+       shape_is_omega=[True, True, True, True]
+  m205: T=4 cusps=2 ev={6: 4} cusp_topology=['Klein bottle cusp', 'Klein bottle cusp']
+       shape_is_omega=[True, True, True, True]
+  m206: T=4 cusps=1 ev={6: 4} cusp_topology=['torus cusp']
+       shape_is_omega=[True, True, True, True]
+  m207: T=4 cusps=1 ev={6: 4} cusp_topology=['torus cusp']
+       shape_is_omega=[True, True, True, True]
+
+[B] 文献 otet04 的 isosig 构造后与 6 个目标做 is_isometric_to（纪律 240）
+  otet04_0000  sig=eLMkbbdddemdxi  T=4 cusps=2 vol=4.05976642564 H1=Z + Z ev={6: 4}
+      *** 同构于 m202 ***
+  otet04_0000  sig=jLLzzQQccdffihhiiqffofafoaa  T=9 cusps=2 vol=4.05976642564 H1=Z + Z ev={3: 6, 6: 2, 24: 1}
+      *** 同构于 m202 ***
+  otet04_0001  sig=eLMkbcddddedde  T=4 cusps=2 vol=4.05976642564 H1=Z + Z ev={6: 4}
+      *** 同构于 m203 ***
+  otet04_0001  sig=gLLPQccdefffqffaaof  T=6 cusps=2 vol=4.05976642564 H1=Z + Z ev={3: 4, 12: 2}
+      *** 同构于 m203 ***
+  otet04_0002  sig=eLMkbcdddhxqdu  T=4 cusps=1 vol=4.05976642564 H1=Z/5 + Z ev={6: 4}
+      *** 同构于 m206 ***
+  otet04_0002  sig=eLMkbcdddhxqdu  T=4 cusps=1 vol=4.05976642564 H1=Z/5 + Z ev={6: 4}
+      *** 同构于 m206 ***
+  otet04_0003  sig=eLMkbcdddhxqlm  T=4 cusps=1 vol=4.05976642564 H1=Z/3 + Z/3 + Z ev={6: 4}
+      *** 同构于 m207 ***
+  otet04_0003  sig=eLMkbcdddhxqlm  T=4 cusps=1 vol=4.05976642564 H1=Z/3 + Z/3 + Z ev={6: 4}
+      *** 同构于 m207 ***
+
+[C] 结论：谁在文献里、谁不在
+  m202: 在文献 [('otet04_0000', 'eLMkbbdddemdxi'), ('otet04_0000', 'jLLzzQQccdffihhiiqffofafoaa')]
+  m203: 在文献 [('otet04_0001', 'eLMkbcddddedde'), ('otet04_0001', 'gLLPQccdefffqffaaof')]
+  m204: *** 不在文献（同构比对也找不到） ***
+  m205: *** 不在文献（同构比对也找不到） ***
+  m206: 在文献 [('otet04_0002', 'eLMkbcdddhxqdu'), ('otet04_0002', 'eLMkbcdddhxqdu')]
+  m207: 在文献 [('otet04_0003', 'eLMkbcdddhxqlm'), ('otet04_0003', 'eLMkbcdddhxqlm')]

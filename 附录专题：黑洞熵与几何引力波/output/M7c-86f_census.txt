@@ -1,0 +1,18 @@
+[1] 用 find 快速定位（不扫全表）
+  m204: find 失败 OperationalError: no such column: m204
+  m205: find 失败 OperationalError: no such column: m205
+  m203: find 失败 OperationalError: no such column: m203
+
+[2] 可定向双尖点流形的 H1 秩下界检验（代数硬判据）
+     可定向 c 尖点流形：b1 >= c（每个 cusp 的边界环给独立同调类）
+  m202: cusps=2 H1=Z + Z b1=2  需 b1>=2 -> 满足
+  m203: cusps=2 H1=Z + Z b1=2  需 b1>=2 -> 满足
+  m204: cusps=2 H1=Z/2 + Z b1=1  需 b1>=2 -> 违反
+  m205: cusps=2 H1=Z/2 + Z b1=1  需 b1>=2 -> 违反
+  m206: cusps=1 H1=Z/5 + Z b1=1  需 b1>=1 -> 满足
+  m207: cusps=1 H1=Z/3 + Z/3 + Z b1=1  需 b1>=1 -> 满足
+
+[3] 定向判定的三条独立证据汇总
+  m203: cusp=['torus cusp', 'torus cusp']  覆盖比=None  H1=Z + Z b1=2 cusps=2
+  m204: cusp=['Klein bottle cusp', 'Klein bottle cusp']  覆盖比=2.0  H1=Z/2 + Z b1=1 cusps=2
+  m205: cusp=['Klein bottle cusp', 'Klein bottle cusp']  覆盖比=2.0  H1=Z/2 + Z b1=1 cusps=2

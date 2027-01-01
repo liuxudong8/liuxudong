@@ -1,0 +1,25 @@
+[1] 6 个成员的 cusp 拓扑 与 剖分可定向性
+  m202: cusps=['torus cusp', 'torus cusp']  tri.is_orientable=失败:AttributeError  H1=Z + Z  vol=4.05976642564
+  m203: cusps=['torus cusp', 'torus cusp']  tri.is_orientable=失败:AttributeError  H1=Z + Z  vol=4.05976642564
+  m204: cusps=['Klein bottle cusp', 'Klein bottle cusp']  tri.is_orientable=失败:AttributeError  H1=Z/2 + Z  vol=4.05976642564
+  m205: cusps=['Klein bottle cusp', 'Klein bottle cusp']  tri.is_orientable=失败:AttributeError  H1=Z/2 + Z  vol=4.05976642564
+  m206: cusps=['torus cusp']  tri.is_orientable=失败:AttributeError  H1=Z/5 + Z  vol=4.05976642564
+  m207: cusps=['torus cusp']  tri.is_orientable=失败:AttributeError  H1=Z/3 + Z/3 + Z  vol=4.05976642564
+
+[2] 若不可定向，二重可定向覆盖体积应翻倍
+  m203.orientation_cover(): 失败 ValueError
+  m203: 无可用覆盖方法
+  m204.orientation_cover(): T=8 cusps=2 vol=8.11953285128  比值=2.000000
+  m205.orientation_cover(): T=8 cusps=2 vol=8.11953285128  比值=2.000000
+
+[3] 交叉核对 Vesnin 表（可定向:不可定向）
+   T | Vesnin(or,non-or) | 两者和 | 我们 | 一致
+   2 | (  2,  0)        |     2  |    2 | 一致
+   3 | (  0,  0)        |     0  |    0 | 一致
+   4 | (  4,  2)        |     6  |    6 | 一致
+   5 | (  2,  8)        |    10  |    2 | 不一致
+   6 | (  7, 10)        |    17  |    7 | 不一致
+   7 | (  1,  1)        |     2  |    1 | 不一致
+   8 | ( 13,  6)        |    19  |   13 | 不一致
+   9 | (  1,  6)        |     7  |    1 | 不一致
+  合计（ours T<=9）: or=30  non-or=33  总=32
