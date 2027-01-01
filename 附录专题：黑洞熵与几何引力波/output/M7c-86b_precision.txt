@@ -1,0 +1,29 @@
+[说明] 论文 otet04 只有 4 个，我们数出 6 个（m202-m207）。
+       逐个看 m202-m207 的高精度体积与 4*v_tet 的差
+
+  4*v_tet = 4.0597664256386144
+
+  m202: ntet=4  V=4.0597664256
+        V-4v_tet = -3.86144e-11   rel=-9.511e-12
+  m203: ntet=4  V=4.05976642564
+        V-4v_tet = 1.3856e-12   rel=3.413e-13
+  m204: ntet=4  V=4.0597664256
+        V-4v_tet = -3.86144e-11   rel=-9.511e-12
+  m205: ntet=4  V=4.05976642564
+        V-4v_tet = 1.3856e-12   rel=3.413e-13
+  m206: ntet=4  V=4.0597664256
+        V-4v_tet = -3.86144e-11   rel=-9.511e-12
+  m207: ntet=4  V=4.0597664256
+        V-4v_tet = -3.86144e-11   rel=-9.511e-12
+
+[棱价数] 用 _get_tetrahedra_gluing_data 算每个成员的各棱价数
+     m202 失败: ValueError: too many values to unpack (expected 2)
+     m203 失败: ValueError: too many values to unpack (expected 2)
+     m204 失败: ValueError: too many values to unpack (expected 2)
+     m205 失败: ValueError: too many values to unpack (expected 2)
+     m206 失败: ValueError: too many values to unpack (expected 2)
+     m207 失败: ValueError: too many values to unpack (expected 2)
+     m410 失败: ValueError: too many values to unpack (expected 2)
+     m412 失败: ValueError: too many values to unpack (expected 2)
+     s955 失败: ValueError: too many values to unpack (expected 2)
+   t12833 失败: ValueError: too many values to unpack (expected 2)
