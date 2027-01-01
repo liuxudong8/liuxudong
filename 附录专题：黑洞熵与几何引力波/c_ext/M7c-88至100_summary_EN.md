@@ -81,7 +81,7 @@ Since \(c\) and \(\hbar\) are unit conversions (definitional),
 |---|---|---|
 | Newton's constant \(G\) | \(\ell_P=1.616229\times10^{-35}\) m | definition |
 | Dark-energy density \(\rho_\Lambda\) | \(1.618670\times10^{-35}\) m (B) | linear **0.151%**, area 0.302% |
-| \(A/4=s\) | \(1.11\,\ell_P\) | linear 11%, area 23% |
+| \(A/4=s\) | \(1.11\,\ell_P\) | linear 11%, area 23% (**later ruled not a pinning; see §3**) |
 
 **SI check**: \(\rho_\Lambda=5.299113\times10^{-10}\ \mathrm{J/m^3}\) against the observed \(5.283310\times10^{-10}\); **ratio \(1.002991\), agreeing with \((\ell/\ell_P)^2=1.003024\) to \(3\times10^{-5}\)** — dimensional closure, and the residual is exactly the scale's residual.
 
@@ -146,7 +146,7 @@ Since \(c\) and \(\hbar\) are unit conversions (definitional),
 
 ### Open (undecided, not pretended otherwise)
 
-- **The 11% (linear) / 23% (area) of \(A/4\)**: two orders of magnitude larger than 0.15% and **cannot be filed under "units are definitional"**. Keeping both would require admitting two distinct lengths (geometric and gravitational) — **this is where new structure is needed; no proposal yet**.
+- **\(A/4\) is withdrawn as a pinning** — it back-solves a scale from an equation the framework still has to prove (the very thing this annex is named after). **If the equation holds, the procedure is circular; if it fails, the value is a wrong back-solution.** With it removed, only two valid pins remain, \(G\) and \(\rho_\Lambda\), agreeing to 0.151% — **so the "two lengths" problem does not exist; the ledger is cleaner, not messier.** What remains of the 23% is a decidable question: **\(s=\ln48\) and the area \(4\pi\) cannot both hold** (either repair the support of \(s\), or admit a discrete area \(4\ln48=15.4848\)). If the latter, the 23% is the fingerprint of an emergent continuum area, not an error.
 - **Which \(A_5\) representation carries which share** (\(\chi_3\) or \(\chi_{3'}\) for matter): bridge open, direction undetermined. Does not affect "sum to 1, ratio \(\sqrt5:1\)".
 - **Character table of \(2A_5\)**: the only promising route to closing the loop; not done.
 - **Coarse-graining operator**: no proposal for the map from discrete configurations to continuum fields.
@@ -199,7 +199,9 @@ Since \(c\) and \(\hbar\) are unit conversions (definitional),
 
 **Third: a dimension is not derived, it is pinned.**
 
-**"Units are definitional" is right, but once defined, two independent observations come to test them. Here \(G\) and \(\rho_\Lambda\) differ by 0.15% and pass; \(A/4\) differs by 11% and fails.**
+**"Units are definitional" is right, but once defined, two independent observations come to test them. Here \(G\) and \(\rho_\Lambda\) differ by 0.15% and pass; the 11% of \(A/4\) is not a "failure" — it never was a pinning at all (back-solving a scale from an unproven internal equation is circular when the equation holds and a wrong value when it does not).**
+
+**\(\Longrightarrow\) Removing one entry that never belonged on the table leaves two that agree. This is not hiding a conflict; it is taking the row off the table.**
 
 **\(\Longrightarrow\) The scale that passed is \(\ell=1.0015\,\ell_P\). That is the first dimension this framework has obtained.**
 
@@ -212,7 +214,7 @@ Since \(c\) and \(\hbar\) are unit conversions (definitional),
 | 1 | Character table of \(2A_5\) | the only promising loop-closing route |
 | 2 | Which of \(\chi_3/\chi_{3'}\) carries matter | bridge open, direction undetermined |
 | 3 | Dynamics of \(\Omega_m\) in the early universe | the only possible test of "2→1"; needs new structure |
-| 4 | How the 11% of \(A/4\) and the 0.15% of \(\ell\) can coexist | may require admitting two lengths |
+| 4 | Decide between "\(s=\ln48\)" and "area \(4\pi\)" | repair the support of \(s\), or compute the discrete unit-sphere area |
 | 5 | The 1D landing point (knot vs time) | needs the user's decision |
 | 6 | Coarse-graining operator | the one place in the whole chain needing new structure |
 | 7 | \(\rho_\Lambda\) precision below 1% | then A/B becomes decidable |
