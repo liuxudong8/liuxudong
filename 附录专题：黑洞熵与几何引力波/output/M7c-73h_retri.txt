@@ -1,0 +1,39 @@
+== m015  几何等距应为 4 ==
+  原始剖分           ntet=3   自同构 2
+  canonical      ntet=3   自同构 2
+  randomize#0    ntet=3   自同构 2
+  randomize#1    ntet=3   自同构 2
+  randomize#2    ntet=3   自同构 2
+  randomize#3    ntet=3   自同构 2
+  randomize#4    ntet=3   自同构 2
+  randomize#5    ntet=3   自同构 2
+  randomize#6    ntet=3   自同构 2
+  randomize#7    ntet=3   自同构 2
+  随机化 8 次最大值 = 2  **未命中**
+
+== m009  几何等距应为 4 ==
+  原始剖分           ntet=3   自同构 4
+  canonical      ntet=3   自同构 4
+  randomize#0    ntet=3   自同构 4
+  randomize#1    ntet=3   自同构 4
+  randomize#2    ntet=3   自同构 4
+  randomize#3    ntet=3   自同构 4
+  randomize#4    ntet=3   自同构 4
+  randomize#5    ntet=3   自同构 4
+  randomize#6    ntet=3   自同构 4
+  randomize#7    ntet=3   自同构 4
+  随机化 8 次最大值 = 4  命中
+
+== m003  几何等距应为 8 ==
+  原始剖分           ntet=2   自同构 8
+  canonical      ntet=2   自同构 8
+  randomize#0    ntet=2   自同构 8
+  randomize#1    ntet=2   自同构 8
+  randomize#2    ntet=2   自同构 8
+  randomize#3    ntet=2   自同构 8
+  randomize#4    ntet=2   自同构 8
+  randomize#5    ntet=2   自同构 8
+  randomize#6    ntet=2   自同构 8
+  randomize#7    ntet=2   自同构 8
+  随机化 8 次最大值 = 8  命中
+
