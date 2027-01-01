@@ -1,0 +1,35 @@
+[目标] 6 个 Z+Z 双尖点（m203 已知=6^2_2，不重查）
+       m202 isosig=eLMkbbdddemdxi_BaaBbBba
+     t12836 isosig=iLvAQPcbefgfehhhxaxpxxled_baaBBbbabB
+     t12840 isosig=iLLLQPcceegfghhhiimaimimi_BbaBbacb
+     t12842 isosig=iLLLQPcceegfghhhltataatla_BbaBbBba
+     t12844 isosig=iLLzQPcceegfghhhiiaqduput_aBbababb
+     t12845 isosig=iLLLQPcceegffhhhiiixxmtim_BaBbBbba
+
+[建 HT 链环外空间表]
+  crossings= 1:      0 个  (累计 0, 1s)
+  crossings= 2:      1 个  (累计 1, 1s)
+  crossings= 3:      1 个  (累计 2, 2s)
+  crossings= 4:      2 个  (累计 4, 2s)
+  crossings= 5:      3 个  (累计 7, 3s)
+  crossings= 6:      9 个  (累计 16, 3s)
+  crossings= 7:     16 个  (累计 32, 4s)
+  crossings= 8:     50 个  (累计 82, 5s)
+  crossings= 9:    132 个  (累计 214, 5s)
+  crossings=10:    452 个  (累计 666, 6s)
+  crossings=11:   1559 个  (累计 2225, 9s)
+  crossings=12:   6452 个  (累计 8677, 21s)
+  crossings=13:  28871 个  (累计 37548, 74s)
+  crossings=14: 142963 个  (累计 180511, 357s)
+
+[HT 表规模] 180222 个 isosig，总 180511 个链环，耗时 357s
+
+[比对]
+       m202  =>  未命中
+     t12836  =>  未命中
+     t12840  =>  未命中
+     t12842  =>  未命中
+     t12844  =>  未命中
+     t12845  =>  未命中
+
+[判决] 6 个里命中 0 个

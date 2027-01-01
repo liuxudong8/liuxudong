@@ -1,0 +1,19 @@
+[对照实验] isosig 比对法是否有效？
+  取已知链环 L6a2 (=6^2_2) 的 isosig，与 m203 比
+  L6a2.exterior().isosig() = eLMkbcddddedde_aBBbbaaB
+  m203.isosig()             = eLMkbcddddedde_baBaaBabBb
+  相等? False
+  -> isosig 不同（剖分不同），但流形可能同构。用 is_isometric_to 复核：
+     m203.is_isometric_to(L6a2.exterior()) = True
+
+[再验] 用 HT census 里取一个 2 分量链环，看能否在表里命中它自己
+  样本 K6a3 isosig=eLPkbcddddcwjb_babB
+  重新取同名字 K6a3 isosig=eLPkbcddddcwjb_babB  相等? True
+
+[关键复核] 6 个未命中者，是否与 HT 表里同体积的成员同构？
+       m202 V=4.059766  同体积候选 4 个  -> 无同构
+     t12836 V=8.119533  同体积候选 6 个  -> 命中 L14n38547
+     t12840 V=8.119533  同体积候选 6 个  -> 命中 L10n46
+     t12842 V=8.119533  同体积候选 6 个  -> 无同构
+     t12844 V=8.119533  同体积候选 6 个  -> 无同构
+     t12845 V=8.119533  同体积候选 6 个  -> 命中 L14n24613
