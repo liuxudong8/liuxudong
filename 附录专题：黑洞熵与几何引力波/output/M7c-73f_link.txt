@@ -1,0 +1,37 @@
+== 已知例子的 extends_to_link ==
+  m003 aut=8 H1=Z/5 + Z
+     [0] extends_to_link -> True
+     [1] extends_to_link -> True
+     [2] extends_to_link -> True
+     [3] extends_to_link -> True
+     [4] extends_to_link -> True
+     [5] extends_to_link -> True
+     [6] extends_to_link -> True
+     [7] extends_to_link -> True
+  m004 aut=8 H1=Z
+     [0] extends_to_link -> True
+     [1] extends_to_link -> True
+     [2] extends_to_link -> True
+     [3] extends_to_link -> True
+     [4] extends_to_link -> True
+     [5] extends_to_link -> True
+     [6] extends_to_link -> True
+     [7] extends_to_link -> True
+  m009 aut=4 H1=Z/2 + Z
+     [0] extends_to_link -> True
+     [1] extends_to_link -> True
+     [2] extends_to_link -> True
+     [3] extends_to_link -> True
+  m015 aut=4 H1=Z
+     [0] extends_to_link -> True
+     [1] extends_to_link -> True
+     [2] extends_to_link -> True
+     [3] extends_to_link -> True
+
+== |Aut|=2 的成员上 extends_to_link 的分布（ntet=5,6,7）==
+  ntet=5  总数 163
+     [True, True]               163  (100.0%)
+  ntet=6  总数 724
+     [True, True]               724  (100.0%)
+  ntet=7  总数 2907
+     [True, True]              2907  (100.0%)

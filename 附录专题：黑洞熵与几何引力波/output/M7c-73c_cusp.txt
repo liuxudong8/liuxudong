@@ -1,0 +1,148 @@
+== m003  aut=8  H1=Z/5 + Z ==
+  [0] cusp_images=[0]
+      cusp_maps=[[1 0]
+[0 1]]  type=list
+      m0=[1 0]
+[0 1] type=SimpleMatrix
+        det                        -> 1
+      tetrahedra_images    MISSING (AttributeError)
+      face_images          MISSING (AttributeError)
+      edge_images          MISSING (AttributeError)
+      vertex_images        MISSING (AttributeError)
+      _tetrahedra_images   MISSING (AttributeError)
+      _element             MISSING (AttributeError)
+  [1] cusp_images=[0]
+      cusp_maps=[[ 1  1]
+[ 0 -1]]  type=list
+      m0=[ 1  1]
+[ 0 -1] type=SimpleMatrix
+        det                        -> -1
+      tetrahedra_images    MISSING (AttributeError)
+      face_images          MISSING (AttributeError)
+      edge_images          MISSING (AttributeError)
+      vertex_images        MISSING (AttributeError)
+      _tetrahedra_images   MISSING (AttributeError)
+      _element             MISSING (AttributeError)
+  [2] cusp_images=[0]
+      cusp_maps=[[1 0]
+[0 1]]  type=list
+      m0=[1 0]
+[0 1] type=SimpleMatrix
+        det                        -> 1
+      tetrahedra_images    MISSING (AttributeError)
+      face_images          MISSING (AttributeError)
+      edge_images          MISSING (AttributeError)
+      vertex_images        MISSING (AttributeError)
+      _tetrahedra_images   MISSING (AttributeError)
+      _element             MISSING (AttributeError)
+  [3] cusp_images=[0]
+      cusp_maps=[[ 1  1]
+[ 0 -1]]  type=list
+      m0=[ 1  1]
+[ 0 -1] type=SimpleMatrix
+        det                        -> -1
+      tetrahedra_images    MISSING (AttributeError)
+      face_images          MISSING (AttributeError)
+      edge_images          MISSING (AttributeError)
+      vertex_images        MISSING (AttributeError)
+      _tetrahedra_images   MISSING (AttributeError)
+      _element             MISSING (AttributeError)
+  [4] cusp_images=[0]
+      cusp_maps=[[-1  0]
+[ 0 -1]]  type=list
+      m0=[-1  0]
+[ 0 -1] type=SimpleMatrix
+        det                        -> 1
+      tetrahedra_images    MISSING (AttributeError)
+      face_images          MISSING (AttributeError)
+      edge_images          MISSING (AttributeError)
+      vertex_images        MISSING (AttributeError)
+      _tetrahedra_images   MISSING (AttributeError)
+      _element             MISSING (AttributeError)
+  [5] cusp_images=[0]
+      cusp_maps=[[-1 -1]
+[ 0  1]]  type=list
+      m0=[-1 -1]
+[ 0  1] type=SimpleMatrix
+        det                        -> -1
+      tetrahedra_images    MISSING (AttributeError)
+      face_images          MISSING (AttributeError)
+      edge_images          MISSING (AttributeError)
+      vertex_images        MISSING (AttributeError)
+      _tetrahedra_images   MISSING (AttributeError)
+      _element             MISSING (AttributeError)
+  [6] cusp_images=[0]
+      cusp_maps=[[-1  0]
+[ 0 -1]]  type=list
+      m0=[-1  0]
+[ 0 -1] type=SimpleMatrix
+        det                        -> 1
+      tetrahedra_images    MISSING (AttributeError)
+      face_images          MISSING (AttributeError)
+      edge_images          MISSING (AttributeError)
+      vertex_images        MISSING (AttributeError)
+      _tetrahedra_images   MISSING (AttributeError)
+      _element             MISSING (AttributeError)
+  [7] cusp_images=[0]
+      cusp_maps=[[-1 -1]
+[ 0  1]]  type=list
+      m0=[-1 -1]
+[ 0  1] type=SimpleMatrix
+        det                        -> -1
+      tetrahedra_images    MISSING (AttributeError)
+      face_images          MISSING (AttributeError)
+      edge_images          MISSING (AttributeError)
+      vertex_images        MISSING (AttributeError)
+      _tetrahedra_images   MISSING (AttributeError)
+      _element             MISSING (AttributeError)
+
+== m009  aut=4  H1=Z/2 + Z ==
+  [0] cusp_images=[0]
+      cusp_maps=[[1 0]
+[0 1]]  type=list
+      m0=[1 0]
+[0 1] type=SimpleMatrix
+        det                        -> 1
+      tetrahedra_images    MISSING (AttributeError)
+      face_images          MISSING (AttributeError)
+      edge_images          MISSING (AttributeError)
+      vertex_images        MISSING (AttributeError)
+      _tetrahedra_images   MISSING (AttributeError)
+      _element             MISSING (AttributeError)
+  [1] cusp_images=[0]
+      cusp_maps=[[-1  0]
+[ 0 -1]]  type=list
+      m0=[-1  0]
+[ 0 -1] type=SimpleMatrix
+        det                        -> 1
+      tetrahedra_images    MISSING (AttributeError)
+      face_images          MISSING (AttributeError)
+      edge_images          MISSING (AttributeError)
+      vertex_images        MISSING (AttributeError)
+      _tetrahedra_images   MISSING (AttributeError)
+      _element             MISSING (AttributeError)
+  [2] cusp_images=[0]
+      cusp_maps=[[1 0]
+[0 1]]  type=list
+      m0=[1 0]
+[0 1] type=SimpleMatrix
+        det                        -> 1
+      tetrahedra_images    MISSING (AttributeError)
+      face_images          MISSING (AttributeError)
+      edge_images          MISSING (AttributeError)
+      vertex_images        MISSING (AttributeError)
+      _tetrahedra_images   MISSING (AttributeError)
+      _element             MISSING (AttributeError)
+  [3] cusp_images=[0]
+      cusp_maps=[[-1  0]
+[ 0 -1]]  type=list
+      m0=[-1  0]
+[ 0 -1] type=SimpleMatrix
+        det                        -> 1
+      tetrahedra_images    MISSING (AttributeError)
+      face_images          MISSING (AttributeError)
+      edge_images          MISSING (AttributeError)
+      vertex_images        MISSING (AttributeError)
+      _tetrahedra_images   MISSING (AttributeError)
+      _element             MISSING (AttributeError)
+

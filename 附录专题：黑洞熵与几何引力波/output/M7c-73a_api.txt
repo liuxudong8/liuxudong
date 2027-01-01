@@ -1,0 +1,30 @@
+### 已知 aut=4 的小成员（看多元素结构）
+== m009  ntet=3 cusps=1 aut=4 ==
+  isomorphisms_to(self): 4 个
+  [0] 阶=None  不动四面体=0  ti=None
+  [1] 阶=None  不动四面体=0  ti=None
+  [2] 阶=None  不动四面体=0  ti=None
+  [3] 阶=None  不动四面体=0  ti=None
+
+== m015  ntet=3 cusps=1 aut=4 ==
+  isomorphisms_to(self): 2 个
+  [0] 阶=None  不动四面体=0  ti=None
+  [1] 阶=None  不动四面体=0  ti=None
+
+### 一个 aut=2 的 ntet=5 成员
+== m047  ntet=5 cusps=1 aut=2 ==
+  isomorphisms_to(self): 2 个
+  [0] 阶=None  不动四面体=0  ti=None
+  [1] 阶=None  不动四面体=0  ti=None
+
+== m049  ntet=5 cusps=1 aut=2 ==
+  isomorphisms_to(self): 2 个
+  [0] 阶=None  不动四面体=0  ti=None
+  [1] 阶=None  不动四面体=0  ti=None
+
+### 一个 aut=2 的 ntet=7 成员
+== v0002  ntet=7 cusps=1 aut=2 ==
+  isomorphisms_to(self): 2 个
+  [0] 阶=None  不动四面体=0  ti=None
+  [1] 阶=None  不动四面体=0  ti=None
+

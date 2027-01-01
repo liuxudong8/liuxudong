@@ -1,0 +1,19 @@
+ntet=3 aut=4
+
+== Isometry 的公开成员 ==
+['cusp_images', 'cusp_maps', 'extends_to_link', 'num_cusps']
+
+
+== symmetry_group 的公开成员 ==
+<class 'SnapPy.SymmetryGroup'>
+['abelian_description', 'abelianization', 'center', 'commutator_subgroup', 'direct_product_description', 'is_S5', 'is_abelian', 'is_amphicheiral', 'is_dihedral', 'is_direct_product', 'is_full_group', 'is_invertible_knot', 'is_polyhedral', 'isometries', 'multiply_elements', 'order', 'polyhedral_description']
+
+  isometries   -> list len=4
+  order        -> 4
+  is_abelian   -> True
+
+== 若 isometries 可取，逐元素看置换 ==
+  [0] ['cusp_images', 'cusp_maps', 'extends_to_link', 'num_cusps']
+  [1] ['cusp_images', 'cusp_maps', 'extends_to_link', 'num_cusps']
+  [2] ['cusp_images', 'cusp_maps', 'extends_to_link', 'num_cusps']
+  [3] ['cusp_images', 'cusp_maps', 'extends_to_link', 'num_cusps']
