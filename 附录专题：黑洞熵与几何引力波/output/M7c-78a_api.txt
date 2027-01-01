@@ -1,0 +1,70 @@
+====================================================================================
+[A] 11 个流形的原始剖分（M7c-44 口径复现）
+====================================================================================
+
+流形       T   μ   V  价数序列
+m003     2   2   1  (6, 6)
+m004     2   2   1  (6, 6)
+m006     3   3   1  (4, 5, 9)
+m007     3   3   1  (4, 5, 9)
+m009     3   3   1  (4, 6, 8)
+m010     3   3   1  (4, 6, 8)
+m011     3   3   1  (4, 7, 7)
+m015     3   3   1  (5, 6, 7)
+m016     3   3   1  (5, 5, 8)
+m017     3   3   1  (5, 6, 7)
+m019     3   3   1  (5, 6, 7)
+
+====================================================================================
+[B] 三种「换剖分」手法各给什么：canonical / simplify / randomize
+====================================================================================
+
+--- m006  原始  T=3 μ=3 V=1 价数=(4, 5, 9)
+    canonical_retriangulation    → T=4 μ=4 V=1 价数=(3, 3, 6, 12)   [变]
+    simplify                     → T=3 μ=3 V=1 价数=(4, 5, 9)   [不变]
+    filled_triangulation         → T=3 μ=3 V=1 价数=(4, 5, 9)   [不变]
+    randomize                    → T=3 μ=3 V=1 价数=(4, 5, 9)   [不变]
+
+--- m009  原始  T=3 μ=3 V=1 价数=(4, 6, 8)
+    canonical_retriangulation    → T=3 μ=3 V=1 价数=(4, 6, 8)   [不变]
+    simplify                     → T=3 μ=3 V=1 价数=(4, 6, 8)   [不变]
+    filled_triangulation         → T=3 μ=3 V=1 价数=(4, 6, 8)   [不变]
+    randomize                    → T=3 μ=3 V=1 价数=(4, 6, 8)   [不变]
+
+--- m015  原始  T=3 μ=3 V=1 价数=(5, 6, 7)
+    canonical_retriangulation    → T=4 μ=4 V=1 价数=(3, 3, 8, 10)   [变]
+    simplify                     → T=3 μ=3 V=1 价数=(5, 6, 7)   [不变]
+    filled_triangulation         → T=3 μ=3 V=1 价数=(5, 6, 7)   [不变]
+    randomize                    → T=3 μ=3 V=1 价数=(5, 6, 7)   [不变]
+
+====================================================================================
+[C] Manifold 上暴露的全部方法里与剖分相关的
+====================================================================================
+
+    _canonical_cells_are_tetrahedra
+    _canonical_retriangulation
+    _from_tetrahedra_gluing_data
+    _get_tetrahedra_gluing_data
+    _get_tetrahedra_shapes
+    _marked_tetrahedra
+    _remove_finite_vertices
+    _undecorated_triangulation_isosig
+    _unsimplified_filled_triangulation
+    canonical_retriangulation
+    canonize
+    dehn_fill
+    filled_triangulation
+    num_tetrahedra
+    randomize
+    set_tetrahedra_shapes
+    simplify
+    symmetric_triangulation
+    tetrahedra_field_gens
+    tetrahedra_shapes
+    triangulation_isosig
+
+====================================================================================
+[D] 结论
+====================================================================================
+
+    本段只探测，不判价数不变性。结论取决于 [B] 段有没有哪个手法真的改了 T。
