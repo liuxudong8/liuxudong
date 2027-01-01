@@ -1,0 +1,64 @@
+========================================================================================================
+A) 五种柏拉图多面体的代数域（边长 = 1）
+========================================================================================================
+
+  正四面体
+      体积         =     0.1178511302   次数 2   域 Q(sqrt(2))
+      二面角 cos    =     0.3333333333   次数 1   域 Q
+      外接球R       =     0.6123724357   次数 2   域 Q(sqrt(6))
+      内切球r       =     0.2041241452   次数 2   域 Q(sqrt(6))
+
+  立方体
+      体积         =     1.0000000000   次数 1   域 Q
+      二面角 cos    =     0.0000000000   次数 1   域 Q
+      外接球R       =     0.8660254038   次数 2   域 Q(sqrt(3))
+      内切球r       =     0.5000000000   次数 1   域 Q
+
+  正八面体
+      体积         =     0.4714045208   次数 2   域 Q(sqrt(2))
+      二面角 cos    =    -0.3333333333   次数 1   域 Q
+      外接球R       =     0.7071067812   次数 2   域 Q(sqrt(2))
+      内切球r       =     0.4082482905   次数 2   域 Q(sqrt(6))
+
+  正十二面体
+      体积         =     7.6631189606   次数 2   域 Q(sqrt(5))  <<< Q(sqrt5)
+      二面角 cos    =    -0.4472135955   次数 2   域 Q(sqrt(5))  <<< Q(sqrt5)
+      外接球R       =     1.4012585384   次数 4   域 Q(次数4)
+      内切球r       =     1.1135163644   次数 4   域 Q(次数4)
+
+  正二十面体
+      体积         =     2.1816949906   次数 2   域 Q(sqrt(5))  <<< Q(sqrt5)
+      二面角 cos    =    -0.7453559925   次数 2   域 Q(sqrt(5))  <<< Q(sqrt5)
+      外接球R       =     0.9510565163   次数 4   域 Q(次数4)
+      内切球r       =     1.6899336730   次数 4   域 Q(次数4)
+
+--------------------------------------------------------------------------------------------------------
+  小结：体积落在 Q(sqrt5) 的 —— 仅正十二面体、正二十面体（一对对偶）
+        其余三种落在 Q、Q(sqrt2)
+
+========================================================================================================
+B) SU(2)_k 的 D^2(r)，r = k+2，是否落在 Q(sqrt5)
+========================================================================================================
+  r   k             D^2 数值    次数                  域  落在 Q(sqrt5)?
+--------------------------------------------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Program Files\Python310\lib\site-packages\sympy\polys\polyutils.py", line 231, in _parallel_dict_from_expr_if_gens
+    monom[indices[base]] = exp
+KeyError: 1/y
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "H:\lean\work\gh_liuxudong\附录专题：黑洞熵与几何引力波\c_ext\M7c-94_Qsqrt5唯一性.py", line 114, in <module>
+    mp_d = sp.Poly(mp_d, y)
+  File "C:\Program Files\Python310\lib\site-packages\sympy\polys\polytools.py", line 190, in __new__
+    return cls._from_expr(rep, opt)
+  File "C:\Program Files\Python310\lib\site-packages\sympy\polys\polytools.py", line 319, in _from_expr
+    rep, opt = _dict_from_expr(rep, opt)
+  File "C:\Program Files\Python310\lib\site-packages\sympy\polys\polyutils.py", line 388, in _dict_from_expr
+    rep, gens = _dict_from_expr_if_gens(expr, opt)
+  File "C:\Program Files\Python310\lib\site-packages\sympy\polys\polyutils.py", line 327, in _dict_from_expr_if_gens
+    (poly,), gens = _parallel_dict_from_expr_if_gens((expr,), opt)
+  File "C:\Program Files\Python310\lib\site-packages\sympy\polys\polyutils.py", line 236, in _parallel_dict_from_expr_if_gens
+    raise PolynomialError("%s contains an element of "
+sympy.polys.polyerrors.PolynomialError: 1/y contains an element of the set of generators.
