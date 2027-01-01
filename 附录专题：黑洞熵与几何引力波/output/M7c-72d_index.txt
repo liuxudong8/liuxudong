@@ -1,0 +1,24 @@
+total = 212641
+== index 顺序抽查 ==
+  i=0      m003       ntet=2  cusps=1
+  i=1      m004       ntet=2  cusps=1
+  i=100    m144       ntet=5  cusps=1
+  i=300    m412       ntet=5  cusps=2
+  i=410    s109       ntet=6  cusps=1
+  i=414    s113       ntet=6  cusps=1
+  i=415    s114       ntet=6  cusps=1
+  i=420    s119       ntet=6  cusps=1
+  i=500    s199       ntet=6  cusps=1
+  i=600    s299       ntet=6  cusps=1
+  i=1000   s699       ntet=6  cusps=1
+  i=1366   v0103      ntet=7  cusps=1
+  i=1367   v0104      ntet=7  cusps=1
+  i=1400   v0137      ntet=7  cusps=1
+  i=2000   v0737      ntet=7  cusps=1
+
+== 精确扫 index 0..600 的 ntet 分布（不简化） ==
+  ... i=0  {2: 1}
+  ... i=150  {2: 2, 3: 9, 4: 53, 5: 87}
+  ... i=300  {2: 2, 3: 9, 4: 56, 5: 234}
+  ... i=450  {2: 2, 3: 9, 4: 56, 5: 234, 6: 150}
+  ntet 分布：{2: 2, 3: 9, 4: 56, 5: 234, 6: 299}
